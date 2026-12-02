@@ -1,0 +1,1496 @@
+{
+ "meta": {
+  "folder": "c:\\Users\\NANO\\work\\jad-race",
+  "scrambled": true,
+  "name_map": {
+   "setup": [
+    "ers0_gas.lut",
+    "setup.ini"
+   ],
+   "car": [
+    "ers2_speed.lut",
+    "car.ini"
+   ],
+   "engine": [
+    "ers3b_gear.lut",
+    "engine.ini"
+   ],
+   "ai": [
+    "fin_AOA_CD.lut",
+    "ai.ini"
+   ],
+   "drivetrain": [
+    "height_diffuser_CL.lut",
+    "drivetrain.ini"
+   ],
+   "ers": [
+    "slickssoft_rear.lut",
+    "ers.ini"
+   ],
+   "tyres": [
+    "sounds.ini",
+    "tyres.ini"
+   ],
+   "brakes": [
+    "tcurveu-soft.lut",
+    "brakes.ini"
+   ],
+   "electronics": [
+    "throttle.lut",
+    "electronics.ini"
+   ],
+   "suspensions": [
+    "wing_animations.ini",
+    "suspensions.ini"
+   ],
+   "aero": [
+    "wing_controller_monkey_gas.lut",
+    "aero.ini"
+   ]
+  },
+  "compound": "Slick SuperSoft",
+  "fuel_l": 55.0,
+  "ers_default": false,
+  "turbo_default": "ac",
+  "warnings": [],
+  "found_by_shape": [
+   "engine: file ers3b_brake.lut (by shape: torque rises to a peak and falls)",
+   "kers: file ers3b_speed.lut (by shape: never rises, the larger one)",
+   "coast: file evotek_tires.lut (by shape: never rises, the smaller one)"
+  ],
+  "aero": {
+   "source": "ac",
+   "fit": {
+    "coefficients": {
+     "c0": 0.8771964430312011,
+     "c1_F": 13.487852159089904,
+     "c2_F": -63.52278370485091,
+     "c3_F": 0.0,
+     "c1_R": 14.263932194175108,
+     "c2_R": -58.51338581332343,
+     "c3_R": 0.0,
+     "c4": -116.3790707700567,
+     "c5": 0.0,
+     "c6": 0.0,
+     "a0": 1.289593932149481,
+     "a1_F": 19.464110680823644,
+     "a2_F": -77.29845128894979,
+     "a3_F": 0.0,
+     "a1_R": 10.597594274495409,
+     "a2_R": -57.079278326348785,
+     "a3_R": 0.0,
+     "a4": -120.79163861977892,
+     "a5": 0.0,
+     "a6": 0.0
+    },
+    "c_d": 1.3707548976166275,
+    "errors": {
+     "front": {
+      "max": 0.10648365258249326,
+      "mean": 0.00811977300770152
+     },
+     "rear": {
+      "max": 0.11410045916433842,
+      "mean": 0.008398377892174055
+     }
+    },
+    "box": {
+     "rh_f": [
+      0.025,
+      0.065
+     ],
+     "rh_r": [
+      0.055,
+      0.11
+     ]
+    },
+    "v_kmh": 200.0,
+    "order": 2
+   },
+   "wings": [
+    [
+     "BODY",
+     "WING_0",
+     2.0,
+     413.49365851246125,
+     0.0,
+     0.7773291175543374
+    ],
+    [
+     "FRONT Right",
+     "WING_1",
+     14.0,
+     58.57756182029607,
+     0.5757663191460992,
+     0.04405329440042151
+    ],
+    [
+     "FRONT Left",
+     "WING_2",
+     14.0,
+     58.57756182029607,
+     0.5757663191460992,
+     0.04405329440042151
+    ],
+    [
+     "REAR",
+     "WING_3",
+     15.376,
+     833.8235821073612,
+     0.4527924333334785,
+     0.15874374757396995
+    ],
+    [
+     "DIFF_Front",
+     "WING_4",
+     3.5,
+     61.258914246710475,
+     0.6050969304021893,
+     0.0
+    ],
+    [
+     "DIFFUSER_RL",
+     "WING_5",
+     3.5,
+     114.10390165062772,
+     0.30420839554843565,
+     0.013438424856737349
+    ],
+    [
+     "DIFFUSER_RR",
+     "WING_6",
+     3.5,
+     114.10390165062772,
+     0.30420839554843565,
+     0.013438424856737349
+    ],
+    [
+     "DRS",
+     "WING_7",
+     15.0,
+     875.0773064179243,
+     0.5540276880000001,
+     0.24566761676620494
+    ],
+    [
+     "Monkeyseat",
+     "WING_8",
+     15.0,
+     435.1120624504274,
+     0.3239928,
+     0.07941000000000001
+    ]
+   ],
+   "speeds": {
+    "60": {
+     "front": 1.6895103013246477,
+     "rear": 2.00634897980009,
+     "cxa": 1.37613392040883,
+     "downforce_N": 615.9765468541231,
+     "drag_N": 229.3556534014717
+    },
+    "100": {
+     "front": 1.6895103013246477,
+     "rear": 2.00634897980009,
+     "cxa": 1.37613392040883,
+     "downforce_N": 1711.045963483675,
+     "drag_N": 637.0990372263103
+    },
+    "150": {
+     "front": 1.6895103013246477,
+     "rear": 2.00634897980009,
+     "cxa": 1.37613392040883,
+     "downforce_N": 3849.853417838268,
+     "drag_N": 1433.4728337591978
+    },
+    "200": {
+     "front": 1.6895103013246477,
+     "rear": 2.00634897980009,
+     "cxa": 1.37613392040883,
+     "downforce_N": 6844.1838539347,
+     "drag_N": 2548.3961489052413
+    },
+    "250": {
+     "front": 1.7030309330639386,
+     "rear": 1.7045007433320045,
+     "cxa": 1.347866508180517,
+     "downforce_N": 9859.756008090113,
+     "drag_N": 3900.0767019112177
+    },
+    "300": {
+     "front": 1.591162825762339,
+     "rear": 1.6776674083298426,
+     "cxa": 1.3257191898265281,
+     "downforce_N": 13620.125975384088,
+     "drag_N": 5523.829957610533
+    }
+   },
+   "curves": [
+    {
+     "role": "(second copy of the gentle speed multiplier)",
+     "stored_in": "wing_controller_gas.lut",
+     "rule": "a second file with exactly the same table (an unused controller table of the car)",
+     "confidence": "little effect"
+    },
+    {
+     "role": "fin_AOA_CD.lut",
+     "stored_in": "ers1_gear.lut",
+     "rule": "table over +-90 degrees: flat-plate drag",
+     "confidence": "sure"
+    },
+    {
+     "role": "fin_AOA_CL.lut",
+     "stored_in": "fuel_cons.ini",
+     "rule": "table over +-40 degrees, odd about zero: side force",
+     "confidence": "sure"
+    },
+    {
+     "role": "height_diffuser_CD.lut",
+     "stored_in": "gear_start.lut",
+     "rule": "the height table left over (the front diffuser has CD_GAIN 0)",
+     "confidence": "little effect"
+    },
+    {
+     "role": "height_diffuser_CL.lut",
+     "stored_in": "tcurvesoft.lut",
+     "rule": "no lift near the road, a plateau, then falling: a diffuser that stalls when too low",
+     "confidence": "sure"
+    },
+    {
+     "role": "height_diffuser_rear_CD.lut",
+     "stored_in": "wing_body_AOA_CD.lut",
+     "rule": "one of two drag height tables that stay near 1 (interchangeable)",
+     "confidence": "little effect"
+    },
+    {
+     "role": "height_diffuser_rear_CL.lut",
+     "stored_in": "wing_front_AOA_CL.lut",
+     "rule": "the table that is above 1 from 1 cm",
+     "confidence": "sure"
+    },
+    {
+     "role": "height_frontwing_CD.lut",
+     "stored_in": "kers_torque.lut",
+     "rule": "one of two drag height tables that stay near 1 (interchangeable)",
+     "confidence": "little effect"
+    },
+    {
+     "role": "height_frontwing_CL.lut",
+     "stored_in": "engine.ini",
+     "rule": "about half at 1 cm and full at 2 cm (the shape of the front wing ground-effect tables of the other Kunos cars)",
+     "confidence": "sure"
+    },
+    {
+     "role": "wing_body_AOA_CD.lut",
+     "stored_in": "ers5_brake.lut",
+     "rule": "the only angle table with a large drag at small angles: the car body",
+     "confidence": "sure"
+    },
+    {
+     "role": "wing_body_AOA_CL.lut",
+     "stored_in": "modern_street_tyres.lut",
+     "rule": "the 3-point lift table left over (the body has CL_GAIN 0)",
+     "confidence": "little effect"
+    },
+    {
+     "role": "wing_controller_gasRW.lut",
+     "stored_in": "wing_body_AOA_CL.lut",
+     "rule": "gas table MULTiplying the rear wing angle: close to 1, never rising",
+     "confidence": "sure"
+    },
+    {
+     "role": "wing_controller_highspeed.lut",
+     "stored_in": "height_diffuser_CD.lut",
+     "rule": "speed multiplier that falls only a little: the front and rear wings (large angles)",
+     "confidence": "sure"
+    },
+    {
+     "role": "wing_controller_monkey_gas.lut",
+     "stored_in": "modern_F1.lut",
+     "rule": "gas table ADDing angle, its largest value 15 equals the controller's UP_LIMIT",
+     "confidence": "sure"
+    },
+    {
+     "role": "wing_controller_monkey_speed.lut",
+     "stored_in": "wing_diffuser_AOA_CL.lut",
+     "rule": "speed multiplier that falls a lot: the monkey seat (small angle)",
+     "confidence": "sure"
+    },
+    {
+     "role": "wing_controller_speed.lut",
+     "stored_in": "ers4_speed.lut",
+     "rule": "speed table ADDing angle, its largest value 12 equals the controller's UP_LIMIT",
+     "confidence": "sure"
+    },
+    {
+     "role": "wing_controller_steer_diff_FR.lut",
+     "stored_in": "blurred_objects.ini",
+     "rule": "steering input table (-1 .. +1) used by the front diffuser",
+     "confidence": "sure"
+    },
+    {
+     "role": "wing_diffuser_AOA_CD.lut",
+     "stored_in": "dash_cam.ini",
+     "rule": "the angle table left over (a small drag)",
+     "confidence": "little effect"
+    },
+    {
+     "role": "wing_diffuser_AOA_CL.lut",
+     "stored_in": "slicksu-soft_front.lut",
+     "rule": "the only short angle table with a high lift peak that stalls early: the diffusers",
+     "confidence": "sure"
+    },
+    {
+     "role": "wing_front_AOA_CD.lut",
+     "stored_in": "ers2_brake.lut",
+     "rule": "front share of the downforce 0.457 with this assignment (0.258 with the other); the front axle carries 0.456 of the weight",
+     "confidence": "by balance"
+    },
+    {
+     "role": "wing_front_AOA_CL.lut",
+     "stored_in": "wing_controller_highspeed.lut",
+     "rule": "front share of the downforce 0.457 with this assignment (0.258 with the other); the front axle carries 0.456 of the weight",
+     "confidence": "by balance"
+    },
+    {
+     "role": "wing_monkey_AOA_CD.lut",
+     "stored_in": "ctrl_ers_1.ini",
+     "rule": "the table on the same angle grid as the monkey seat lift table",
+     "confidence": "little effect"
+    },
+    {
+     "role": "wing_monkey_AOA_CL.lut",
+     "stored_in": "drivetrain.ini",
+     "rule": "zero lift at small angles, rising where the gas controller puts the monkey seat",
+     "confidence": "sure"
+    },
+    {
+     "role": "wing_rear2_AOA_CD.lut",
+     "stored_in": "wing_controller_speed.lut",
+     "rule": "only angle table tabulated beyond the flap angle; with it opening the DRS cuts the drag by a realistic share",
+     "confidence": "sure"
+    },
+    {
+     "role": "wing_rear2_AOA_CL.lut",
+     "stored_in": "ers2_gear.lut",
+     "rule": "3-point table with the same lift at 15 degrees as the rear wing table (one family)",
+     "confidence": "sure"
+    },
+    {
+     "role": "wing_rear_AOA_CD.lut",
+     "stored_in": "lods.ini",
+     "rule": "front share of the downforce 0.457 with this assignment (0.258 with the other); the front axle carries 0.456 of the weight",
+     "confidence": "by balance"
+    },
+    {
+     "role": "wing_rear_AOA_CL.lut",
+     "stored_in": "slicksu-soft_rear.lut",
+     "rule": "front share of the downforce 0.457 with this assignment (0.258 with the other); the front axle carries 0.456 of the weight",
+     "confidence": "by balance"
+    }
+   ],
+   "static": {
+    "front": 1.6895103013246477,
+    "rear": 2.00634897980009,
+    "cxa": 1.37613392040883
+   },
+   "drs": {
+    "cza": 3.2162386877443003,
+    "cxa": 1.1714566244451192
+   }
+  }
+ },
+ "ocd": {
+  "vehicle_dynamics_double_track.mass_vehicle_kg": 769.25,
+  "vehicle_dynamics_double_track.wheelbase_m": 3.58,
+  "vehicle_dynamics_double_track.cog.distance_from_front_axle_m": 1.9478780000000002,
+  "vehicle_dynamics_double_track.cog.height_m": 0.2625,
+  "vehicle_dynamics_double_track.track_width_m.front": 1.66,
+  "vehicle_dynamics_double_track.track_width_m.rear": 1.55,
+  "vehicle_dynamics_double_track.mass_wheel_kg.front": 20.0,
+  "vehicle_dynamics_double_track.mass_wheel_kg.rear": 22.5,
+  "vehicle_dynamics_double_track.moment_of_inertia_kgpm2.x": 207.21030833333336,
+  "vehicle_dynamics_double_track.moment_of_inertia_kgpm2.y": 1435.1640833333333,
+  "vehicle_dynamics_double_track.moment_of_inertia_kgpm2.z": 1556.1671083333338,
+  "vehicle_dynamics_double_track.tire.rolling_radius_m.front": 0.335,
+  "vehicle_dynamics_double_track.tire.rolling_radius_m.rear": 0.335,
+  "vehicle_dynamics_double_track.tire.rolling_radius_m.velocity_scaling.velocity_points_mps": [
+   0.0,
+   100.0
+  ],
+  "vehicle_dynamics_double_track.tire.rolling_radius_m.velocity_scaling.factors": [
+   1.0,
+   1.0176431276453552
+  ],
+  "vehicle_dynamics_double_track.tire.spring_stiffness_Npm.front": 304568.0,
+  "vehicle_dynamics_double_track.tire.spring_stiffness_Npm.rear": 371998.0,
+  "drivetrain.I_wheel_front_kgm2": 1.44,
+  "drivetrain.I_wheel_rear_kgm2": 1.5,
+  "vehicle_dynamics_double_track.tire.rolling_resistance_coefficient": 0.004115371121838162,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.FNOMIN": 3794.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.LFZO": 1.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.LMUX": 1.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.LMUY": 1.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PDY1": 1.8909482963716373,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PDY2": -0.32248648663823454,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PDX1": 1.8799448449130043,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PDX2": -0.12021240256888421,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PKY1": -86.19637492604937,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PKY2": 2.844452335847639,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PKY4": 2.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PCY1": 1.2699998180417023,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PEY1": -1.8000157104955576,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PKX1": 33.659981300000005,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PKX2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PKX3": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PCX1": 1.2699998761532478,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PEX1": -1.8000066623577857,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PEY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PEY3": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PEY4": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PEY5": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PEX2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PEX3": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PEX4": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PHY1": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PHY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PVY1": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.PVY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.RVY1": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_left.RVY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.FNOMIN": 3794.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.LFZO": 1.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.LMUX": 1.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.LMUY": 1.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PDY1": 1.8909482963716373,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PDY2": -0.32248648663823454,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PDX1": 1.8799448449130043,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PDX2": -0.12021240256888421,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PKY1": -86.19637492604937,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PKY2": 2.844452335847639,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PKY4": 2.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PCY1": 1.2699998180417023,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PEY1": -1.8000157104955576,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PKX1": 33.659981300000005,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PKX2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PKX3": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PCX1": 1.2699998761532478,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PEX1": -1.8000066623577857,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PEY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PEY3": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PEY4": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PEY5": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PEX2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PEX3": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PEX4": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PHY1": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PHY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PVY1": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.PVY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.RVY1": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.front_right.RVY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.FNOMIN": 4268.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.LFZO": 1.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.LMUX": 1.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.LMUY": 1.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PDY1": 1.8828741090353016,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PDY2": -0.2508687102236155,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PDX1": 1.876034242716582,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PDX2": -0.07546719346679573,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PKY1": -96.70754032951523,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PKY2": 3.2809611217374917,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PKY4": 2.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PCY1": 1.2699998180417023,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PEY1": -1.8000157104955576,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PKX1": 33.659981300000005,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PKX2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PKX3": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PCX1": 1.2699998761532478,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PEX1": -1.8000066623577857,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PEY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PEY3": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PEY4": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PEY5": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PEX2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PEX3": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PEX4": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PHY1": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PHY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PVY1": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.PVY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.RVY1": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_left.RVY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.FNOMIN": 4268.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.LFZO": 1.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.LMUX": 1.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.LMUY": 1.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PDY1": 1.8828741090353016,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PDY2": -0.2508687102236155,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PDX1": 1.876034242716582,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PDX2": -0.07546719346679573,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PKY1": -96.70754032951523,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PKY2": 3.2809611217374917,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PKY4": 2.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PCY1": 1.2699998180417023,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PEY1": -1.8000157104955576,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PKX1": 33.659981300000005,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PKX2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PKX3": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PCX1": 1.2699998761532478,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PEX1": -1.8000066623577857,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PEY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PEY3": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PEY4": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PEY5": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PEX2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PEX3": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PEX4": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PHY1": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PHY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PVY1": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.PVY2": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.RVY1": 0.0,
+  "vehicle_dynamics_double_track.z.tire_model.rear_right.RVY2": 0.0,
+  "vehicle_dynamics_double_track.suspension.camber_out_rad.front_left": 0.0,
+  "vehicle_dynamics_double_track.suspension.camber_out_rad.front_right": 0.0,
+  "vehicle_dynamics_double_track.suspension.camber_out_rad.rear_left": 0.0,
+  "vehicle_dynamics_double_track.suspension.camber_out_rad.rear_right": 0.0,
+  "vehicle_dynamics_double_track.suspension.vehicle_spring_stiffness_Npm.front": 40000.0,
+  "vehicle_dynamics_double_track.suspension.vehicle_spring_stiffness_Npm.rear": 30000.0,
+  "vehicle_dynamics_double_track.suspension.antirollbar_virtual_spring_stiffness_Npm.front": 128000.0,
+  "vehicle_dynamics_double_track.suspension.antirollbar_virtual_spring_stiffness_Npm.rear": 30000.0,
+  "vehicle_dynamics_double_track.suspension.heave.enabled": 1.0,
+  "vehicle_dynamics_double_track.suspension.four_way_damper.enabled": 1.0,
+  "vehicle_dynamics_double_track.suspension.heave.four_way_damper.enabled": 1.0,
+  "vehicle_dynamics_double_track.suspension.packer.enabled": 1.0,
+  "vehicle_dynamics_double_track.suspension.heave.spring_stiffness_Npm.front": 240000.0,
+  "vehicle_dynamics_double_track.suspension.vehicle_damper_coefficient_Nspm.front": 3500.0,
+  "vehicle_dynamics_double_track.suspension.four_way_damper.bump_slow_Nspm.front": 3500.0,
+  "vehicle_dynamics_double_track.suspension.four_way_damper.rebound_slow_Nspm.front": 3850.0,
+  "vehicle_dynamics_double_track.suspension.four_way_damper.bump_fast_Nspm.front": 1100.0,
+  "vehicle_dynamics_double_track.suspension.four_way_damper.rebound_fast_Nspm.front": 1460.0,
+  "vehicle_dynamics_double_track.suspension.four_way_damper.knee_speed_mps.front": 0.08499999999999999,
+  "vehicle_dynamics_double_track.suspension.heave.damper_coefficient_Nspm.front": 8180.0,
+  "vehicle_dynamics_double_track.suspension.heave.four_way_damper.bump_slow_Nspm.front": 8180.0,
+  "vehicle_dynamics_double_track.suspension.heave.four_way_damper.rebound_slow_Nspm.front": 11120.0,
+  "vehicle_dynamics_double_track.suspension.heave.four_way_damper.bump_fast_Nspm.front": 3400.0,
+  "vehicle_dynamics_double_track.suspension.heave.four_way_damper.rebound_fast_Nspm.front": 5320.0,
+  "vehicle_dynamics_double_track.suspension.heave.four_way_damper.knee_speed_mps.front": 0.114,
+  "vehicle_dynamics_double_track.suspension.packer.gap_m.front": 0.03047507016953125,
+  "vehicle_dynamics_double_track.suspension.packer.stiffness_Npm.front": 200000.0,
+  "vehicle_dynamics_double_track.suspension.heave.spring_stiffness_Npm.rear": 240000.0,
+  "vehicle_dynamics_double_track.suspension.vehicle_damper_coefficient_Nspm.rear": 4990.0,
+  "vehicle_dynamics_double_track.suspension.four_way_damper.bump_slow_Nspm.rear": 4990.0,
+  "vehicle_dynamics_double_track.suspension.four_way_damper.rebound_slow_Nspm.rear": 5560.0,
+  "vehicle_dynamics_double_track.suspension.four_way_damper.bump_fast_Nspm.rear": 1460.0,
+  "vehicle_dynamics_double_track.suspension.four_way_damper.rebound_fast_Nspm.rear": 2060.0,
+  "vehicle_dynamics_double_track.suspension.four_way_damper.knee_speed_mps.rear": 0.08499999999999999,
+  "vehicle_dynamics_double_track.suspension.heave.damper_coefficient_Nspm.rear": 11120.0,
+  "vehicle_dynamics_double_track.suspension.heave.four_way_damper.bump_slow_Nspm.rear": 11120.0,
+  "vehicle_dynamics_double_track.suspension.heave.four_way_damper.rebound_slow_Nspm.rear": 12840.0,
+  "vehicle_dynamics_double_track.suspension.heave.four_way_damper.bump_fast_Nspm.rear": 3160.0,
+  "vehicle_dynamics_double_track.suspension.heave.four_way_damper.rebound_fast_Nspm.rear": 5080.0,
+  "vehicle_dynamics_double_track.suspension.heave.four_way_damper.knee_speed_mps.rear": 0.08399999999999999,
+  "vehicle_dynamics_double_track.suspension.packer.gap_m.rear": 0.0377849501525,
+  "vehicle_dynamics_double_track.suspension.packer.stiffness_Npm.rear": 200000.0,
+  "vehicle_dynamics_double_track.suspension.roll_center_height_m": 0.14505491316243146,
+  "vehicle_dynamics_double_track.aerodynamics.static_ride_height_front_m": -0.045,
+  "vehicle_dynamics_double_track.aerodynamics.static_ride_height_rear_m": -0.09,
+  "vehicle_dynamics_double_track.aerodynamics.air_density_kgpm3": 1.2,
+  "vehicle_dynamics_double_track.aerodynamics.A_m2": 1.0,
+  "vehicle_dynamics_double_track.aerodynamics.l": 3.58,
+  "vehicle_dynamics_double_track.aerodynamics.l_f": 1.9478780000000002,
+  "vehicle_dynamics_double_track.aerodynamics.c0": 0.8771964430312011,
+  "vehicle_dynamics_double_track.aerodynamics.c1_F": 13.487852159089904,
+  "vehicle_dynamics_double_track.aerodynamics.c2_F": -63.52278370485091,
+  "vehicle_dynamics_double_track.aerodynamics.c3_F": 0.0,
+  "vehicle_dynamics_double_track.aerodynamics.c1_R": 14.263932194175108,
+  "vehicle_dynamics_double_track.aerodynamics.c2_R": -58.51338581332343,
+  "vehicle_dynamics_double_track.aerodynamics.c3_R": 0.0,
+  "vehicle_dynamics_double_track.aerodynamics.c4": -116.3790707700567,
+  "vehicle_dynamics_double_track.aerodynamics.c5": 0.0,
+  "vehicle_dynamics_double_track.aerodynamics.c6": 0.0,
+  "vehicle_dynamics_double_track.aerodynamics.a0": 1.289593932149481,
+  "vehicle_dynamics_double_track.aerodynamics.a1_F": 19.464110680823644,
+  "vehicle_dynamics_double_track.aerodynamics.a2_F": -77.29845128894979,
+  "vehicle_dynamics_double_track.aerodynamics.a3_F": 0.0,
+  "vehicle_dynamics_double_track.aerodynamics.a1_R": 10.597594274495409,
+  "vehicle_dynamics_double_track.aerodynamics.a2_R": -57.079278326348785,
+  "vehicle_dynamics_double_track.aerodynamics.a3_R": 0.0,
+  "vehicle_dynamics_double_track.aerodynamics.a4": -120.79163861977892,
+  "vehicle_dynamics_double_track.aerodynamics.a5": 0.0,
+  "vehicle_dynamics_double_track.aerodynamics.a6": 0.0,
+  "vehicle_dynamics_double_track.aerodynamics.c_d": 1.3707548976166275,
+  "drivetrain.LSD_lock_drive": 0.15,
+  "drivetrain.LSD_lock_coast": 0.3,
+  "drivetrain.LSD_preload": 150.0
+ },
+ "car_spec": {
+  "name": "ac_sf70h",
+  "rear_axle_m": 1.632122,
+  "wheelbase_m": 3.58,
+  "steer_max_rad": 0.3141592653589793,
+  "steer_rate_max_radps": 1.5,
+  "brake_torque_Nm": 15600.0,
+  "footprint": [
+   [
+    2.447878,
+    1.0
+   ],
+   [
+    2.447878,
+    -1.0
+   ],
+   [
+    -2.132122,
+    -1.0
+   ],
+   [
+    -2.132122,
+    1.0
+   ]
+  ],
+  "description": "Assetto Corsa Ferrari SF70H (data.acd) as an OCD car"
+ },
+ "setup": {
+  "brake_bias_front": 0.54,
+  "final_drive_ratio": 1.0
+ },
+ "powertrain": {
+  "gears": [
+   2.9688,
+   2.3943,
+   2.0411,
+   1.7155,
+   1.48,
+   1.28,
+   1.14,
+   1.04
+  ],
+  "final": 4.42,
+  "limiter_rpm": 15000.0,
+  "shift_up_rpm": 11500.0,
+  "shift_down_rpm": 7000.0,
+  "engine_curve": [
+   [
+    0.0,
+    100.0
+   ],
+   [
+    1000.0,
+    100.0
+   ],
+   [
+    1500.0,
+    100.0
+   ],
+   [
+    2000.0,
+    100.0
+   ],
+   [
+    2500.0,
+    100.0
+   ],
+   [
+    3000.0,
+    100.0
+   ],
+   [
+    3500.0,
+    100.0
+   ],
+   [
+    4000.0,
+    100.0
+   ],
+   [
+    4500.0,
+    121.0
+   ],
+   [
+    5000.0,
+    128.0
+   ],
+   [
+    5500.0,
+    126.0
+   ],
+   [
+    6000.0,
+    127.0
+   ],
+   [
+    6500.0,
+    128.0
+   ],
+   [
+    7000.0,
+    132.0
+   ],
+   [
+    7500.0,
+    136.0
+   ],
+   [
+    8000.0,
+    139.0
+   ],
+   [
+    8500.0,
+    144.0
+   ],
+   [
+    9000.0,
+    144.0
+   ],
+   [
+    9500.0,
+    145.0
+   ],
+   [
+    10000.0,
+    146.0
+   ],
+   [
+    10500.0,
+    140.0
+   ],
+   [
+    11000.0,
+    140.0
+   ],
+   [
+    11500.0,
+    138.0
+   ],
+   [
+    12000.0,
+    137.0
+   ],
+   [
+    12500.0,
+    116.0
+   ],
+   [
+    13000.0,
+    94.0
+   ],
+   [
+    13500.0,
+    86.0
+   ],
+   [
+    14000.0,
+    81.0
+   ],
+   [
+    14500.0,
+    68.0
+   ],
+   [
+    15000.0,
+    63.0
+   ],
+   [
+    15500.0,
+    55.0
+   ],
+   [
+    16000.0,
+    0.0
+   ]
+  ],
+  "turbo": {
+   "max_boost": 3.5,
+   "wastegate": 3.4,
+   "reference_rpm": 5500.0,
+   "gamma": 5.75,
+   "lag_up": 0.9984,
+   "lag_dn": 0.9986,
+   "physics_hz": 333.0
+  },
+  "turbo_model": "ac",
+  "engine_inertia_kgm2": 0.060000000000000005,
+  "efficiency": 1.0,
+  "ers": {
+   "energy_per_lap_J": 4000000.0,
+   "discharge_time_s": 33.33,
+   "torque_curve": [
+    [
+     500.0,
+     182.0
+    ],
+    [
+     1000.0,
+     182.0
+    ],
+    [
+     1500.0,
+     182.0
+    ],
+    [
+     2000.0,
+     182.0
+    ],
+    [
+     2500.0,
+     182.0
+    ],
+    [
+     3000.0,
+     182.0
+    ],
+    [
+     3500.0,
+     182.0
+    ],
+    [
+     4000.0,
+     182.0
+    ],
+    [
+     4500.0,
+     182.0
+    ],
+    [
+     5000.0,
+     182.0
+    ],
+    [
+     5500.0,
+     172.0
+    ],
+    [
+     6000.0,
+     162.0
+    ],
+    [
+     6500.0,
+     152.0
+    ],
+    [
+     7000.0,
+     147.0
+    ],
+    [
+     7500.0,
+     134.0
+    ],
+    [
+     8000.0,
+     118.0
+    ],
+    [
+     8500.0,
+     115.0
+    ],
+    [
+     9000.0,
+     111.0
+    ],
+    [
+     9500.0,
+     107.0
+    ],
+    [
+     10000.0,
+     99.0
+    ],
+    [
+     10500.0,
+     97.0
+    ],
+    [
+     11000.0,
+     96.0
+    ],
+    [
+     11500.0,
+     91.0
+    ],
+    [
+     12000.0,
+     87.0
+    ],
+    [
+     12500.0,
+     84.0
+    ],
+    [
+     13000.0,
+     80.0
+    ],
+    [
+     13500.0,
+     76.0
+    ],
+    [
+     14000.0,
+     73.0
+    ],
+    [
+     14500.0,
+     69.0
+    ],
+    [
+     15000.0,
+     66.0
+    ],
+    [
+     15200.0,
+     0.0
+    ],
+    [
+     16000.0,
+     0.0
+    ]
+   ]
+  },
+  "wheel_radius_m": 0.335
+ },
+ "env": {
+  "steer_lock_rad": 0.3141592653589793,
+  "wheel_half_base_m": 1.79,
+  "wheel_half_track_m": 0.8025,
+  "wheelbase_m": 3.58
+ },
+ "report": [
+  {
+   "group": "Mass and geometry",
+   "item": "total mass (car with driver, no fuel, plus fuel)",
+   "ac": "TOTALMASS 728 kg + 55 L x 0.75 kg/L",
+   "ocd_key": "vehicle_dynamics_double_track.mass_vehicle_kg",
+   "ocd": 769.25,
+   "status": "converted",
+   "note": "AC's default fuel is 55 L; the fuel density 0.75 kg/L is assumed; the mass is constant over the lap (no fuel burn)"
+  },
+  {
+   "group": "Mass and geometry",
+   "item": "wheelbase",
+   "ac": "WHEELBASE 3.58 m",
+   "ocd_key": "vehicle_dynamics_double_track.wheelbase_m",
+   "ocd": 3.58,
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "group": "Mass and geometry",
+   "item": "centre of gravity position",
+   "ac": "CG_LOCATION 0.4559 (share of the weight on the front axle)",
+   "ocd_key": "vehicle_dynamics_double_track.cog.distance_from_front_axle_m",
+   "ocd": 1.9478780000000002,
+   "status": "converted",
+   "note": "45.59 % of the weight on the front axle; the CG is 1.948 m behind the front axle, 1.632 m in front of the rear"
+  },
+  {
+   "group": "Mass and geometry",
+   "item": "centre of gravity height",
+   "ac": "wheel radius - BASEY = 0.264 (front), 0.261 (rear) m",
+   "ocd_key": "vehicle_dynamics_double_track.cog.height_m",
+   "ocd": 0.2625,
+   "status": "estimated",
+   "note": "BASEY is read as the CG below the wheel centre; the ride-height pickups agree (45 mm + 0.230 = 0.275 m front, 90 mm + 0.157 = 0.247 m rear)"
+  },
+  {
+   "group": "Mass and geometry",
+   "item": "track widths",
+   "ac": "TRACK 1.66 / 1.55 m",
+   "ocd_key": "vehicle_dynamics_double_track.track_width_m.front / .rear",
+   "ocd": [
+    1.66,
+    1.55
+   ],
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "group": "Mass and geometry",
+   "item": "unsprung mass per corner",
+   "ac": "HUB_MASS 20 / 22.5 kg",
+   "ocd_key": "vehicle_dynamics_double_track.mass_wheel_kg.front / .rear",
+   "ocd": [
+    20.0,
+    22.5
+   ],
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "group": "Mass and geometry",
+   "item": "body inertia (roll, pitch, yaw)",
+   "ac": "INERTIA box 1.6 x 0.82 x 4.66 m",
+   "ocd_key": "vehicle_dynamics_double_track.moment_of_inertia_kgpm2.x / .y / .z",
+   "ocd": [
+    207.21030833333336,
+    1435.1640833333333,
+    1556.1671083333338
+   ],
+   "status": "estimated",
+   "note": "AC takes the inertia of a homogeneous box of the car's mass, I = m (a^2 + b^2) / 12; that is how it is read here"
+  },
+  {
+   "group": "Mass and geometry",
+   "item": "steering lock at the road wheels",
+   "ac": "STEER_LOCK 180 deg / STEER_RATIO 10",
+   "ocd_key": "steering_actuator.angle_max_rad",
+   "ocd": 0.3141592653589793,
+   "status": "converted",
+   "note": "18 degrees at the wheels; OCD's steering actuator (60 ms lag, 1.5 rad/s) is kept, AC's steering is quicker"
+  },
+  {
+   "group": "Tyres",
+   "item": "radius",
+   "ac": "RADIUS 0.335 / 0.335 m",
+   "ocd_key": "vehicle_dynamics_double_track.tire.rolling_radius_m.front / .rear",
+   "ocd": [
+    0.335,
+    0.335
+   ],
+   "status": "exact",
+   "note": "plus AC's growth of the radius with wheel speed (RADIUS_ANGULAR_K): factor 1.0176 at 100 m/s"
+  },
+  {
+   "group": "Tyres",
+   "item": "vertical stiffness",
+   "ac": "RATE 304568 / 371998 N/m",
+   "ocd_key": "vehicle_dynamics_double_track.tire.spring_stiffness_Npm.front / .rear",
+   "ocd": [
+    304568.0,
+    371998.0
+   ],
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "group": "Tyres",
+   "item": "wheel + tyre + disc spin inertia",
+   "ac": "ANGULAR_INERTIA 1.44 / 1.5 kg m2",
+   "ocd_key": "drivetrain.I_wheel_front_kgm2 / rear",
+   "ocd": [
+    1.44,
+    1.5
+   ],
+   "status": "exact",
+   "note": ""
+  },
+  {
+   "group": "Tyres",
+   "item": "rolling resistance",
+   "ac": "6 N + 0.00049 v^2 per tyre",
+   "ocd_key": "vehicle_dynamics_double_track.tire.rolling_resistance_coefficient",
+   "ocd": 0.004115371121838162,
+   "status": "estimated",
+   "note": "OCD has a constant coefficient: AC's formula evaluated at 60 m/s"
+  },
+  {
+   "group": "Tyres",
+   "item": "front peak grip against load",
+   "ac": "mu = 1.86 (Fz / 3794) ^ (0.78 - 1) lateral, 1.87 (Fz / FZ0) ^ (0.92 - 1) longitudinal",
+   "ocd_key": "z.tire_model.front_*.PDY1, PDY2, PDX1, PDX2",
+   "ocd": [
+    1.8909482963716373,
+    -0.32248648663823454,
+    1.8799448449130043,
+    -0.12021240256888421
+   ],
+   "status": "fitted",
+   "note": "line fitted to AC's power law over 1897 to 8347 N (OCD's peak grip is linear in load); FNOMIN = FZ0 = 3794"
+  },
+  {
+   "group": "Tyres",
+   "item": "front stiffness and curve shape",
+   "ac": "lateral CF 29, C 1.27, E -1.8; longitudinal CF 18, C 1.27, E -1.8",
+   "ocd_key": "z.tire_model.front_*.PKY1, PKY2, PKX1, PCY1, PEY1, PCX1, PEX1",
+   "ocd": [
+    -86.19637492604937,
+    2.844452335847639,
+    33.659981300000005,
+    1.2699998180417023,
+    -1.8000157104955576,
+    1.2699998761532478,
+    -1.8000066623577857
+   ],
+   "status": "fitted",
+   "note": "stiffness = zero-slip slope of the normalised force curve x peak friction; its load dependence follows LS_EXPY. Which force curve belongs to which tyre is a guess (see below)"
+  },
+  {
+   "group": "Tyres",
+   "item": "rear peak grip against load",
+   "ac": "mu = 1.86 (Fz / 4268) ^ (0.83 - 1) lateral, 1.87 (Fz / FZ0) ^ (0.95 - 1) longitudinal",
+   "ocd_key": "z.tire_model.rear_*.PDY1, PDY2, PDX1, PDX2",
+   "ocd": [
+    1.8828741090353016,
+    -0.2508687102236155,
+    1.876034242716582,
+    -0.07546719346679573
+   ],
+   "status": "fitted",
+   "note": "line fitted to AC's power law over 2134 to 9390 N (OCD's peak grip is linear in load); FNOMIN = FZ0 = 4268"
+  },
+  {
+   "group": "Tyres",
+   "item": "rear stiffness and curve shape",
+   "ac": "lateral CF 29, C 1.27, E -1.8; longitudinal CF 18, C 1.27, E -1.8",
+   "ocd_key": "z.tire_model.rear_*.PKY1, PKY2, PKX1, PCY1, PEY1, PCX1, PEX1",
+   "ocd": [
+    -96.70754032951523,
+    3.2809611217374917,
+    33.659981300000005,
+    1.2699998180417023,
+    -1.8000157104955576,
+    1.2699998761532478,
+    -1.8000066623577857
+   ],
+   "status": "fitted",
+   "note": "stiffness = zero-slip slope of the normalised force curve x peak friction; its load dependence follows LS_EXPY. Which force curve belongs to which tyre is a guess (see below)"
+  },
+  {
+   "group": "Tyres",
+   "item": "which force curves",
+   "ac": "lateral, both axles: curve ctrl_single_lock.ini (CF 29; peak 4.24 deg + flex 1.88 = 6.12 deg against FRICTION_LIMIT_ANGLE 6.1 at the front, 6.31 against 5.8 at the rear); longitudinal: curve ers5_speed.lut (CF 18, peak slip ratio 0.120); the other three curves are stock curves of the game (no [VALUES] header)",
+   "ocd_key": "-",
+   "ocd": "-",
+   "status": "estimated",
+   "note": "the 1000-point force curves have lost their names; ASSIGNMENT UNVERIFIED"
+  },
+  {
+   "group": "Tyres",
+   "item": "camber",
+   "ac": "static camber -3.0 / -2.0 deg in the file; about 0 / -0.5 deg read in the game with the car standing",
+   "ocd_key": "vehicle_dynamics_double_track.suspension.camber_out_rad.*",
+   "ocd": 0.0,
+   "status": "placeholder",
+   "note": "AC's double wishbone changes camber with travel and roll; OCD cannot, so 0"
+  },
+  {
+   "group": "Tyres",
+   "item": "compound",
+   "ac": "Slick SuperSoft (default index 1: Slick SuperSoft)",
+   "ocd_key": "-",
+   "ocd": "Slick SuperSoft",
+   "status": "exact",
+   "note": "temperature, wear, pressure and speed sensitivity of the grip are not modelled: the tyre is at its best temperature all the time"
+  },
+  {
+   "group": "Suspension",
+   "item": "corner springs (wheel rate)",
+   "ac": "SPRING_RATE 40000 / 30000 N/m",
+   "ocd_key": "vehicle_dynamics_double_track.suspension.vehicle_spring_stiffness_Npm.front / .rear",
+   "ocd": [
+    40000.0,
+    30000.0
+   ],
+   "status": "exact",
+   "note": "AC's progressive part (PROGRESSIVE_SPRING_RATE) is not modelled"
+  },
+  {
+   "group": "Suspension",
+   "item": "anti-roll bars",
+   "ac": "[ARB] 64000 / 15000 N/m",
+   "ocd_key": "vehicle_dynamics_double_track.suspension.antirollbar_virtual_spring_stiffness_Npm.front / .rear",
+   "ocd": [
+    128000.0,
+    30000.0
+   ],
+   "status": "converted",
+   "note": "AC's bar acts on each hub with k, OCD's with c/2 on a pair: c = 2 k"
+  },
+  {
+   "group": "Suspension",
+   "item": "front corner damper",
+   "ac": "bump 3500, rebound 3850, fast bump 1100, fast rebound 1460 N s/m, thresholds 0.050 / 0.120 m/s",
+   "ocd_key": "vehicle_dynamics_double_track.suspension.four_way_damper.*.front",
+   "ocd": [
+    3500.0,
+    3850.0,
+    1100.0,
+    1460.0,
+    0.08499999999999999
+   ],
+   "status": "exact",
+   "note": "same law in OCD (patched build); one knee speed for bump and rebound: the mean of the two thresholds"
+  },
+  {
+   "group": "Suspension",
+   "item": "front heave spring and damper",
+   "ac": "SPRING_RATE 120000 N/m, damper 4090/5560/1700/2660",
+   "ocd_key": "vehicle_dynamics_double_track.suspension.heave.spring_stiffness_Npm.front",
+   "ocd": [
+    240000.0,
+    8180.0,
+    11120.0,
+    3400.0,
+    5320.0
+   ],
+   "status": "converted",
+   "note": "AC applies the heave force to each hub, OCD half the axle force on each: all heave numbers x 2; progressive rate and heave packer not modelled"
+  },
+  {
+   "group": "Suspension",
+   "item": "front packers (bump stops)",
+   "ac": "PACKER_RANGE 0.040 m, BUMP_STOP_RATE 200000 N/m",
+   "ocd_key": "vehicle_dynamics_double_track.suspension.packer.gap_m.front / stiffness",
+   "ocd": [
+    0.03047507016953125,
+    200000.0
+   ],
+   "status": "converted",
+   "note": "gap = range - static compression (9.5 mm, corner and heave spring in parallel); the upper bump stop (BUMPSTOP_UP/DN) is not modelled"
+  },
+  {
+   "group": "Suspension",
+   "item": "rear corner damper",
+   "ac": "bump 4990, rebound 5560, fast bump 1460, fast rebound 2060 N s/m, thresholds 0.050 / 0.120 m/s",
+   "ocd_key": "vehicle_dynamics_double_track.suspension.four_way_damper.*.rear",
+   "ocd": [
+    4990.0,
+    5560.0,
+    1460.0,
+    2060.0,
+    0.08499999999999999
+   ],
+   "status": "exact",
+   "note": "same law in OCD (patched build); one knee speed for bump and rebound: the mean of the two thresholds"
+  },
+  {
+   "group": "Suspension",
+   "item": "rear heave spring and damper",
+   "ac": "SPRING_RATE 120000 N/m, damper 5560/6420/1580/2540",
+   "ocd_key": "vehicle_dynamics_double_track.suspension.heave.spring_stiffness_Npm.rear",
+   "ocd": [
+    240000.0,
+    11120.0,
+    12840.0,
+    3160.0,
+    5080.0
+   ],
+   "status": "converted",
+   "note": "AC applies the heave force to each hub, OCD half the axle force on each: all heave numbers x 2; progressive rate and heave packer not modelled"
+  },
+  {
+   "group": "Suspension",
+   "item": "rear packers (bump stops)",
+   "ac": "PACKER_RANGE 0.050 m, BUMP_STOP_RATE 200000 N/m",
+   "ocd_key": "vehicle_dynamics_double_track.suspension.packer.gap_m.rear / stiffness",
+   "ocd": [
+    0.0377849501525,
+    200000.0
+   ],
+   "status": "converted",
+   "note": "gap = range - static compression (12.2 mm, corner and heave spring in parallel); the upper bump stop (BUMPSTOP_UP/DN) is not modelled"
+  },
+  {
+   "group": "Suspension",
+   "item": "roll centre height",
+   "ac": "from the wishbone hard points: front 0.171 m, rear 0.119 m",
+   "ocd_key": "vehicle_dynamics_double_track.suspension.roll_center_height_m",
+   "ocd": 0.14505491316243146,
+   "status": "estimated",
+   "note": "OCD has one roll centre height for both axles: the mean; camber gain, bump steer and the rest of the double-wishbone geometry are not modelled"
+  },
+  {
+   "group": "Suspension",
+   "item": "ride heights",
+   "ac": "about 45 mm front, 90 mm rear (read in the game with the default setup)",
+   "ocd_key": "vehicle_dynamics_double_track.aerodynamics.static_ride_height_front_m / rear",
+   "ocd": [
+    -0.045,
+    -0.09
+   ],
+   "status": "converted",
+   "note": "OCD's convention: static ride height h is passed as -h"
+  },
+  {
+   "group": "Aero",
+   "item": "wings in AC",
+   "ac": "BODY 1.59 m2 angle 2 CLgain 0 CDgain 1; FRONT Right 0.79 m2 angle 14 CLgain 0.99246 CDgain 1; FRONT Left 0.79 m2 angle 14 CLgain 0.99246 CDgain 1; REAR 1.59 m2 angle 16 CLgain 0.816 CDgain 1.1; DIFF_Front 1.59 m2 angle 3.5 CLgain 0.54162 CDgain 0; DIFFUSER_RL 0.79 m2 angle 3.5 CLgain 0.55896 CDgain 1.043; DIFFUSER_RR 0.79 m2 angle 3.5 CLgain 0.55896 CDgain 1.043; DRS 1.59 m2 angle 15 CLgain 1.02 CDgain 1; Monkeyseat 1.59 m2 angle 1 CLgain 1.02 CDgain 1; FIN 0.80 m2 angle 0 CLgain 1.02 CDgain 1; FIN 0.25 m2 angle 0 CLgain 1.02 CDgain 1",
+   "ocd_key": "-",
+   "ocd": "-",
+   "status": "converted",
+   "note": "AC's wing model is evaluated (aero.ini): lift and drag of each wing = 0.5 rho v^2 x chord x span x table(angle + body pitch) x gain x height multiplier; the dynamic controllers (steering, speed, throttle) are applied for straight running; the downforce of each wing is moved to the two axles by moment balance about the CG (rustyAC docs/map/aero.md)"
+  },
+  {
+   "group": "Aero",
+   "item": "which curve file is which",
+   "ac": "[by balance] wing_front_AOA_CD.lut = ers2_brake.lut, wing_front_AOA_CL.lut = wing_controller_highspeed.lut, wing_rear_AOA_CD.lut = lods.ini, wing_rear_AOA_CL.lut = slicksu-soft_rear.lut; [little effect] (second copy of the gentle speed multiplier) = wing_controller_gas.lut, height_diffuser_CD.lut = gear_start.lut, height_diffuser_rear_CD.lut = wing_body_AOA_CD.lut, height_frontwing_CD.lut = kers_torque.lut, wing_body_AOA_CL.lut = modern_street_tyres.lut, wing_diffuser_AOA_CD.lut = dash_cam.ini, wing_monkey_AOA_CD.lut = ctrl_ers_1.ini; [sure] fin_AOA_CD.lut = ers1_gear.lut, fin_AOA_CL.lut = fuel_cons.ini, height_diffuser_CL.lut = tcurvesoft.lut, height_diffuser_rear_CL.lut = wing_front_AOA_CL.lut, height_frontwing_CL.lut = engine.ini, wing_body_AOA_CD.lut = ers5_brake.lut, wing_controller_gasRW.lut = wing_body_AOA_CL.lut, wing_controller_highspeed.lut = height_diffuser_CD.lut, wing_controller_monkey_gas.lut = modern_F1.lut, wing_controller_monkey_speed.lut = wing_diffuser_AOA_CL.lut, wing_controller_speed.lut = ers4_speed.lut, wing_controller_steer_diff_FR.lut = blurred_objects.ini, wing_diffuser_AOA_CL.lut = slicksu-soft_front.lut, wing_monkey_AOA_CL.lut = drivetrain.ini, wing_rear2_AOA_CD.lut = wing_controller_speed.lut, wing_rear2_AOA_CL.lut = ers2_gear.lut",
+   "ocd_key": "-",
+   "ocd": "-",
+   "status": "estimated",
+   "note": "the curve files have lost their names: identified by what the tables look like, by the limits of the controllers, and, for the front/rear wing pair, by the aero balance (see aero_curves.py); . 'sure' = the only table of its kind; 'by balance' = decided by the front share of the downforce; 'little effect' = a choice that changes the aero by under 2 %"
+  },
+  {
+   "group": "Aero",
+   "item": "downforce and drag at 200 km/h, static ride heights",
+   "ac": "CzA 1.690 front axle + 2.006 rear axle = 3.696 m2 (45.7 % on the front axle), CxA 1.376 m2; 6.8 kN down, 2.5 kN drag at 200 km/h",
+   "ocd_key": "vehicle_dynamics_double_track.aerodynamics.c0 ... c6, a0 ... a6, c_d",
+   "ocd": [
+    0.8771964430312011,
+    13.487852159089904,
+    14.263932194175108,
+    -63.52278370485091,
+    -58.51338581332343,
+    -116.3790707700567,
+    1.289593932149481,
+    19.464110680823644,
+    10.597594274495409,
+    -77.29845128894979,
+    -57.079278326348785,
+    -120.79163861977892,
+    1.3707548976166275
+   ],
+   "status": "fitted",
+   "note": "quadratic polynomials of OCD's RIDE_HEIGHT model fitted to AC's wing model over front ride height 25 to 65 mm and rear 55 to 110 mm: mean error 0.008 / 0.008 m2, largest 0.11 / 0.11 m2 (front / rear axle); c_d is the mean drag over the box. The front share equals the weight share of the front axle (45.6 %) by AC's design"
+  },
+  {
+   "group": "Aero",
+   "item": "per wing",
+   "ac": "BODY: CzA 0.00 CxA 0.78 (angle 2.0 deg, 413 mm above the road); FRONT Right: CzA 0.58 CxA 0.04 (angle 14.0 deg, 59 mm above the road); FRONT Left: CzA 0.58 CxA 0.04 (angle 14.0 deg, 59 mm above the road); REAR: CzA 0.45 CxA 0.16 (angle 15.4 deg, 834 mm above the road); DIFF_Front: CzA 0.61 CxA 0.00 (angle 3.5 deg, 61 mm above the road); DIFFUSER_RL: CzA 0.30 CxA 0.01 (angle 3.5 deg, 114 mm above the road); DIFFUSER_RR: CzA 0.30 CxA 0.01 (angle 3.5 deg, 114 mm above the road); DRS: CzA 0.55 CxA 0.25 (angle 15.0 deg, 875 mm above the road); Monkeyseat: CzA 0.32 CxA 0.08 (angle 15.0 deg, 435 mm above the road)",
+   "ocd_key": "-",
+   "ocd": "-",
+   "status": "converted",
+   "note": "at 200 km/h, static ride heights, full throttle, straight"
+  },
+  {
+   "group": "Aero",
+   "item": "change with speed (not in OCD)",
+   "ac": "60 km/h: CzA 3.70 (46 % front), CxA 1.38; 100 km/h: CzA 3.70 (46 % front), CxA 1.38; 150 km/h: CzA 3.70 (46 % front), CxA 1.38; 200 km/h: CzA 3.70 (46 % front), CxA 1.38; 250 km/h: CzA 3.41 (50 % front), CxA 1.35; 300 km/h: CzA 3.27 (49 % front), CxA 1.33",
+   "ocd_key": "-",
+   "ocd": "-",
+   "status": "not modelled",
+   "note": "AC's monkey seat fades and the wing angles shrink above about 245 km/h (the speed controllers), so AC has less downforce and drag at the top speed than OCD's constant coefficients"
+  },
+  {
+   "group": "Aero",
+   "item": "DRS (not in OCD)",
+   "ac": "opening it (wing 7 EFFECT 0) takes CzA 3.70 -> 3.22 and CxA 1.38 -> 1.17",
+   "ocd_key": "-",
+   "ocd": "-",
+   "status": "not modelled",
+   "note": "DRS is not used in the replica; the numbers are what a later DRS option would use"
+  },
+  {
+   "group": "Brakes",
+   "item": "brake torque",
+   "ac": "MAX_TORQUE 3900 N m",
+   "ocd_key": "CarSpec.brake_torque_Nm (total, all four wheels)",
+   "ocd": 15600.0,
+   "status": "assumed",
+   "note": "read as the torque of ONE wheel at full pedal (4 x 3900 = 15.6 kN m, which is what an F1 car needs: ocd_first_lap uses 15 kN m); if AC means the whole car this is 4 times too strong. Check in AC with a braking test"
+  },
+  {
+   "group": "Brakes",
+   "item": "front brake share (bias)",
+   "ac": "FRONT_SHARE 0.54 (setup range 52 to 68 %)",
+   "ocd_key": "Setup.brake_bias_front",
+   "ocd": 0.54,
+   "status": "exact",
+   "note": "default setup value"
+  },
+  {
+   "group": "Drivetrain",
+   "item": "differential",
+   "ac": "POWER 0.15, COAST 0.30, PRELOAD 150",
+   "ocd_key": "drivetrain.LSD_lock_drive / lock_coast / preload",
+   "ocd": [
+    0.15,
+    0.3,
+    150.0
+   ],
+   "status": "exact",
+   "note": "OCD's LSD uses the same 0..1 lock scale (to be confirmed by a test)"
+  },
+  {
+   "group": "Drivetrain",
+   "item": "gears",
+   "ac": "8 gears 2.9688, 2.3943, 2.0411, 1.7155, 1.48, 1.28, 1.14, 1.04, final drive 4.42",
+   "ocd_key": "powertrain.gears, final",
+   "ocd": [
+    2.9688,
+    2.3943,
+    2.0411,
+    1.7155,
+    1.48,
+    1.28,
+    1.14,
+    1.04,
+    4.42
+   ],
+   "status": "exact",
+   "note": "overall ratios 13.12 (1st) to 4.60 (8th)"
+  },
+  {
+   "group": "Engine",
+   "item": "torque curve",
+   "ac": "POWER_CURVE (engine: file ers3b_brake.lut (by shape: torque rises to a peak and falls); kers: file ers3b_speed.lut (by shape: never rises, the larger one); coast: file evotek_tires.lut (by shape: never rises, the smaller one))",
+   "ocd_key": "powertrain.engine_curve",
+   "ocd": "32 points, 146 Nm base torque",
+   "status": "estimated",
+   "note": "found by its shape (rises to a peak at 10000 rpm and falls); the file name is not trustworthy in this folder"
+  },
+  {
+   "group": "Engine",
+   "item": "turbo",
+   "ac": "MAX_BOOST 3.5, WASTEGATE 3.4, REFERENCE_RPM 5500, GAMMA 5.75, LAG 0.9984 / 0.9986",
+   "ocd_key": "powertrain.turbo",
+   "ocd": {
+    "max_boost": 3.5,
+    "wastegate": 3.4,
+    "reference_rpm": 5500.0,
+    "gamma": 5.75,
+    "lag_up": 0.9984,
+    "lag_dn": 0.9986,
+    "physics_hz": 333.0
+   },
+   "status": "estimated",
+   "note": "torque = base curve x pedal x (1 + boost), boost -> 3.4 x pedal^5.75 (x rpm / reference below it) with AC's lag; the formulas are read from AC's comments and reimplementations. Gives 758 kW at 12000 rpm for the combustion engine at full pedal"
+  },
+  {
+   "group": "Engine",
+   "item": "rev limiter, auto shift",
+   "ac": "LIMITER 15000 rpm, [AUTO_SHIFTER] up 11500, down 7000 rpm",
+   "ocd_key": "powertrain.limiter / shift_up / shift_down",
+   "ocd": [
+    15000.0,
+    11500.0,
+    7000.0
+   ],
+   "status": "exact",
+   "note": "the gearbox shifts by AC's automatic shifter rule; shifts take no time (AC: 15 to 20 ms)"
+  },
+  {
+   "group": "Engine",
+   "item": "electric motor (MGU-K)",
+   "ac": "MAX_KJ_PER_LAP 4000, torque curve found",
+   "ocd_key": "powertrain.ers",
+   "ocd": "on at run time with the option ers=1: 4 MJ per lap, empty after 33.3 s of full deployment, torque up to 182 Nm",
+   "status": "estimated",
+   "note": "OFF by default: the policy cannot see the battery, and AC's deployment strategies (the ERS controllers) are not copied: full pedal deploys; MGU-H not modelled"
+  },
+  {
+   "group": "Engine",
+   "item": "engine + gearbox inertia",
+   "ac": "0.05 + 0.010 kg m2",
+   "ocd_key": "powertrain.engine_inertia",
+   "ocd": 0.060000000000000005,
+   "status": "exact",
+   "note": "reflected to the wheels by the gear ratio squared"
+  },
+  {
+   "group": "Electronics",
+   "item": "traction control and ABS",
+   "ac": "TC PRESENT 0, ABS PRESENT 0",
+   "ocd_key": "-",
+   "ocd": "none",
+   "status": "exact",
+   "note": "the car has neither as a driver aid in this data; OCD has none either"
+  }
+ ],
+ "not_modelled": [
+  "AC's double-wishbone geometry: camber gain, bump steer, roll and pitch centres (OCD has one fixed roll centre per car, taken from the hard points, and fixed pitch centres)",
+  "tyre temperature, wear, pressure and speed sensitivity; grain and blister",
+  "progressive spring rates; the upper bump stops and the heave packers",
+  "DRS, the fins (side force in yaw) and the speed dependence of AC's aero: OCD's aero coefficients are constants (fitted at 200 km/h) while AC's monkey seat and wing angles fade above about 245 km/h",
+  "the MGU-H, the ERS deployment strategies, engine braking, shift times"
+ ]
+}

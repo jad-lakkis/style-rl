@@ -8,6 +8,10 @@ external/
 *.log
 data/demos*/
 data/f1/
-data/ac_sf70h/
+data/ac_sf70h/*
+!data/ac_sf70h/replica.json
+!data/ac_sf70h/ocd_envelope.json
+!data/ac_sf70h/ocd_envelope_old_aero.json
+!data/ac_sf70h/README.md
 
 !agents/**/*.zip
