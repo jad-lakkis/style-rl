@@ -1,5 +1,7 @@
 # style-rl
 
+> **Current recipe:** the personal drivers (fast base driver, human penalties, the driver's pedal limits and style under a competence gate) are described step by step, with the exact commands, in [TRAINING.md](TRAINING.md); `runpod/chain_driver.sh` runs it. The sections below describe the first version of the project (Dallara F317, residual and pure modes).
+
 Reinforcement learning (SAC) that drives Monza in **Open-Car-Dynamics (OCD)** with a given **driving style** and a given **lap time**.
 
 Two completely opposite simulated drivers, both on the Dallara F317 of OCD:
