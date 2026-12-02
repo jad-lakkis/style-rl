@@ -210,6 +210,7 @@ class Course:
     def __init__(self, track_csv, envelope_json, margin_m=1.0, grid_m=1.0, line_csv=None):
         """line_csv: the reference line from a file (see load_line) instead of the minimum-curvature line `margin_m` inside the borders."""
         self.track = tr = GridTrack(track_csv)
+        self.track_csv = str(track_csv)                  # the style zone builds its own measuring track (style_rl.dstyle) from the same file
         self.name, self.L = tr.name, tr.length_m
         self.envelope = load_envelope(envelope_json)
         n2, nl2 = min_curvature_line(tr, margin_m)
@@ -217,6 +218,7 @@ class Course:
             n2 = load_line(line_csv, tr)
         path2 = tr.center_grid + nl2 * n2[:, None]
         kappa, seg = path_geometry(path2)
+        self._kappa2, self._seg2 = kappa, seg                  # kept for profile(): speed profiles under a scaled envelope (the style twin)
         v2, self.qss_lap_time_s = speed_profile(kappa, seg, self.envelope)
         # 1 m station grid (station i = arc length i * ds1 along the centre line)
         self.N = int(round(self.L / grid_m))
@@ -229,6 +231,7 @@ class Course:
             x = np.append(tr.s, self.L)
             return np.column_stack([np.interp(s1, x, ext[:, j]) for j in range(ext.shape[1])]) if arr.ndim == 2 else np.interp(s1, x, ext)
 
+        self._on_grid = on_grid
         self.ref_xy, self.left_xy, self.right_xy, self.center_xy = on_grid(path2), on_grid(tr.left_grid), on_grid(tr.right_grid), on_grid(tr.center_grid)
         self.n_ref, self.v_qss = on_grid(n2), on_grid(v2)
         self._pts = np.stack([self.ref_xy, self.left_xy, self.right_xy], axis=1)          # (N, 3, 2)
@@ -262,6 +265,18 @@ class Course:
 
     def qss_speed(self, s):
         return self._interp(self.v_qss[:, None], s)[..., 0]
+
+    def profile(self, lat_use=1.0, brake_use=1.0, accel_use=1.0):
+        """Speed profile along the reference line when the driver uses only these fractions of the car's cornering (lateral g), braking and acceleration limits (1, 1, 1 = the QSS profile).
+        Returns (speed on the 1 m station grid, lap time). It is the speed a style twin aims at: braking later and harder = brake_use near 1, a cautious driver = less."""
+        key = (round(float(lat_use), 6), round(float(brake_use), 6), round(float(accel_use), 6))
+        cache = self.__dict__.setdefault("_profiles", {})
+        if key not in cache:                                  # the speed profile takes about 2 s: the twin fit asks for the same limits many times
+            e = self.envelope
+            scaled = Envelope(e.name, e.lat_g * key[0], e.brk_g * key[1], e.acc_ms2 * key[2], e.v_cap)
+            v2, t = speed_profile(self._kappa2, self._seg2, scaled)
+            cache[key] = (self._on_grid(v2), t)
+        return cache[key]
 
     def qss_min_speed(self, s0, window_m):
         s = s0 + np.arange(0.0, window_m + self.ds, self.ds)

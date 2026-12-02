@@ -1,0 +1,18 @@
+{
+ "driver": "smooth",
+ "note": "starting guess before the fit on the replica (scripts/twin_fit.py): about half of the grip-limited brake pedal, slow pedal rates, calm hands | 2026-11-26: lat_use lowered to 0.82 (see the attacker file)",
+ "lat_use": 0.82,
+ "brake_use": 0.55,
+ "accel_use": 0.9,
+ "speed_fraction": 1.0,
+ "brake_attack": 0.85,
+ "brake_release": 0.4,
+ "throttle_attack": 0.4,
+ "throttle_release": 3.8,
+ "full_throttle": true,
+ "look0": 3.0,
+ "look_gain": 0.35,
+ "steer_rate": 1.0,
+ "steer_wobble": 0.005,
+ "wobble_tau": 0.5
+}

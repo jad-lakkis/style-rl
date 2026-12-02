@@ -9,7 +9,7 @@ main{display:flex;flex-wrap:wrap;gap:14px;padding:10px 16px}
 canvas{border:1px solid #ddd;background:#fafafa;display:block;margin-bottom:4px}
 #map{cursor:grab}
 .left{width:840px}
-.panel{min-width:440px;max-width:560px}
+.panel{flex:0 1 500px;min-width:420px;max-width:500px}
 table{border-collapse:collapse;font-size:12.5px;width:100%}
 td,th{padding:2px 7px;text-align:right;border-bottom:1px solid #eee;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
@@ -28,6 +28,18 @@ input[type=range]{vertical-align:middle}
 .note{color:#555;font-size:12px}
 .hint{color:#666;font-size:12px}
 .neg{color:#0a6b3d}.pos{color:#a33}
+#coach{background:#0f2a43;color:#fff;border-radius:6px;padding:10px 14px 12px 14px;margin:8px 0;min-height:96px;border-left:6px solid #0072B2}
+#coach .top{display:flex;align-items:center;gap:10px;margin-bottom:5px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#9fc3e6}
+#coach .badge{background:#0072B2;color:#fff;border-radius:3px;padding:1px 8px;font-weight:600;letter-spacing:0;text-transform:none;font-size:13px}
+#coach .badge.straight{background:#2e8b57}#coach .badge.briefing,#coach .badge.debrief{background:#9a6b00}
+#coach .head{font-weight:600;font-size:15px;color:#fff;text-transform:none;letter-spacing:0}
+#coach .say{font-size:16.5px;line-height:1.45;min-height:48px}
+#coach .meta{font-size:11.5px;color:#8fb2d3;margin-top:6px}
+#coachlog .m{margin:3px 0;padding:3px 7px;border-left:3px solid #ddd;cursor:pointer;font-size:13px}
+#coachlog .m:hover{background:#f0f6fb}#coachlog .m.cur{border-left-color:#0072B2;background:#eef5fb}
+#coachlog .m .k{font-weight:600}#coachlog .m .h{color:#555}
+.llm{white-space:pre-wrap;font:11.5px/1.35 Consolas,ui-monospace,monospace;background:#f7f7f7;border:1px solid #e3e3e3;border-radius:4px;padding:6px 8px;margin:4px 0 8px;max-height:300px;overflow:auto}
+#llmbox summary{cursor:pointer;font-size:12.5px;color:#333;margin-top:4px}
 </style></head><body>
 <header><h1 id="h1">Lap replay</h1>
 <label id="drvlab">Driver <select id="drv"></select></label>
@@ -45,22 +57,23 @@ input[type=range]{vertical-align:middle}
 <canvas id="map" width="840" height="560"></canvas>
 <input type="range" id="scrub" min="0" max="1000" value="0" style="width:480px"> <span id="clock"></span>
 <div class="hint" id="hint" style="margin:0 0 6px 0"></div>
+<div id="coach" style="display:none"><div class="top"><span class="badge" id="c_badge"></span><span class="head" id="c_head"></span></div><div class="say" id="c_say"></div><div class="meta" id="c_meta"></div></div>
+<label id="c_stoplab" class="hint" style="display:none"><input type="checkbox" id="c_stop"> pause the replay at every coach message (press Play to go on)</label>
 <canvas id="trace" width="840" height="150"></canvas>
 <canvas id="diff" width="840" height="120"></canvas>
 <canvas id="gapc" width="840" height="125"></canvas>
 </div>
 <div class="panel">
 <table id="tab"></table>
-<div id="briefbox"><h3>The coaching brief (what the LLM would be given)</h3>
+<div id="coachbox" style="display:none"><h3>Coach messages (click one to jump there)</h3><div id="coachlog"></div></div>
+<div id="llmbox" style="display:none"><h3>LLM input for this message</h3><details open><summary>System prompt</summary><pre class="llm" id="c_sys"></pre></details><details open><summary>Message (task + card)</summary><pre class="llm" id="c_in"></pre></details></div>
+<div id="briefbox"><h3>Coaching brief (LLM input)</h3>
 <div class="btns"><button id="copyb">Copy the brief</button><button id="copyp">Copy the whole prompt</button><span class="hint" id="copied"></span></div>
 <div id="brief"></div></div>
-<h3>Sectors: time of each lap (click a row to zoom in; the laps then start together at the sector entry)</h3>
+<h3>Sectors (click a row to zoom in)</h3>
 <table id="sectab"></table>
-<h3>The 12 style numbers of each lap, as they are (each in its own unit)</h3>
+<h3>Style numbers</h3>
 <table id="sty"></table>
-<p class="note"><b>3D chase camera:</b> the camera follows the chosen lap from behind; every lap is a car on the road and its racing line is drawn on the asphalt, so you see how each one takes the corner. "At the same place" puts all cars at the same distance along the track, so only the line and the speed differ; "at the same moment" is a live race in which the faster laps pull away. Drag = look around the car, wheel = closer / further, double-click = reset the camera. Bottom left of the view: speed, brake (red) and throttle (green) of each lap.<br>
-All laps are the same car on the same track in the simulator, started on the line. In a sector view they all start at the sector entry at the same moment.
-"gap" = the seconds this lap needs less (-) or more (+) than the driver's run to reach the place where it is now (in a sector view: counted from the sector entry). "ahead" = metres in front of the driver's run at the same moment.</p>
 </div>
 </main>
 <script>
@@ -110,7 +123,7 @@ function draw2d(st){ ctx.fillStyle = "#fafafa"; ctx.fillRect(0, 0, cv.width, cv.
   for (const k of ORDER){ if (!on[k]) continue; const s = st[k], [X, Y] = P2(s.x, s.y); ctx.beginPath(); ctx.arc(X, Y, k === "driver" ? 7 : 6, 0, 6.2832); ctx.fillStyle = COL[k]; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke(); } }
 
 // ---- 3D chase camera (own small renderer: perspective projection, near-plane clipping, painter's order)
-const NEAR = 0.8, FPX = 600;
+const NEAR = 0.8; let FPX = 600;
 let C = null, BB = null;
 function setCam(st){ const lap = D.laps[camK()], s = st[camK()], q = posAtP(lap, s.p), a = posAtP(lap, s.p - 6), b = posAtP(lap, s.p + 10), psi0 = Math.atan2(b.y - a.y, b.x - a.x);
   const ang = psi0 + CAM.phi, cx = q.x - CAM.back * Math.cos(ang), cy = q.y - CAM.back * Math.sin(ang), tx = q.x + 10 * Math.cos(psi0), ty = q.y + 10 * Math.sin(psi0), tz = 0.8;
@@ -199,7 +212,7 @@ function draw(){ const st = states(), chase = $("view").value === "chase"; if (c
     else { const ah = s.p - st.driver.p; $("a_" + k).innerHTML = `<span class="${ah > 0 ? "neg" : "pos"}">${ah >= 0 ? "+" : ""}${ah.toFixed(1)} m</span>`; } }
   $("clock").textContent = sec ? `${sec.name}: ${t.toFixed(1)} s after the entry` : `t = ${t.toFixed(1)} s`;
   const [t0, t1] = tRange(); $("scrub").value = Math.round(1000 * (t - t0) / (t1 - t0));
-  traces(st); }
+  traces(st); coachUpdate(st.driver.p); }
 function build(){ D = DATA.drivers[$("drv").value];
   D.gs = 5; D.gn = Math.floor(D.L / D.gs) + 1; D.gv = {}; D.gt = {};
   for (const k of ORDER){ const lap = D.laps[k], arr = []; for (let j = 0; j < D.gn; j++){ const p = j * D.gs, i = idx(lap, p); arr.push(i === 0 ? lap.v[0] : lap.v[i - 1] + (lap.v[i] - lap.v[i - 1]) * (lap.p[i] > lap.p[i - 1] ? Math.min(1, Math.max(0, (p - lap.p[i - 1]) / (lap.p[i] - lap.p[i - 1]))) : 0)); } D.gv[k] = arr; }
@@ -214,9 +227,35 @@ function build(){ D = DATA.drivers[$("drv").value];
   $("sec").innerHTML = "<option value='-1'>whole lap</option>" + D.sectors.map((s, i) => `<option value='${i}'>${s.name}  (${Math.round(s.a)}-${Math.round(s.b)} m)</option>`).join("");
   const S_ = D.style; $("sty").innerHTML = "<tr><th>style number [unit]</th>" + ORDER.map(k => `<th style="color:${COL[k]}">${SHORT[k]}</th>`).join("") + "</tr>" +
     S_.keys.map((key, i) => `<tr><td title="${key}">${S_.plain[i]} [${S_.unit[i]}]</td>` + ORDER.map(k => `<td>${S_.vals[k][i].toFixed(2)}</td>`).join("") + "</tr>").join("");
-  renderBrief();
+  renderBrief(); coachInit();
   sec = null; $("sec").value = "-1"; fit(); t = 0; draw(); }
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+// ---- live coach: the messages of the LLM (tools/coach_live.py), each shown when the driver's car reaches its place
+let cCur = null, cType = null, cLogKey = null;
+function coachInit(){ const C = D.coach, on = !!C; $("coach").style.display = $("coachbox").style.display = on ? "" : "none"; $("llmbox").style.display = on && (C.system || (C.places || []).some(p => p.input)) ? "" : "none"; $("c_stoplab").style.display = on ? "" : "none"; cCur = null; cType = null; cLogKey = null; $("coachlog").innerHTML = ""; }
+function coachMeta(m){ const c = m.checks; if (!c) return ""; const n = c.numbers, bad = n.not_in_brief.length, card = m.source !== undefined && m.source !== null;
+  const chk = bad ? "CHECK: " + bad + " number(s) not from the data" : (card ? (n.quoted ? "the number comes from the data" : "no numbers") : "every number is in the brief (" + n.quoted + " checked)");
+  return (card && m.source ? "the data says: " + m.source + "  |  " : "") + (m.range ? m.range + "  |  " : "") + chk + "  |  " + (D.coach.model || ""); }
+function coachSet(m, animate){ cCur = m; const kd = m.kind === "briefing" || m.kind === "debrief" ? m.kind : "place"; $("c_in").textContent = m.input || ""; $("c_sys").textContent = (D.coach.system || {})[kd] || ""; $("c_badge").textContent = m.label; $("c_badge").className = "badge " + m.kind; $("c_head").textContent = m.headline || ""; $("c_meta").textContent = coachMeta(m);
+  cType = {text: m.text, t0: performance.now(), animate: animate}; coachTyping(); }
+function coachTyping(){ if (!cType) return; const n = cType.animate ? Math.floor((performance.now() - cType.t0) / 1000 * 70) : cType.text.length; $("c_say").textContent = cType.text.slice(0, n); if (n >= cType.text.length) cType = null; }
+function coachAt(p){ const C = D.coach; let cur = null; for (const pl of C.places){ if (p >= pl.a) cur = pl; else break; }
+  return cur ? Object.assign({key: cur.id, range: Math.round(cur.a) + "-" + Math.round(cur.b) + " m"}, cur) : null; }
+function coachLog(m){ const C = D.coach; if (!m || cLogKey === m.key) return; cLogKey = m.key;
+  const items = []; if (C.briefing) items.push({key:"briefing", label:"Before the lap", headline:C.briefing.headline, text:C.briefing.text, a:-1});
+  for (const pl of C.places){ if (m.kind === "debrief" || (m.kind !== "briefing" && pl.a <= (m.a === undefined ? 1e9 : m.a))) items.push({key:pl.id, label:pl.label, headline:pl.headline, text:pl.text, a:pl.a}); }
+  if (m.kind === "debrief" && C.debrief) items.push({key:"debrief", label:"After the lap", headline:C.debrief.headline, text:C.debrief.text, a:1e9});
+  $("coachlog").innerHTML = items.slice().reverse().map(x => `<div class="m${x.key === m.key ? " cur" : ""}" data-a="${x.a}"><span class="k">${esc(x.label)}</span> <span class="h">${esc(x.headline || "")}</span><br>${esc(x.text)}</div>`).join("");
+  $("coachlog").querySelectorAll(".m").forEach(e => e.onclick = () => { const a = parseFloat(e.dataset.a); if (sec){ $("sec").value = "-1"; setSector(); } t = a < 0 ? 0 : tAtP(D.laps.driver, a + 6); draw(); }); }
+function coachUpdate(p){ const C = D.coach; if (!C) return; const end = D.laps.driver.p[D.laps.driver.p.length - 1]; let m;
+  if (!sec && t <= 0.05 && !playing && C.briefing) m = Object.assign({key:"briefing", kind:"briefing", label:"Before the lap"}, C.briefing);
+  else if (!sec && p >= end - 10 && C.debrief) m = Object.assign({key:"debrief", kind:"debrief", label:"After the lap", a:1e9}, C.debrief);
+  else m = coachAt(p);
+  if (!m) return;
+  if (!cCur || cCur.key !== m.key){ coachSet(m, playing); coachLog(m);
+    if (playing && $("c_stop").checked && (m.kind === "corner" || m.kind === "straight")){ playing = false; $("play").textContent = "Play"; } }
+  else coachTyping(); }
 function renderBrief(){ const B = D.brief, box = $("brief"); if (!B){ box.innerHTML = "<i>No brief: run tools/coach_brief.py before tools/lap_report.py.</i>"; return; }
   box.innerHTML = B.sections.map(s => `<h4>${esc(s.heading)}</h4>` + s.items.map(x => x.bullet ? `<div class="b${x.corner ? " jump" : ""}" data-z="${x.zone || ""}" data-a="${x.apex || ""}">${esc(x.text)}</div>` : `<p>${esc(x.text)}</p>`).join("")).join("");
   box.querySelectorAll(".jump").forEach(e => e.onclick = () => jumpTo(e.dataset.z, parseFloat(e.dataset.a))); }
@@ -241,7 +280,19 @@ function loop(ts){ if (!playing) return; const [t0, t1] = tRange(); if (last !==
 $("play").onclick = () => { playing = !playing; $("play").textContent = playing ? "Pause" : "Play"; if (playing){ const [t0, t1] = tRange(); if (t >= t1) t = t0; last = null; requestAnimationFrame(loop); } };
 $("scrub").oninput = () => { const [t0, t1] = tRange(); t = t0 + $("scrub").value / 1000 * (t1 - t0); draw(); };
 $("drv").onchange = build; $("view").onchange = setView; $("sec").onchange = setSector; $("trail").onchange = draw; $("cam").onchange = draw; $("mode").onchange = draw;
-build(); setView();
+// ---- view size: as large as the window allows beside the panel (at least the old 840 x 560); the camera keeps its vertical field of view
+function sizeView(){ const W = Math.round(Math.max(840, Math.min(1500, window.innerWidth - 570))), H = Math.round(Math.max(560, Math.min(W * 0.62, window.innerHeight - 150)));
+  if (cv.width === W && cv.height === H) return;
+  document.querySelector(".left").style.width = W + "px"; cv.width = W; cv.height = H; for (const c of [tr, df, gc]) c.width = W;
+  $("scrub").style.width = Math.round(W * 0.6) + "px"; FPX = 600 * H / 560; }
+window.addEventListener("resize", () => { sizeView(); draw(); });
+sizeView(); build(); setView();
 const H = Object.fromEntries(location.hash.slice(1).split("&").filter(Boolean).map(p => p.split("=")));
-if (H.d){ $("drv").value = H.d; build(); } if (H.v){ $("view").value = H.v; setView(); } if (H.c){ $("cam").value = H.c; } if (H.m){ $("mode").value = H.m; } if (H.s){ $("sec").value = H.s; setSector(); } if (H.phi){ CAM.phi = parseFloat(H.phi); } if (H.back){ CAM.back = parseFloat(H.back); } if (H.h){ CAM.height = parseFloat(H.h); } if (H.t){ t = parseFloat(H.t); } draw();
+if (H.d){ $("drv").value = H.d; build(); } if (H.v){ $("view").value = H.v; setView(); } if (H.c){ $("cam").value = H.c; } if (H.m){ $("mode").value = H.m; } if (H.s){ $("sec").value = H.s; setSector(); } if (H.phi){ CAM.phi = parseFloat(H.phi); } if (H.back){ CAM.back = parseFloat(H.back); } if (H.h){ CAM.height = parseFloat(H.h); } if (H.t){ t = parseFloat(H.t); } if (H.r){ $("rate").value = H.r; } else if (D.coach){ $("rate").value = "0.5"; } if (H.stop){ $("c_stop").checked = true; } draw();
+if (H.selftest){ const seq = []; playing = true;          // #selftest=1: plays the lap without animation and writes which coach messages came in which order (for tests)
+  for (t = 0; t < D.laps.driver.lap_time; t += 0.25){ draw(); if (cCur && seq[seq.length - 1] !== cCur.key) seq.push(cCur.key); }
+  $("c_stop").checked = true; playing = true; cCur = null; cLogKey = null; t = 5; let n = 0; while (playing && n++ < 4000){ t += 0.25; draw(); }
+  const el = document.createElement("pre"); el.id = "selftest"; el.textContent = "SEQ " + seq.join(",") + " | STOP t=" + t.toFixed(2) + " key=" + (cCur && cCur.key) + " playing=" + playing + " | LOG " + $("coachlog").children.length;
+  document.body.appendChild(el); playing = false; $("c_stop").checked = false; t = 0; draw(); }
+if (H.play){ playing = true; $("play").textContent = "Pause"; last = null; requestAnimationFrame(loop); }          // #play=1 starts the replay by itself
 </script></body></html>

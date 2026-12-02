@@ -1,0 +1,23 @@
+{
+ "about": "Shape of the style zone around a target driver (style_rl/drive/zone.py). Per number the box half-width is scale x cap with scale = eps / reference_eps, in the spread units of style12.json. cap = the 99th percentile of how far a human driver's own single laps stray from their own median in that number (46 clean laps in 8 driver-track cells, AC Gym; results2/style_zone_design_2026-11-25/per_number_wobble.csv in the jad-race repository). Peak steering angle in corners is not a box number: it enters as the ratio of the commanded peak angle to the angle the corner geometrically needs, with the human range as the zone.",
+ "reference_eps": 0.5,
+ "cap": {
+  "B_mean_active": 0.954,
+  "B_event_peak_mean": 1.533,
+  "B_apply_rate": 1.745,
+  "B_release_rate": 0.713,
+  "T_apply_rate": 0.673,
+  "T_release_rate": 1.614,
+  "S_reversals_5deg_per_km": 0.769,
+  "S_mean_abs_rate": 0.516,
+  "S_corner_peak_angle": null,
+  "L_border_mean_m": 0.482,
+  "L_inside_dist_apex_m": 0.787,
+  "L_outside_dist_exit_m": 1.557
+ },
+ "ratio": {
+  "cap": 1.75,
+  "unit": 0.25,
+  "about": "peak |commanded steering wheel angle| / peak |angle the car's own path geometrically needs (atan(wheelbase x yaw rate / speed) x 13.4)| in the corner windows (apex -100 m .. +80 m), ratio of the corner means. 22 clean human laps on Monza: min 0.95, median 1.19, p90 1.55, max 1.73. unit = typical difference between drivers (spread-like unit of the ratio)."
+ }
+}

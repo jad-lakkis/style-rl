@@ -144,7 +144,7 @@ def fig_driving(name, at, g, segs, out):
 REPLAY = (Path(__file__).resolve().parent / "replay_template.html").read_text(encoding="utf-8")
 
 
-def replay(all_laps, all_info, all_sn, geo, out):
+def replay(all_laps, all_info, all_sn, geo, out, meta=None):
     data = {}
     dt = 0.1
     track = {"s": np.round(geo.s_geom.to_numpy(), 1).tolist(), "xl": np.round(geo.x_left.to_numpy(), 1).tolist(), "yl": np.round(geo.y_left.to_numpy(), 1).tolist(),
@@ -171,19 +171,33 @@ def replay(all_laps, all_info, all_sn, geo, out):
         sectors_ = [{"name": nm, "kind": kind, "a": float(lo), "b": float(min(hi, L))} for nm, kind, lo, hi in segs]
         bf = out / "coaching" / "brief_data.json"
         brief = json.loads(bf.read_text(encoding="utf-8")).get(name) if bf.is_file() else None
-        data[name] = {"dt": dt, "L": L, "vmax": vmax, "laps": out_laps, "zones": zones, "sectors": sectors_, "style": style, "brief": brief}
-    (out / "replay.html").write_text(REPLAY.replace("__DATA__", json.dumps({"track": track, "drivers": data}, separators=(",", ":"))), encoding="utf-8")
+        cl_file = out / "coaching" / f"coach_live_{name}.json"          # the live coach messages (tools/coach_live.py): the page shows each one when the driver's car reaches its place
+        coach = None
+        if cl_file.is_file():
+            cj = json.loads(cl_file.read_text(encoding="utf-8"))
+            keep = lambda m: None if not m else {k: m.get(k) for k in ("headline", "text", "checks", "source", "input")}      # noqa: E731
+            coach = {"model": f"{cj.get('model')} ({cj.get('provider')})", "reference": cj.get("reference"), "briefing": keep(cj.get("briefing")), "debrief": keep(cj.get("debrief")),
+                     "system": cj.get("system"),                                     # the system text given to the LLM, by kind of message (place, briefing, debrief)
+                     "places": [{k: pl.get(k) for k in ("id", "kind", "label", "a", "b", "headline", "text", "checks", "source", "input")} for pl in cj["places"]]}
+        data[name] = {"dt": dt, "L": L, "vmax": vmax, "laps": out_laps, "zones": zones, "sectors": sectors_, "style": style, "brief": brief, "coach": coach}
+    (out / "replay.html").write_text(REPLAY.replace("__DATA__", json.dumps({"track": track, "drivers": data, **(meta or {})}, separators=(",", ":"))), encoding="utf-8")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("data", type=Path)
     ap.add_argument("out", type=Path)
+    ap.add_argument("--drivers", nargs="+", default=["attacker", "smooth"], help="the driver folders of DATA to read")
+    ap.add_argument("--title", default=None, help="title of the replay page")
+    ap.add_argument("--name-driver", default=None, help="what the grey car is called in the page")
+    ap.add_argument("--name-ref", default=None, help="what the blue car is called in the page")
+    ap.add_argument("--about", default=None, help="a line of text under the header of the page")
+    ap.add_argument("--no-brief", action="store_true", help="hide the brief box of the page (the coach works from cards, not from the brief)")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     geo = pd.read_csv(ROOT / "data" / "tracks" / "monza_geometry.csv")
     all_laps, all_info, all_sn, summary = {}, {}, {}, []
-    for name in ("attacker", "smooth"):
+    for name in a.drivers:
         if not (a.data / name).is_dir():
             continue
         laps, info, sn = load(a.data / name)
@@ -201,7 +215,17 @@ def main():
         for k in LAPS:
             summary.append({"driver": name, "lap": NAME[k], "lap_time_s": info[k]["lap_time"], "gain_vs_driver_run_s": info["driver"]["lap_time"] - info[k]["lap_time"], "source": info[k]["source"]})
     pd.DataFrame(summary).round(3).to_csv(a.out / "summary.csv", index=False)
-    replay(all_laps, all_info, all_sn, geo, a.out)
+    meta = {}
+    if a.title:
+        meta["title"] = a.title
+    if a.name_driver or a.name_ref:
+        meta["names"] = {k: v for k, v in (("driver", a.name_driver), ("keep", a.name_ref)) if v}
+        meta["short"] = {k: v for k, v in (("driver", "driver's run"), ("keep", a.name_ref)) if v}
+    if a.about:
+        meta["about"] = a.about
+    if a.no_brief:
+        meta["nobrief"] = True
+    replay(all_laps, all_info, all_sn, geo, a.out, meta)
     print(pd.DataFrame(summary).round(2).to_string(index=False))
 
 

@@ -1,0 +1,23 @@
+{
+ "driver": "neutral",
+ "note": "generic twin for the replica: default knobs, lat_use 0.80 and brake_use 1.0. Measured 2026-11-26 on OCD (minimum-curvature line, margin 2.0): clean from all 4 other start points at lat_use 0.80 (91.4 s) and 0.82 (91.0 s), 3 of 4 at 0.84 (90.5 s), leaves the track at the chicane near station 990 from 0.88",
+ "lat_use": 0.8,
+ "brake_use": 1.0,
+ "accel_use": 1.0,
+ "speed_fraction": 1.0,
+ "brake_attack": 6.0,
+ "brake_release": 2.0,
+ "throttle_attack": 3.0,
+ "throttle_release": 5.0,
+ "full_throttle": true,
+ "look0": 3.0,
+ "look_gain": 0.35,
+ "steer_rate": 2.0,
+ "steer_wobble": 0.0,
+ "wobble_tau": 0.5,
+ "kp": 0.4,
+ "ki": 0.2,
+ "brake_p0": 0.26,
+ "brake_p1": 0.0082,
+ "brake_pmin": 0.15
+}

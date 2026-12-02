@@ -1,0 +1,18 @@
+{
+ "driver": "attacker",
+ "note": "starting guess before the fit on the replica (scripts/twin_fit.py): pedal limits set to the attacker's rate numbers, uses the whole grip-limited brake pedal, hands slightly busy | 2026-11-26: lat_use lowered to 0.85 (the twin leaves the track at the chicane near station 990 above about 0.87 on the replica)",
+ "lat_use": 0.85,
+ "brake_use": 1.0,
+ "accel_use": 1.0,
+ "speed_fraction": 1.0,
+ "brake_attack": 5.0,
+ "brake_release": 0.7,
+ "throttle_attack": 0.8,
+ "throttle_release": 2.8,
+ "full_throttle": true,
+ "look0": 3.0,
+ "look_gain": 0.35,
+ "steer_rate": 2.0,
+ "steer_wobble": 0.02,
+ "wobble_tau": 0.5
+}

@@ -18,6 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .body import Body
 from .config import EnvConfig, ObsConfig, OBS_DIM
 
 KEYS = ("latent_pi.0.weight", "latent_pi.0.bias", "latent_pi.2.weight", "latent_pi.2.bias", "latent_pi.4.weight", "latent_pi.4.bias", "mu.weight", "mu.bias", "log_std.weight", "log_std.bias")
@@ -60,8 +61,10 @@ def actor_tensors(model):
     return sd
 
 
-def export_actor(model, out_dir, *, meta=None, env_cfg=None, course=None):
-    """Writes actor.npz, actor.pt and manifest.json into out_dir (must not hold an exported actor yet). `meta` is stored as given (run name, steps, track, backend, git commit...)."""
+def export_actor(model, out_dir, *, meta=None, env_cfg=None, course=None, body=None):
+    """Writes actor.npz, actor.pt and manifest.json into out_dir (must not hold an exported actor yet). `meta` is stored as given (run name, steps, track, backend, git commit...).
+    `body`: the driver's body (body.Body) the actor was trained and tested with, e.g. the test environment's `env.unwrapped.body` at the end of a run (its cut-off is the gate's final one); without it the
+    body of env_cfg (EnvConfig.body_*) is stored. The runner must apply it to the actor's output (PortableActor.body())."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     if (out / "manifest.json").exists():
@@ -95,6 +98,11 @@ def export_actor(model, out_dir, *, meta=None, env_cfg=None, course=None):
     }
     if course is not None:
         manifest["course"] = {"name": course.name, "length_m": course.L, "margin_m": cfg.margin_m, "qss_lap_time_s": course.qss_lap_time_s}
+    if body is None:
+        body = Body(cfg.dt_s, cfg.body_steer_hz, cfg.body_steer_rate, cfg.body_throttle_rate, cfg.body_brake_rate, cfg.body_brake_cap, pedal_zero=-0.5 if cfg.pedal_deadzone else None,
+                    brake_grip=tuple(cfg.brake_grip) or None)
+    if body.active:
+        manifest["body"] = body.to_dict()                  # the runner applies it to every action before it reaches the car (and feeds the result back as the last action)
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1, default=str))
     return out
 
@@ -130,8 +138,14 @@ class PortableActor:
         rng = rng or np.random.default_rng()
         return np.tanh(mean + np.exp(log_std) * rng.standard_normal(3)).astype(np.float32)
 
+    def body(self):
+        """The driver's body of this actor (body.Body) or None: apply `body.step(action)` to every action before `controls`, `body.reset(first_command)` at the start of a lap, and use the stepped
+        command as the "last action" of the next observation (the training environment did the same). A body with a brake_grip needs the car's speed: `body.step(action, speed=v)` (m/s)."""
+        d = self.manifest.get("body")
+        return Body.from_dict(d) if d else None
+
     def controls(self, action):
-        """(steering road-wheel angle [rad], throttle pedal 0..1, brake pedal 0..1) for an action."""
+        """(steering road-wheel angle [rad], throttle pedal 0..1, brake pedal 0..1) for an action (after the body, if the actor has one)."""
         a = np.asarray(action, float)
         full_at = float(self.manifest["action"].get("pedal_full_at", 1.0))          # bundles exported before this field existed use the original mapping
         pedals = np.clip((a[1:] + 0.5) / (full_at + 0.5), 0.0, 1.0)

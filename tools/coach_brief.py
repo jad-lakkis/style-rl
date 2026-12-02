@@ -84,6 +84,64 @@ def corner_facts(df, corners):
     return res
 
 
+STEER_SWING = 0.022       # a steering reversal counts from this swing (units of full lock: about 5 degrees at the steering wheel, the size of the style number 'steering corrections')
+MIN_STRAIGHT = {"v_in": 1.5, "v_top": 1.0, "full_share": 0.10, "steer_moves_per_km": 4.0, "time_s": 0.05}
+
+
+def reversals(x, amp):
+    """Direction changes of a signal that swing by at least `amp` before the next change (hysteresis counter)."""
+    n, d, ext = 0, 0, float(x[0])
+    for v in map(float, x[1:]):
+        if d == 0:
+            if abs(v - ext) >= amp:
+                d, ext = (1 if v > ext else -1), v
+        elif d == 1:
+            if v > ext:
+                ext = v
+            elif ext - v >= amp:
+                n, d, ext = n + 1, -1, v
+        else:
+            if v < ext:
+                ext = v
+            elif v - ext >= amp:
+                n, d, ext = n + 1, 1, v
+    return n
+
+
+def straight_facts(df, lo, hi):
+    """What a lap does on the straight between stations lo and hi: the speed it comes in with and the top speed, how far into the straight it is on full throttle for good (first stretch of at
+    least 40 m at 0.95 or more), and how often it corrects the steering per km."""
+    p, v, thr, st = (df[c].to_numpy(float) for c in ("progress", "speed", "throttle", "steer"))
+    m = (p >= lo) & (p <= hi)
+    if m.sum() < 5:
+        return None
+    pm, fm = p[m], thr[m] >= 0.95
+    w = np.gradient(pm)
+    share = float((w * fm).sum() / max(w.sum(), 1e-9))                 # the share of the distance at full throttle (0.95 or more)
+    km = max(float(pm[-1] - pm[0]), 1.0) / 1000.0
+    return {"v_in": float(np.interp(lo, p, v)), "v_top": float(v[m].max()), "full_share": share, "steer_moves_per_km": reversals(st[m], STEER_SWING) / km}
+
+
+def straight_sentence(name, lo, hi, f0, f1, t0, t1):
+    """One sentence about a straight: the RL lap (f1, t1) against the driver's run (f0, t0); the time is always said, the other facts only when they differ enough."""
+    dt = t1 - t0
+    parts = [f"is {abs(dt):.2f} s {'faster' if dt < 0 else 'slower'} here ({t0:.2f} s to {t1:.2f} s)" if abs(dt) >= MIN_STRAIGHT["time_s"] else f"takes the same time ({t0:.2f} s against {t1:.2f} s)"]
+    if f0 and f1:
+        d = f1["v_in"] - f0["v_in"]
+        if abs(d) >= MIN_STRAIGHT["v_in"]:
+            parts.append(f"{'comes onto' if d > 0 else 'enters'} the straight {'faster' if d > 0 else 'slower'} ({f1['v_in']:.1f} against {f0['v_in']:.1f} m/s)")
+        d = f1["full_share"] - f0["full_share"]
+        if abs(d) >= MIN_STRAIGHT["full_share"]:
+            parts.append(f"is at full throttle for {100 * f1['full_share']:.0f} % of the straight, the driver's run for {100 * f0['full_share']:.0f} %")
+        d = f1["v_top"] - f0["v_top"]
+        if abs(d) >= MIN_STRAIGHT["v_top"]:
+            parts.append(f"reaches a {'higher' if d > 0 else 'lower'} top speed ({f1['v_top']:.1f} against {f0['v_top']:.1f} m/s)")
+        d = f1["steer_moves_per_km"] - f0["steer_moves_per_km"]
+        if abs(d) >= MIN_STRAIGHT["steer_moves_per_km"]:
+            parts.append(f"corrects the steering {f1['steer_moves_per_km']:.0f} times per km on this straight, the driver's run {f0['steer_moves_per_km']:.0f}")
+    return f"{name} ({lo:.0f}-{hi:.0f} m): the RL lap " + ", ".join(parts) + "."
+
+
 def line_sentence(laps, segs):
     """How far apart the lines of the driver's run and the RL lap are in the corner zones."""
     diffs = []
@@ -141,8 +199,17 @@ def corner_sentence(cn, f0, f1, shared=False):
     return f"T{cn}: the RL lap " + ", ".join(parts) + "." if parts else None
 
 
-def build(name, laps, info, sn, corners, segs):
-    """Returns (facts table, brief as markdown, brief as sections for the replay page) for one driver."""
+REFERENCE = {   # what the second lap is, in the sentence of the brief that introduces it
+    "style": "The RL lap that keeps the driver's style within its budget",
+    "human": "The reference lap (the fastest lap the RL agent found with its steering and pedal use inside what real drivers do)",
+    "fast": "The reference lap (the fastest reliable lap the RL agent found on this car; it is not limited to this driver's style)",
+    "feet": "The reference lap (an RL lap driven with this driver's own pedal habits built into the car: it is faster and stays close to his style)",
+}
+
+
+def build(name, laps, info, sn, corners, segs, kind="style"):
+    """Returns (facts table, brief as markdown, brief as sections for the replay page) for one driver. kind: what the second lap is: 'style' (RL lap that keeps the driver's style) or 'human'
+    (the fastest lap inside human limits, no style constraint)."""
     sec = sector_table(laps, segs)
     cf = {k: corner_facts(laps[k], corners) for k in TWO}
     rows = []
@@ -161,7 +228,6 @@ def build(name, laps, info, sn, corners, segs):
             add("corner", f"T{int(c.corner)}", lab, unit, cf["driver"][int(c.corner)][m], cf["keep"][int(c.corner)][m])
     for i, key in enumerate(sn.number):
         add("style", PLAIN[key], key, UNIT[key], sn.driver_run[i], sn.style_kept[i])
-    facts = pd.DataFrame(rows)
 
     sections = []
 
@@ -169,7 +235,7 @@ def build(name, laps, info, sn, corners, segs):
         return {"text": text, "bullet": bullet, "corner": corner, "zone": zone, "apex": apex}
 
     t0, t1 = info["driver"]["lap_time"], info["keep"]["lap_time"]
-    sections.append(("The laps", [item(f"The driver's run takes {t0:.2f} s. The RL lap that keeps the driver's style within its budget takes {t1:.2f} s, {t0 - t1:.2f} s faster. "
+    sections.append(("The laps", [item(f"The driver's run takes {t0:.2f} s. {REFERENCE[kind]} takes {t1:.2f} s, {t0 - t1:.2f} s faster. "
                                        f"Everything below compares the driver's run with this RL lap.", bullet=False)]))
     g = sec.sort_values("keep_vs_driver")
     gained = [r for r in g.itertuples() if r.keep_vs_driver <= -0.15]
@@ -196,6 +262,16 @@ def build(name, laps, info, sn, corners, segs):
     if quiet:
         items.append(item(f"No clear difference in: {', '.join(quiet)}."))
     sections.append(("Corner by corner (click a line to see the corner)", items))
+    st_items = []
+    for r in sec[sec.kind == "straight"].itertuples():
+        f0, f1 = straight_facts(laps["driver"], r.from_m, r.to_m), straight_facts(laps["keep"], r.from_m, r.to_m)
+        st_items.append(item(straight_sentence(r.sector, r.from_m, r.to_m, f0, f1, r.time_driver, r.time_keep), zone=r.sector))
+        if f0 and f1:
+            for m_, lab, unit in (("v_in", "speed at the start of the straight", "m/s"), ("v_top", "top speed", "m/s"), ("full_share", "share of the straight at full throttle", "0-1"),
+                                  ("steer_moves_per_km", "steering corrections", "per km")):
+                rows.append({"driver": name, "level": "straight", "item": r.sector, "metric": lab, "unit": unit, "driver_run": f0[m_], "rl_style_kept": f1[m_],
+                             "change": f1[m_] - f0[m_] if not (np.isnan(f0[m_]) or np.isnan(f1[m_])) else np.nan})
+    sections.append(("The straights", st_items))
     spread = sn.spread.to_numpy(float)
     ch = sn.style_kept.to_numpy(float) - sn.driver_run.to_numpy(float)
     order = np.argsort(-np.abs(ch) / spread)
@@ -219,14 +295,24 @@ def build(name, laps, info, sn, corners, segs):
         for x in its:
             md.append(("- " if x["bullet"] else "") + x["text"])
         md.append("")
-    return facts, "\n".join(md), [{"heading": h, "items": its} for h, its in sections]
+    return pd.DataFrame(rows), "\n".join(md), [{"heading": h, "items": its} for h, its in sections]
 
 
-PROMPT = """# Prompt for the coaching LLM (example for the {name})
+SYSTEM_INTRO = {
+    "style": "You are a racing coach. You receive facts measured on two simulated laps of the same car on the same track: the driver's run, and an RL lap that is faster while keeping the driver's style\n"
+             "within a budget. Coach the driver so that the driver's laps move toward the RL lap without losing the driver's style.",
+    "fast": "You are a racing coach. You receive facts measured on two simulated laps of the same car on the same track: the driver's run, and the fastest reliable lap a reinforcement-learning agent found on this car.\n"
+            "Coach the driver so that the driver's laps move toward that lap in small steps, one or two changes at a time; do not ask him to copy what is only the agent's habit (busy hands).",
+    "human": "You are a racing coach. You receive facts measured on two simulated laps of the same car on the same track: the driver's run, and a reference lap found by RL that is faster and that a human\n"
+             "can drive: its steering and pedal use stay inside the range of real drivers. Coach the driver so that the driver's laps move toward the reference lap in small steps, one or two changes at a time.",
+    "feet": "You are a racing coach. You receive facts measured on two simulated laps of the same car on the same track: the driver's run, and a faster lap found by RL with this driver's own pedal habits\n"
+            "built into the car (his throttle and brake speeds and his brake pressure), so it stays close to his style. Coach the driver so that his laps move toward that lap in small steps, keeping his way of driving.",
+}
+
+_PROMPT_TEMPLATE = """# Prompt for the coaching LLM (example for the {name})
 
 ## System
-You are a racing coach. You receive facts measured on two simulated laps of the same car on the same track: the driver's run, and an RL lap that is faster while keeping the driver's style
-within a budget. Coach the driver so that the driver's laps move toward the RL lap without losing the driver's style.
+{intro}
 
 Rules:
 1. Use only the facts in the brief. Quote numbers exactly, with their units. Never invent a corner, a number or a cause.
@@ -241,31 +327,39 @@ Rules:
 ## Task
 Write the coaching message for the {name} driver.
 """
+PROMPT = _PROMPT_TEMPLATE.replace("{intro}", SYSTEM_INTRO["style"])        # the prompt of the style-kept RL lap, to be .format(name=, brief=): what the earlier callers use
+
+
+def make_prompt(name, brief, kind="style"):
+    """The prompt for a reference lap of this kind ('style' or 'human', see REFERENCE)."""
+    return _PROMPT_TEMPLATE.replace("{intro}", SYSTEM_INTRO[kind]).format(name=name, brief=brief)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("data", type=Path)
     ap.add_argument("out", type=Path)
+    ap.add_argument("--drivers", nargs="+", default=["attacker", "smooth"], help="the driver folders of DATA to read")
+    ap.add_argument("--reference", choices=sorted(REFERENCE), default="style", help="what the RL lap is: style (keeps the driver's style within its budget) or human (the fastest lap inside human limits)")
     a = ap.parse_args()
     out = a.out / "coaching"
     out.mkdir(parents=True, exist_ok=True)
     corners = pd.read_csv(ROOT / "data" / "monza_corners.csv")
     allf, bdata = [], {}
-    for name in ("attacker", "smooth"):
+    for name in a.drivers:
         if not (a.data / name).is_dir():
             continue
         laps, info, sn = load(a.data / name)
         L = min(float(df.progress.iloc[-1]) for df in laps.values())
-        facts, brief, sections = build(name, laps, info, sn, corners, sectors(L))
-        prompt = PROMPT.format(name=name, brief=brief)
+        facts, brief, sections = build(name, laps, info, sn, corners, sectors(L), kind=a.reference)
+        prompt = make_prompt(name, brief, a.reference)
         (out / f"{name}_brief.md").write_text(brief, encoding="utf-8")
         (out / f"{name}_prompt.md").write_text(prompt, encoding="utf-8")
         bdata[name] = {"sections": sections, "markdown": brief, "prompt": prompt}
         allf.append(facts)
     pd.concat(allf).round(3).to_csv(out / "coach_facts.csv", index=False)
     (out / "brief_data.json").write_text(json.dumps(bdata, indent=1), encoding="utf-8")
-    print((out / "attacker_brief.md").read_text(encoding="utf-8"))
+    print((out / f"{a.drivers[0]}_brief.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

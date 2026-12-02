@@ -99,6 +99,16 @@ def init_output_bias(actor, action=(0.0, -0.275, -0.8), log_std=-1.0, weight_sca
         actor.log_std.bias.fill_(log_std)
 
 
+def zero_init_actor(actor, log_std=-2.0, weight_scale=0.01):
+    """Style twin + residual: the actor's mean output is ~0 (no correction: the car does what the twin does) for any observation, sigma ~ exp(log_std) in action units (the residual noise is that times
+    the authority rho of the environment)."""
+    with th.no_grad():
+        actor.mu.weight.mul_(weight_scale)
+        actor.mu.bias.zero_()
+        actor.log_std.weight.mul_(weight_scale)
+        actor.log_std.bias.fill_(log_std)
+
+
 def snapshot_state(model):
     """In-memory copy of everything the collapse guard must be able to restore: actor, critics, targets, alpha, optimizers."""
     import copy
@@ -120,3 +130,48 @@ def restore_state(model, snap):
         with th.no_grad():
             model.log_ent_coef.copy_(snap["log_alpha"])
         model.ent_coef_optimizer.load_state_dict(snap["alpha_opt"])
+
+
+def restore_actor(model, snap):
+    """Restore only the policy that drives (actor weights and its optimizer) from a snapshot; the critics, their targets and alpha keep what they have learned since
+    (a rollback must not throw away the critics' adaptation to a changed reward)."""
+    sd = {k: v for k, v in snap["policy"].items() if k.startswith("actor.")}
+    model.policy.load_state_dict(sd, strict=False)
+    model.actor.optimizer.load_state_dict(snap["actor_opt"])
+
+
+def load_widened(path, model, device="cpu"):
+    """Warm start into a network with MORE observation inputs (EnvConfig.style_obs): `model` is a freshly built model for the wider observation; every tensor of the saved agent is copied into it,
+    the first-layer weights column by column with zeros for the new inputs (the actor's new inputs are appended to the observation; the critics' input is [observation, action], so the zero columns
+    sit between the old observation and the action). The copied agent therefore acts and values exactly as before until it learns to use the new inputs. The entropy coefficient is copied too;
+    the optimizers start fresh."""
+    old = StagedSAC.load(path, device=device)
+    n_old = int(old.observation_space.shape[0])
+    n_new = int(model.observation_space.shape[0])
+    if n_new < n_old:
+        raise ValueError(f"the new observation ({n_new}) is smaller than the saved agent's ({n_old})")
+    src, dst = old.policy.state_dict(), model.policy.state_dict()
+    if set(src) != set(dst):
+        raise ValueError("the saved agent and the new model have different networks")
+    out = {}
+    for k, w in src.items():
+        d = dst[k]
+        if w.shape == d.shape:
+            out[k] = w.clone()
+            continue
+        if w.dim() != 2 or w.shape[0] != d.shape[0] or d.shape[1] - w.shape[1] != n_new - n_old:
+            raise ValueError(f"cannot widen tensor {k}: {tuple(w.shape)} -> {tuple(d.shape)}")
+        nw = th.zeros_like(d)
+        if k.startswith(("critic.", "critic_target.")):              # input = [observation, action]
+            n_act = w.shape[1] - n_old
+            nw[:, :n_old] = w[:, :n_old]
+            nw[:, n_new:] = w[:, n_old:]
+            assert n_act == d.shape[1] - n_new
+        else:                                                         # actor input = observation
+            nw[:, :n_old] = w
+        out[k] = nw
+    model.policy.load_state_dict(out)
+    if old.log_ent_coef is not None and model.log_ent_coef is not None:
+        with th.no_grad():
+            model.log_ent_coef.copy_(old.log_ent_coef.detach())
+    return model

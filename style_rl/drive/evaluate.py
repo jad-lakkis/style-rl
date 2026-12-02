@@ -13,6 +13,7 @@ class LapReport:
     truncation: str
     decisions: int
     trace: dict = field(repr=False, default_factory=dict)
+    crossings: list = field(default_factory=list)       # the times [s, evaluation clock] at which the car crossed the line (the first at the start of timed lap 1): the trace of lap 2 is [crossings[1], crossings[2]]
 
     @property
     def lap2_s(self):
@@ -31,21 +32,53 @@ def flying_lap(model, env, *, deterministic, seed=0, trace=False, start_s=None, 
     if start_speed is not None:
         options["start_speed"] = float(start_speed)
     obs, _ = env.reset(seed=int(seed), options=options)
-    rec = {k: [] for k in ("station_m", "x", "y", "speed", "e", "steer", "throttle", "brake", "time_s")} if trace else {}
+    rec = {k: [] for k in ("station_m", "x", "y", "speed", "e", "steer", "throttle", "brake", "time_s", "yaw_rate")} if trace else {}
     n = 0
     while True:
         a, _ = model.predict(obs, deterministic=deterministic)
         obs, r, term, trunc, info = env.step(a)
         n += 1
         if trace:
-            for k, v in (("station_m", info["station_m"]), ("x", e.state["x"]), ("y", e.state["y"]), ("speed", info["speed"]), ("e", info["e_ref"]), ("steer", float(a[0])),
-                         ("throttle", e._pedal(a[1])), ("brake", e._pedal(a[2])), ("time_s", info["time_s"])):
+            ex = info.get("executed_total", a)                  # with a style twin the car got twin + residual, not the policy's action alone
+            for k, v in (("station_m", info["station_m"]), ("x", e.state["x"]), ("y", e.state["y"]), ("speed", info["speed"]), ("e", info["e_ref"]), ("steer", float(ex[0])),
+                         ("throttle", e._pedal(ex[1])), ("brake", e._pedal(ex[2])), ("time_s", info["time_s"]), ("yaw_rate", e.state["yaw_rate"])):
                 rec[k].append(v)
         if term or trunc:
             break
     times = list(info.get("lap_times_s", []))
     clean = info["termination"] == "lap_complete" and len(times) == e.cfg.eval_laps
-    return LapReport(clean, times, str(info["termination"]), str(info["truncation"]), n, {k: np.asarray(v) for k, v in rec.items()})
+    return LapReport(clean, times, str(info["termination"]), str(info["truncation"]), n, {k: np.asarray(v) for k, v in rec.items()}, list(info.get("line_crossings_s", [])))
+
+
+def zone_report(rep, env):
+    """The style zone (zone.py) of a test lap: the 12 numbers of lap 2 (the flying lap), the angle ratio, the project distance D to the target, the zone distance D (peak angle as its ratio hinge),
+    the excess E at the target radius and whether the lap is inside the zone. None if the environment has no zone, the lap is not clean or the trace has no yaw rate (laps saved before the zone existed)."""
+    e = env.unwrapped
+    if e.zone is None or not rep.clean or "yaw_rate" not in rep.trace or len(rep.crossings) < 3:
+        return None
+    from .zone import KEYS, lap_numbers
+    z, tr = e.zone, rep.trace
+    t = np.asarray(tr["time_s"], float)
+    m = (t >= rep.crossings[1]) & (t <= rep.crossings[2])
+    if m.sum() < 50:
+        return None
+    qs = [e.course.match_centre(float(x), float(y)) for x, y in zip(np.asarray(tr["x"])[m], np.asarray(tr["y"])[m])]
+    q = {k: np.array([p[k] for p in qs], float) for k in ("progress_m", "lateral_m", "left_width_m", "right_width_m")}
+    steer = np.asarray(tr["steer"], float)[m] * z.deg_per_unit
+    need = np.array([z.need_deg(r, v) for r, v in zip(np.asarray(tr["yaw_rate"])[m], np.asarray(tr["speed"])[m])])
+    brake = np.asarray(tr["brake"], float)[m]
+    if getattr(z, "brake_grip", None):                                         # shares of the braking limit, the units of the targets (zone.py, body.grip_pedal)
+        from .body import grip_pedal
+        brake = brake / grip_pedal(z.brake_grip, np.asarray(tr["speed"], float)[m])
+    x, ratio = lap_numbers(t[m], np.asarray(tr["throttle"], float)[m], brake, steer, need, q, z.track, z.corners)
+    ex = z.spec.excess(x, ratio, e.cfg.reward.zone_eps)
+    ea = z.spec.excess(x, ratio, e.cfg.reward.zone_eps, mask=z.spec.ALL)          # all 12 numbers, whatever the charged set is
+    near, dist = z.spec.nearest(x)
+    ratio_ok = (not np.isfinite(ratio)) or ratio <= z.spec.ratio_cap
+    inside_paper = bool(ex["inside"]) and near == z.spec.name and ratio_ok                     # radius on the zone numbers + nearest driver + steering ratio
+    return {"keys": list(z.spec.keys), "D_zone_all": ea["D"], "E_all": ea["E"], "inside_all": bool(ea["inside"]),"numbers": {k: float(v) for k, v in zip(KEYS, x)}, "angle_ratio": None if not np.isfinite(ratio) else float(ratio), "D_project": z.spec.project_distance(x), "D_zone": ex["D"],
+            "E": ex["E"], "E_ball": ex["E_ball"], "E_box": ex["E_box"], "inside": bool(ex["inside"]), "nearest": near, "D_to_drivers": {k: round(v, 4) for k, v in dist.items()}, "ratio_ok": bool(ratio_ok), "inside_paper": inside_paper, "eps": float(e.cfg.reward.zone_eps), "e": {k: float(v) for k, v in zip(KEYS, ex["e"])},
+            "brake_units": "share of the braking limit" if getattr(z, "brake_grip", None) else "pedal"}
 
 
 def smoothness(trace, env):

@@ -10,6 +10,8 @@ from dataclasses import dataclass, field
 from .randomize import RandomizeConfig
 
 OBS_DIM = 159                  # 9 ego + 3 line errors + 20 x 6 preview + 3 last action + 2 x (9 ego + 3 action) history
+STYLE_OBS_DIM = 13             # EnvConfig.style_obs: appended after the 159 (the frozen contract is then NOT kept): the running gap of the 12 style numbers to the target (spread units, the angle as its ratio
+                               # term, clipped +-5) and the share of the lap driven so far
 
 
 @dataclass(frozen=True)
@@ -45,12 +47,25 @@ class RewardConfig:
     # jerk = second difference of the executed command over three decisions (a(t) - 2 a(t-1) + a(t-2)): a steady ramp costs nothing, a flick or a chatter costs a lot; the pedals are the applied
     # pedal values (0..1, after the dead zone), the steering is the action (+-1 = full lock). straightness = 1 where the reference line stays below straight_kappa for the next straight_ahead_m
     # metres, falling to 0 where it reaches it (so a turn-in is never penalised). The first two decisions of an episode are not charged (the history comes from the scripted driver).
+    # Human-limit terms (also multiplied by smooth_w and by the gate's scale, DrivingEnv.set_smooth_scale; 0 = off = the reward of every earlier run):
+    #   smooth_rate  x |steering(t) - steering(t-1)|      the hand speed itself (the jerk above lets a fast steady ramp go free; a human wheel moves 15-37 deg/s on average, our RL laps 70-200)
+    #   smooth_tap   x (reversal of a throttle or brake pedal: min(|step before|, |step after|) when the pedal goes up and then down or down and then up): a tap or a pump costs, a ramp and a hold do not
     smooth_w: float = 0.
     smooth_steer: float = 1.
     smooth_straight: float = 0.5
     smooth_pedal: float = 0.25
+    smooth_rate: float = 0.
+    smooth_tap: float = 0.
     straight_kappa: float = 1. / 800.    # [1/m]; Monza's gentlest bend (Curva Grande) is about 1/430
     straight_ahead_m: float = 80.
+    # Style zone (style_rl/drive/zone.py; "" = off = the reward of runs a1, a2 and q0-q3). zone_target names a driver of targets/style12.json. Every zone_every decisions the 12 style numbers of the lap
+    # driven so far are measured and the reward pays  -zone_w * (change of the zone excess E)  (the payments add up to -zone_w x E of the whole stretch driven; E in spread units, 0 = inside
+    # the zone of radius zone_eps). zone_w 0 = measure only (the evaluation logs the zone numbers of every test lap, the reward is unchanged).
+    zone_target: str = ""
+    zone_w: float = 0.
+    zone_eps: float = 0.72               # radius of the zone [spread units]; the training radius follows TrainConfig.zone_start_eps -> zone_eps (ZoneCallback)
+    zone_every: int = 25
+    zone_keys: tuple = ()                # the style numbers the reward charges (names of style_rl.dstyle.features.KEYS); () = all 12. The test laps report the charged set AND all 12
 
 
 @dataclass(frozen=True)
@@ -83,6 +98,20 @@ class EnvConfig:
     demo_throttle_boost: float = 0.0
     demo_brake_cap: float = 1.0          # the scripted driver never presses the brake pedal harder than this (the F1 car with 15 kN m of brakes locks its wheels above about 0.3)
     ref_line: str = ""                   # csv of the reference line (s_m, offset_m on the 2 m grid, tools/optimise_line.py); "" = the minimum-curvature line margin_m inside the borders
+    twin: str = ""                       # the style twin (twin.py): a JSON file or JSON text of its knobs; "" = none. With a twin the policy's action is a RESIDUAL: executed = twin command + rho x action
+    twin_rho: tuple = (0.10, 0.20, 0.20)     # authority of the residual per channel (steering, throttle, brake) until set_residual changes it (the gate widens it, train.ResidualCallback)
+    # The driver's body (body.py): the policy's command passes through hands and feet before the car gets it (human limits by construction, not by fines). The same stage runs in the Assetto Corsa runner
+    # (it travels in the portable actor's manifest). All off = the environment of every earlier run.
+    body_steer_hz: float = 0.0           # steering low-pass cut-off in Hz (two equal first-order stages); 0 = none. The gate (train.BodyCallback) moves it, DrivingEnv.set_body sets it
+    body_steer_rate: float = 0.0         # steering rate limit, action units per second (1.0 = a full lock per second); 0 = none
+    body_throttle_rate: tuple = (0.0, 0.0)   # throttle action slew limits (up, down), action units per second; 0 = none
+    body_brake_rate: tuple = (0.0, 0.0)      # brake action slew limits (up, down)
+    body_brake_cap: float = 1.0          # the brake action never goes above this (a driver who never brakes harder than his own peak pressure)
+    body_brake_floor: float = 0.0        # pedal 0..1: a pressed brake is pressed at least this hard (a driver who never brakes softly); 0 = none. The gate moves it (train.FeetCallback)
+    brake_grip: tuple = ()               # (p0, p1): the car's grip-limited brake pedal p0 + p1 x speed (m/s). Set = the driver's brake numbers are SHARES of the braking limit, the units of the driver
+                                         # model (environment/synthetic_driver.py): the zone measures brake / grip pedal, the body's brake floor and rates are multiplied by it at every decision.
+                                         # () = pedal units (runs before 2026-12-01). SF70H replica: (0.26, 0.0082)
+    style_obs: bool = False              # append the running style gap (STYLE_OBS_DIM numbers) to the observation; needs reward.zone_target. Changes the observation size: no AC export, no old demos
     grid_m: float = 1.0
     randomize: RandomizeConfig = field(default_factory=RandomizeConfig)    # domain randomisation (see randomize.py); off by default
     randomize_eval: bool = False         # randomise evaluation episodes too (off: lap times stay comparable)
@@ -94,6 +123,8 @@ class EnvConfig:
             raise ValueError("pedal_full_at must be in (-0.5, 1]")
         if self.train_inset_m < 0.0:
             raise ValueError("train_inset_m must not be negative")
+        if self.brake_grip and (len(self.brake_grip) != 2 or not float(self.brake_grip[0]) > 0.0):
+            raise ValueError("brake_grip is (p0, p1) with p0 > 0, or () for pedal units")
 
     def decisions(self, seconds):
         n = seconds / self.dt_s

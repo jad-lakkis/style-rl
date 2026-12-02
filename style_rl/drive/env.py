@@ -13,7 +13,10 @@ Observation  159 numbers, the frozen contract in config.py:
 Blend        set_blend(w, fraction): in training the executed action is (1 - w) * the agent's action + w * the scripted driver's action (the driver aims at `fraction` of the QSS
              ceiling). w is annealed from ~1 to 0 for the 'pure pursuit at the start, pure RL at the end' variant; w = 0 is the pure agent. Evaluation always runs the agent alone.
              info['executed_action'] is the action that was executed; the replay buffer must store it (StagedSAC does).
+Body         EnvConfig.body_* (body.py): the command passes through the driver's hands and feet (steering low-pass, pedal slew limits, brake cap) before the car gets it. The replay buffer keeps the
+             policy's own action (info['executed_action']); the car, the penalties, the "last action" of the next observation and the test laps see the command after the body (info['executed_total']).
 Reward       time_pbrs (config.RewardConfig): progress - time - terminal penalty + potential shaping -|e|. Terminal failures: a wheel off the track, wrong way, non-finite state.
+             Optional (default off): smoothness controls (smooth_*), and the style zone (zone_*, zone.py): -zone_w x the change of the excess of the running 12 style numbers over the zone.
              A stall (speed < 3 m/s for 2 s) is a truncation. The time limit is a truncation.
 """
 import math
@@ -24,7 +27,7 @@ import gymnasium as gym
 import numpy as np
 from gymnasium import spaces
 
-from .config import EnvConfig, OBS_DIM, pedal_from_action
+from .config import EnvConfig, OBS_DIM, STYLE_OBS_DIM, pedal_from_action
 from . import randomize
 from .demo import DemoDriver
 
@@ -50,10 +53,24 @@ class DrivingEnv(gym.Env):
         self.preview_scale = np.maximum(self.preview_d, o.preview_min_scale_m)[:, None, None]
         n = EGO + 3 + 6 * o.n_preview + 3 + (o.history - 1) * (EGO + 3)
         assert n == OBS_DIM, n
+        if cfg.style_obs:
+            if not cfg.reward.zone_target:
+                raise ValueError("style_obs needs reward.zone_target (the driver whose style gap is observed)")
+            n += STYLE_OBS_DIM
         self.observation_space = spaces.Box(-o.clip, o.clip, (n,), np.float32)
         self.action_space = spaces.Box(-1.0, 1.0, (3,), np.float32)
         self.demo = DemoDriver(course, cfg)
         self.teacher_w, self.teacher_f = 0.0, 0.85
+        self.twin, self.res_rho = None, None                   # style twin + residual (twin.py): executed = twin command + rho x the policy's action
+        if cfg.twin:
+            from .twin import StyleTwin, TwinKnobs
+            self.twin = StyleTwin(course, cfg, TwinKnobs.load(cfg.twin))
+            self.res_rho = np.asarray(cfg.twin_rho, float)
+        self.body = None                                       # the driver's body (body.py): hands and feet between the policy's command and the car; None = the command goes straight to the car
+        if cfg.body_steer_hz > 0.0 or cfg.body_steer_rate > 0.0 or any(x > 0.0 for x in (*cfg.body_throttle_rate, *cfg.body_brake_rate)) or cfg.body_brake_cap < 1.0 or cfg.body_brake_floor > 0.0:
+            from .body import Body
+            self.body = Body(cfg.dt_s, cfg.body_steer_hz, cfg.body_steer_rate, cfg.body_throttle_rate, cfg.body_brake_rate, cfg.body_brake_cap, pedal_zero=-0.5 if cfg.pedal_deadzone else None,
+                             brake_floor=cfg.body_brake_floor, pedal_span=cfg.pedal_full_at + 0.5 if cfg.pedal_deadzone else None, brake_grip=tuple(cfg.brake_grip) or None)
         self.focus_w, self.focus_p, self.focus_back_m = None, 0.0, (150.0, 600.0)      # failure-focused training starts, see set_focus
         ns = randomize.NOISE_STD                       # observation noise in the units of the scaled inputs (used only when a randomised episode asks for it)
         self._noise_ego = np.array([ns["speed"] / o.speed_scale_mps, ns["v_x"] / o.speed_scale_mps, ns["v_y"] / o.vy_scale_mps, ns["yaw_rate"] / o.yaw_rate_scale_radps,
@@ -69,7 +86,21 @@ class DrivingEnv(gym.Env):
         self.s_ref = 0.0
         self._a_prev2 = np.zeros(3, dtype=np.float32)          # the executed action two decisions back (smoothness controls)
         self._k = 0                                            # decisions of the agent in this episode
+        self.smooth_scale = 1.0                                # factor on the smoothness / human-limit reward (the gate's level, set_smooth_scale)
         self._straight, self._straight_ds = self._straightness_grid(course, cfg.reward)
+        self.zone = None                                       # style zone (zone.py): the running 12 numbers of the lap driven so far; the evaluation reads its spec
+        self.zone_eps, self.zone_scale = float(cfg.reward.zone_eps), 1.0
+        self._zone_E, self._zone_pay_sum, self._zone_pay_on = 0.0, 0.0, False
+        if cfg.reward.zone_target:
+            from .zone import RunningZone, ZoneSpec
+            self.zone = RunningZone(ZoneSpec(cfg.reward.zone_target, keys=cfg.reward.zone_keys), course.track_csv, cfg.wheelbase_m, cfg.steer_lock_rad, brake_grip=tuple(cfg.brake_grip) or None)
+
+    def set_zone(self, eps, scale=None):
+        """Radius of the style zone in the training reward and, optionally, the factor on its weight (ZoneCallback: the radius falls from the agent's present distance to the target radius, by the number of steps
+        or, with the gate, with the constraint level; scale = the gate's level, 0 = the zone costs nothing)."""
+        self.zone_eps = float(eps)
+        if scale is not None:
+            self.zone_scale = float(scale)
 
     @staticmethod
     def _straightness_grid(course, rw):
@@ -82,24 +113,69 @@ class DrivingEnv(gym.Env):
             m = np.maximum(m, np.roll(k, -j))                 # m[i] covers k[i + j]
         return np.clip(1.0 - m / rw.straight_kappa, 0.0, 1.0), float(tr.ds)
 
+    def set_smooth_scale(self, scale):
+        """Factor on the whole smoothness / human-limit reward (the gate's level: train.HumanLimitCallback). 1 = full weight (the default), 0 = off."""
+        self.smooth_scale = float(max(scale, 0.0))
+
     def smoothness_penalty(self, executed, prev1, prev2):
-        """The reward lost by this decision to the smoothness controls (config.RewardConfig): jerk of the steering and of the two pedals, and steering away from straight on a straight."""
+        """The reward lost by this decision to the smoothness and human-limit controls (config.RewardConfig): jerk of the steering and of the two pedals, steering away from straight on a straight,
+        the steering rate (hand speed) and the taps of the two pedals."""
         rw = self.cfg.reward
-        if rw.smooth_w <= 0.0:
+        if rw.smooth_w <= 0.0 or self.smooth_scale <= 0.0:
             return 0.0
-        jerk_s = jerk_p = 0.0
+        jerk_s = jerk_p = rate_s = tap_p = 0.0
         if self._k >= 2:
             jerk_s = abs(float(executed[0]) - 2.0 * float(prev1[0]) + float(prev2[0]))
+            rate_s = abs(float(executed[0]) - float(prev1[0]))
             for i in (1, 2):
-                jerk_p += abs(self._pedal(executed[i]) - 2.0 * self._pedal(prev1[i]) + self._pedal(prev2[i]))
+                p0, p1, p2 = self._pedal(prev2[i]), self._pedal(prev1[i]), self._pedal(executed[i])
+                jerk_p += abs(p2 - 2.0 * p1 + p0)
+                if (p2 - p1) * (p1 - p0) < 0.0:                      # the pedal turned round at the previous decision: up then down, or down then up
+                    tap_p += min(abs(p2 - p1), abs(p1 - p0))
         sg = float(self._straight[int(self.s / self._straight_ds) % len(self._straight)])
-        return float(rw.smooth_w * (rw.smooth_steer * jerk_s + rw.smooth_straight * sg * abs(float(executed[0])) + rw.smooth_pedal * jerk_p))
+        return float(rw.smooth_w * self.smooth_scale * (rw.smooth_steer * jerk_s + rw.smooth_straight * sg * abs(float(executed[0])) + rw.smooth_pedal * jerk_p + rw.smooth_rate * rate_s + rw.smooth_tap * tap_p))
 
     # --- controls ----------------------------------------------------------------------------------
     def set_blend(self, teacher_weight, fraction=None):
         self.teacher_w = float(np.clip(teacher_weight, 0.0, 1.0))
         if fraction is not None:
             self.teacher_f = float(fraction)
+
+    def set_residual(self, rho):
+        """Authority of the policy over the style twin: rho = (steering, throttle, brake) in action units, a number for all three or a vector; executed = clip(twin command + rho x action).
+        0 = the pure twin; the gate widens it while the laps stay reliable (train.ResidualCallback). Only for an environment with a twin."""
+        if self.twin is None:
+            raise RuntimeError("set_residual needs a style twin (EnvConfig.twin)")
+        self.res_rho = np.clip(np.broadcast_to(np.asarray(rho, float), (3,)).copy(), 0.0, 1.0)
+
+    def set_body(self, steer_hz):
+        """Cut-off of the steering filter of the driver's body in Hz (the gate tightens it, train.BodyCallback). Needs a body (EnvConfig.body_steer_hz > 0 or another body setting)."""
+        if self.body is None:
+            raise RuntimeError("set_body needs a body (set EnvConfig.body_steer_hz or another body_* setting)")
+        self.body.set_steer_hz(steer_hz)
+
+    def _style_gap(self, est, r_est):
+        """The style part of the observation: the running gap of the 12 numbers to the target (spread units; the peak-angle slot holds the ratio term (ratio - cap) / unit), clipped to +-5,
+        and the share of the lap driven so far."""
+        sp = self.zone.spec
+        g = (np.asarray(est, float) - sp.target) / sp.spread
+        from .zone import ANGLE
+        g[ANGLE] = (float(r_est) - sp.ratio_cap) / sp.ratio_unit
+        f = min(max(self._dist / self.course.L, 0.0), 1.0)
+        return np.concatenate([np.clip(g, -5.0, 5.0), [f]]).astype(np.float32)
+
+    def set_feet(self, throttle_up, brake_up, brake_floor, brake_down=None):
+        """The driver's feet (the gate tightens them, train.FeetCallback): pedal rise limits (action units per second), the brake floor (pedal) and optionally the brake release limit. Needs a body."""
+        if self.body is None:
+            raise RuntimeError("set_feet needs a body (set EnvConfig.body_* settings)")
+        self.body.set_feet(throttle_up, brake_up, brake_floor, brake_down)
+
+    def set_twin(self, knobs):
+        """Replace the style twin's knobs (the calibration loop, scripts/twin_fit.py); the authority rho stays as it is (0 if there was no twin before)."""
+        from .twin import StyleTwin, TwinKnobs
+        self.twin = StyleTwin(self.course, self.cfg, TwinKnobs.load(knobs))
+        if self.res_rho is None:
+            self.res_rho = np.zeros(3)
 
     def set_focus(self, weights, prob):
         """Training starts: with probability `prob` an episode starts 150-600 m before a station drawn from `weights` (one weight per equal bin around the lap), so that the policy practises the
@@ -169,7 +245,7 @@ class DrivingEnv(gym.Env):
         if noise > 0.0:
             line = line + noise * self._noise_line * self.np_random.standard_normal(3)
             preview = preview + noise * self._noise_preview * self.np_random.standard_normal(preview.size)
-        raw = np.concatenate([ego, line, preview, self.last_action, *self._hist])
+        raw = np.concatenate([ego, line, preview, self.last_action, *self._hist] + ([self._style_vec] if self.cfg.style_obs else []))
         self._push(ego)
         return np.clip(raw, -o.clip, o.clip).astype(np.float32)
 
@@ -231,11 +307,21 @@ class DrivingEnv(gym.Env):
                 raise RuntimeError(f"the start at station {s0:.1f} m leaves the track during the settle phase")
         else:
             raise RuntimeError(f"no start settled on the track in {self.cfg.max_start_attempts} attempts")
+        if self.twin is not None:
+            self.twin.sync(self.last_action)                  # the twin continues from the commands of the last settle decision
+        if self.body is not None:
+            self.body.reset(self.last_action)                 # the hands are already where the scripted driver left the wheel: no transient at the hand-over
         # hand-over: the episode counters start here
         self.t0 = self.state["time_s"]
         self.t, self._dist, self._stall_s, self.done = 0.0, 0.0, 0.0, False
         self._pending = self.last_action.copy()
         self._a_prev2, self._k = self.last_action.copy(), 0
+        self._zone_E, self._zone_pay_sum = 0.0, 0.0
+        self._zone_pay_on = self.zone is not None and self.cfg.reward.zone_w > 0.0 and not self.evaluation
+        self._zone_track = self._zone_pay_on or (self.zone is not None and self.cfg.style_obs)        # the style observation needs the running numbers in the test laps too
+        self._style_vec = np.zeros(STYLE_OBS_DIM, np.float32)
+        if self._zone_track:
+            self.zone.reset()
         self._phi = -self.cfg.reward.shaping_k * abs(self.e)
         self.max_time_s = self.cfg.eval_max_s if self.evaluation else self.cfg.max_episode_s
         L = self.course.L
@@ -258,9 +344,16 @@ class DrivingEnv(gym.Env):
         if action.shape != (3,) or not np.all(np.isfinite(action)):
             raise ValueError("action must be 3 finite numbers")
         executed = action
-        if self.teacher_w > 0.0 and not self.evaluation:
+        twin_a = None
+        if self.twin is not None and self.res_rho is not None:           # the policy only nudges the twin's commands; evaluation uses the same structure
+            twin_a = self.twin.act(self.state, self.s)
+            executed = np.clip(twin_a + self.res_rho * action, -1.0, 1.0).astype(np.float32)
+        elif self.teacher_w > 0.0 and not self.evaluation:
             a_t = self.demo.act(self.state, self.s, self.demo.lap_target(self.s, self.teacher_f, self.state["speed"]))
             executed = ((1.0 - self.teacher_w) * action + self.teacher_w * a_t).astype(np.float32)
+        pre_body = executed                                  # the policy's (or blend's) command: what the replay buffer stores
+        if self.body is not None:
+            executed = self.body.step(executed, speed=float(self.state["speed"]) if self.body.brake_grip else None)   # what the car gets: the command through the driver's hands and feet (the penalties, the next observation and the test laps see this); with brake_grip the brake floor and rates follow the speed
         prev_s, d0, t0 = self.s, self._dist, self.t
         a_prev1, a_prev2 = self.last_action, self._a_prev2
         applied = executed
@@ -289,6 +382,19 @@ class DrivingEnv(gym.Env):
                     cause = "wrong_way"
         pen = 0.0 if cause == "nonfinite" else self.smoothness_penalty(executed, a_prev1, a_prev2)
         self.last_action, self._a_prev2, self._k = executed, a_prev1, self._k + 1
+        zone_pay = 0.0
+        if self._zone_track and cause != "nonfinite":
+            sa, ta, ba = self._controls(applied)
+            q = self.q
+            self.zone.add(self.t, ta, ba, sa, q["progress_m"], q["lateral_m"], q["left_width_m"], q["right_width_m"], st["yaw_rate"], st["speed"])
+            if self._k % rw.zone_every == 0:                  # the 12 numbers of the lap so far, as an estimate that starts on the target and moves to the measurement with the share of the lap driven
+                est, r_est, _, _ = self.zone.estimate(self._dist)
+                if self._zone_pay_on:
+                    E = self.zone.spec.excess(est, r_est, self.zone_eps)["E"]
+                    zone_pay, self._zone_E = -rw.zone_w * self.zone_scale * (E - self._zone_E), E
+                    self._zone_pay_sum += zone_pay
+                if cfg.style_obs:
+                    self._style_vec = self._style_gap(est, r_est)
         if self.evaluation and cause != "nonfinite":
             j = len(self._crossings)
             if j < len(self._lines) and d0 < self._lines[j] <= self._dist:
@@ -297,7 +403,7 @@ class DrivingEnv(gym.Env):
             if cause is None and len(self._crossings) == len(self._lines):
                 cause = "lap_complete"
                 terminated = True
-        r = rw.a * ds - rw.b * dt - pen
+        r = rw.a * ds - rw.b * dt - pen + zone_pay
         if cause in TERMINAL:
             terminated = True
             r -= rw.penalty
@@ -307,10 +413,13 @@ class DrivingEnv(gym.Env):
         if not (terminated or truncated) and self.t >= self.max_time_s - 1e-9:
             truncated, trunc_cause = True, "time_limit"
         self.done = terminated or truncated
-        obs = np.zeros(OBS_DIM, np.float32) if cause == "nonfinite" else self._observation()
+        obs = np.zeros(self.observation_space.shape, np.float32) if cause == "nonfinite" else self._observation()
         info = {"progress_m": self._dist, "time_s": self.t, "termination": cause if terminated else None, "truncation": trunc_cause,
                 "e_ref": self.e if cause != "nonfinite" else math.nan, "heading_error": self.heading_err if cause != "nonfinite" else math.nan, "speed": st["speed"],
-                "station_m": self.s, "executed_action": executed, "smooth_pen": pen}
+                "station_m": self.s, "executed_action": action if twin_a is not None else pre_body, "executed_total": executed, "smooth_pen": pen, "zone_E": self._zone_E, "zone_pay": zone_pay,
+                "zone_pay_episode": self._zone_pay_sum}
+        if twin_a is not None:
+            info["twin_action"] = twin_a                  # executed_action stays the policy's own action (what the replay buffer stores); executed_total is what the car got
         if self.evaluation:
             c = self._crossings
             info["lap_times_s"] = [c[i + 1] - c[i] for i in range(len(c) - 1)]

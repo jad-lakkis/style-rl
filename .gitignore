@@ -9,3 +9,5 @@ external/
 data/demos*/
 data/f1/
 data/ac_sf70h/
+
+!agents/**/*.zip
