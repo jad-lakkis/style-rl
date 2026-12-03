@@ -193,6 +193,9 @@ def main():
     ap.add_argument("--name-ref", default=None, help="what the blue car is called in the page")
     ap.add_argument("--about", default=None, help="a line of text under the header of the page")
     ap.add_argument("--no-brief", action="store_true", help="hide the brief box of the page (the coach works from cards, not from the brief)")
+    ap.add_argument("--labels", nargs="+", default=None, help="names of the driver folders in the page's driver menu, as key=Name (e.g. attacker=Attacker real_a='Real A')")
+    ap.add_argument("--short-driver", default=None, help="short name of the grey car (label above the car)")
+    ap.add_argument("--short-ref", default=None, help="short name of the blue car (label above the car)")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     geo = pd.read_csv(ROOT / "data" / "tracks" / "monza_geometry.csv")
@@ -220,7 +223,9 @@ def main():
         meta["title"] = a.title
     if a.name_driver or a.name_ref:
         meta["names"] = {k: v for k, v in (("driver", a.name_driver), ("keep", a.name_ref)) if v}
-        meta["short"] = {k: v for k, v in (("driver", "driver's run"), ("keep", a.name_ref)) if v}
+        meta["short"] = {k: v for k, v in (("driver", a.short_driver or "driver's run"), ("keep", a.short_ref or a.name_ref)) if v}
+    if a.labels:
+        meta["labels"] = dict(x.split("=", 1) for x in a.labels)
     if a.about:
         meta["about"] = a.about
     if a.no_brief:

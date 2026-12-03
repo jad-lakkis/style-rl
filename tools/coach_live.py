@@ -33,6 +33,7 @@ from lap_report import load, sector_table  # noqa: E402
 PROMPT_VERSION = "live-4"
 CORNER_NAMES = {1: "Rettifilo chicane", 2: "Rettifilo chicane", 3: "Roggia chicane", 4: "Roggia chicane", 5: "Lesmo 1", 6: "Lesmo 2", 7: "Ascari chicane", 8: "Ascari chicane", 9: "Ascari chicane",
                 10: "Parabolica"}
+STRAIGHT_NAMES = {"S0": "Main straight", "S1": "Curva Grande", "S2": "Straight to Ascari", "S3": "Back straight", "S4": "Run to the line"}
 ZONE_NAMES = {"C1": "the Rettifilo chicane", "C2": "Roggia and the two Lesmos", "C3": "the Ascari chicane", "C4": "the Parabolica"}
 MAX_WORDS = {"place": 32, "briefing": 50, "debrief": 70}
 
@@ -68,6 +69,22 @@ HOW YOU SPEAK
 
 ANSWER FORMAT
 Reply with one JSON object and nothing else: {{"headline": "<2 to 4 words that name the main thing, such as 'Brake later' or 'Keep it'>", "say": "<the radio message>"}}"""
+
+MAX_WORDS_FORMAL = {"place": 75, "briefing": 70, "debrief": 100}
+LIVE_SYSTEM_FORMAL = """You are the performance coach of {who}. You address the driver during the lap, in a formal and precise register suitable for a written report.
+{style}
+For every place he reaches you get a CARD: the time lost there, the ONE main change, and the measured numbers of the place for his lap ("you") and for the faster reference lap that stays inside his driving style ("reference"), with the difference. The card is all you know about this place.
+
+REGISTER
+- At most {words} words, two to four complete sentences. Begin with the place as the card names it ("Turn 1, Rettifilo chicane:", "Curva Grande:"); never use codes such as T1 or S1, never mention "the card".
+- First the main change, stated as an instruction with its numbers: his value, the reference value and the difference ("Initiate braking 121 m before the apex instead of 186 m, i.e. 65 m later."). Every "difference" on the card is what the REFERENCE does compared with him; state it as what HE should do.
+- Then the time lost at this place and at most two further numbers from the card that support the change (for example minimum speed or exit speed).
+- Use only numbers written on the card, exactly as written, always with the unit (m, km/h, %, s). No rounding, no new numbers, no conversions.
+- Technical but plain terms: braking point, braking distance, minimum speed, throttle application, exit speed, apex. No colloquialisms, no exclamation marks, no emojis, no lists, no praise.
+- If the card says KEEP, state that his execution here matches or exceeds the reference, give the card's supporting numbers, and advise him to maintain it.
+
+ANSWER FORMAT
+Reply with one JSON object and nothing else: {{"headline": "<2 to 5 words naming the main change, such as 'Later braking point' or 'Maintain execution'>", "say": "<the message>"}}"""
 
 TASKS = {"place": "Here is the card for the place he is at now. Write the radio message.",
          "briefing": "The lap is about to start. Here is the card for the briefing. Write what you tell him before he goes: where the time is and how you will work, in at most {words} words.",
@@ -316,6 +333,7 @@ LABEL = re.compile(r"\b[TCS]\d+(?:\s*(?:-|to|and)\s*[TC]?\d+)?\b")
 
 def digits_in(text):
     """The numbers in a message, not counting place names (T3, S1, T3 to T6, Lesmo 1)."""
+    text = re.sub(r"\bTurns?\s*\d+(?:\s*(?:-|to|and)\s*\d+)?", " ", text)
     return re.findall(r"\d+(?:\.\d+)?", LABEL.sub(" ", re.sub(r"Lesmo\s*[12]", "Lesmo", text)))
 
 
@@ -412,7 +430,10 @@ def main(argv=None):
     ap.add_argument("--only", nargs="+", default=None, help="only these places (T3, S1, briefing, debrief)")
     ap.add_argument("--dry-run", action="store_true", help="print the cards and the system text and stop (nothing is sent)")
     ap.add_argument("--detail", action="store_true", help="detailed coaching (prompt live-5-detail): every measured number of each place for both laps, longer messages")
+    ap.add_argument("--formal", action="store_true", help="formal register for reports and figures (implies --detail): instruction with its numbers, the time lost and at most two supporting numbers, at most 75 words")
     a = ap.parse_args(argv)
+    if a.formal:
+        a.detail = True
     laps, info, sn = load(a.data / a.driver)
     corners = pd.read_csv(ROOT / "data" / "monza_corners.csv")
     L = min(float(df.progress.iloc[-1]) for df in laps.values())
@@ -429,10 +450,14 @@ def main(argv=None):
         else:
             r = sec[sec.sector == pl["id"]].iloc[0]
             cards.append((pl, straight_card(pl, cb.straight_facts(laps["driver"], r.from_m, r.to_m), cb.straight_facts(laps["keep"], r.from_m, r.to_m), shares.get(pl["id"], 0.0))))
+    lost = {}
     if a.detail:                                          # every corner its own message, with all its numbers and the time lost there
         for pl, c in cards:
             x = place_time_lost(laps, pl["a"], pl["b"])
             c["time_here"] = f"you lose {x:.2f} seconds here" if x >= 0.005 else (f"you gain {-x:.2f} seconds here" if x <= -0.005 else "the same time here")
+            lost[pl["id"]] = x
+            if a.formal and x <= -0.05:                    # he is already quicker here than the reference: the formal coach tells him to maintain it, with the numbers that show it
+                c.update({"keep": True, "main": None, "number": None, "also": [], "so_that": []})
             if pl["kind"] == "corner":
                 c["numbers"] = detail_corner(pl, cf["driver"][pl["corner"]], cf["keep"][pl["corner"]], laps)
                 f0, f1 = cf["driver"][pl["corner"]], cf["keep"][pl["corner"]]           # the main line from the rounded numbers, so it matches them
@@ -447,11 +472,29 @@ def main(argv=None):
                 c["numbers"] = detail_straight(cb.straight_facts(laps["driver"], r.from_m, r.to_m), cb.straight_facts(laps["keep"], r.from_m, r.to_m))
     else:
         cards = merge_same(cards)
+    if a.formal:
+        for pl, c in cards:
+            if pl["kind"] == "straight":
+                pl["label"] = STRAIGHT_NAMES.get(pl["id"], pl["label"])
+                c["name"] = pl["label"]
+                if c["keep"] and lost.get(pl["id"], 0.0) >= 0.05:          # no KEEP where he loses time: the straight's own main thing
+                    v = c.get("numbers", {}).get("speed onto the straight, km/h", {})
+                    try:
+                        slower_in = float(v.get("reference", "nan")) > float(v.get("you", "nan"))
+                    except ValueError:
+                        slower_in = False
+                    c.update({"keep": False, "main": "carry more speed out of the last corner onto the straight" if slower_in else "stay flat out for more of the straight", "number": None})
+            else:
+                pl["label"] = f"Turn {pl['corner']} {pl.get('name', '')}".strip()
+                c["place"] = pl["label"]
     bcard, bnums = briefing_card(t0, t1, sec, a.reference)
     dcard, dnums = debrief_card(cards, shares)
     if a.detail:
         bcard["seconds_lost_by_part"] = {(ZONE_NAMES.get(r.sector.split()[0], r.sector) if r.kind == "corners" else f"straight {r.sector}"): f"{-r.keep_vs_driver:.2f}"
                                          for r in sec.itertuples() if -r.keep_vs_driver >= 0.005}
+        if a.formal:                                     # the debrief in order of the time lost at the place
+            top = sorted([(lost.get(pl["id"], 0.0), pl, c) for pl, c in cards if not c["keep"] and lost.get(pl["id"], 0.0) >= 0.05], key=lambda r: -r[0])[:3]
+            dcard["work_on_next_lap_in_this_order"] = [{"where": pl["label"], "do": c["main"]} for _, pl, c in top]
         by_label = {pl["label"]: c for pl, c in cards}
         for it in dcard["work_on_next_lap_in_this_order"]:
             c = by_label.get(it["where"], {})
@@ -468,10 +511,11 @@ def main(argv=None):
             print(f"  {pl['id']:4s} {json.dumps({k: v for k, v in c.items() if k not in ('place', 'name', 'type')})}")
         print("  briefing", json.dumps(bcard))
         print("  debrief ", json.dumps(dcard))
-        print("\n--- system ---\n" + (LIVE_SYSTEM_DETAIL if a.detail else LIVE_SYSTEM).format(who=who, style=style, words=(MAX_WORDS_DETAIL if a.detail else MAX_WORDS)["place"]))
+        SYS, WORDS = (LIVE_SYSTEM_FORMAL, MAX_WORDS_FORMAL) if a.formal else ((LIVE_SYSTEM_DETAIL, MAX_WORDS_DETAIL) if a.detail else (LIVE_SYSTEM, MAX_WORDS))
+        print("\n--- system ---\n" + SYS.format(who=who, style=style, words=WORDS["place"]))
         return 0
-    SYS, WORDS = (LIVE_SYSTEM_DETAIL, MAX_WORDS_DETAIL) if a.detail else (LIVE_SYSTEM, MAX_WORDS)
-    result = {"driver": a.driver, "provider": a.provider, "model": a.model, "reference": a.reference, "prompt_version": PROMPT_VERSION + ("-detail" if a.detail else ""),
+    SYS, WORDS = (LIVE_SYSTEM_FORMAL, MAX_WORDS_FORMAL) if a.formal else ((LIVE_SYSTEM_DETAIL, MAX_WORDS_DETAIL) if a.detail else (LIVE_SYSTEM, MAX_WORDS))
+    result = {"driver": a.driver, "provider": a.provider, "model": a.model, "reference": a.reference, "prompt_version": PROMPT_VERSION + ("-formal" if a.formal else ("-detail" if a.detail else "")),
               "created": time.strftime("%Y-%m-%d %H:%M:%S"), "system_sha256": hashlib.sha256(SYS.encode("utf-8")).hexdigest(), "driver_lap_s": t0, "reference_lap_s": t1, "L": L,
               "briefing": None, "places": [], "debrief": None,
               "system": {kind: SYS.format(who=who, style=style, words=w) for kind, w in WORDS.items()}}      # the exact system text of each kind of message (shown on the replay page)
