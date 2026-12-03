@@ -66,6 +66,7 @@ class RewardConfig:
     zone_eps: float = 0.72               # radius of the zone [spread units]; the training radius follows TrainConfig.zone_start_eps -> zone_eps (ZoneCallback)
     zone_every: int = 25
     zone_keys: tuple = ()                # the style numbers the reward charges (names of style_rl.dstyle.features.KEYS); () = all 12. The test laps report the charged set AND all 12
+    zone_identity: float = -1.0          # >= 0: identity term of the zone (paper rule "the driver must be the nearest"): E += max(D_own - min D_other + zone_identity, 0) over the zone numbers; < 0 = off
 
 
 @dataclass(frozen=True)

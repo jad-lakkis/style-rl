@@ -73,6 +73,7 @@ def main():
     ap.add_argument("--zone", default=None, choices=["attacker", "smooth", "neutral"], help="style zone around this driver of targets/style12.json (style_rl/drive/zone.py): the reward pays for the 12 style numbers "
                     "of the lap driven so far leaving the zone, and every test lap logs its zone numbers; the fastest valid (gated, inside the zone) checkpoint is saved as best_zone.zip")
     ap.add_argument("--zone-w", type=float, default=None, help="reward per spread unit of zone excess (default 60 with --zone; 0 = measure and log only, the reward is unchanged)")
+    ap.add_argument("--zone-identity", type=float, default=None, help="identity term of the zone: the excess also pays max(D_own - D_nearest_other + this margin, 0) over the zone numbers, so the lap moves until its own driver is the nearest (paper rule); default off")
     ap.add_argument("--zone-eps", type=float, default=0.72, help="radius of the zone, spread units (0.72 = half the distance between the attacker and the smooth target)")
     ap.add_argument("--zone-start-eps", type=float, default=3.0, help="training radius when the actor is released; it falls linearly to --zone-eps over --zone-anneal steps (0 = fixed radius)")
     ap.add_argument("--zone-anneal", type=int, default=300_000)
@@ -141,6 +142,8 @@ def main():
         zn = {"zone_target": a.zone, "zone_w": 60.0 if a.zone_w is None else a.zone_w, "zone_eps": a.zone_eps}
         if a.zone_every:
             zn["zone_every"] = a.zone_every
+        if a.zone_identity is not None:
+            zn["zone_identity"] = float(a.zone_identity)
         if a.zone_keys:
             zn["zone_keys"] = tuple(k.strip() for k in a.zone_keys.split(",") if k.strip())
         env = replace(env, reward=replace(env.reward, **zn))

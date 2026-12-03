@@ -348,3 +348,24 @@ def test_the_feet_stop_tightening_at_feet_pmax_while_the_zone_follows_the_gate()
     assert capped[2] == pytest.approx(0.75 * 0.72) and full[2] == pytest.approx(0.72)
     assert full[0] < capped[0] and full[1] < capped[1] and full[3] < capped[3]
     assert ZoneGate(3.0, 0.72, p=1.0).eps() == pytest.approx(0.72)       # the zone radius still reaches the full style
+
+
+def test_the_identity_term_pays_until_the_own_driver_is_the_nearest(course):
+    """zone_identity: max(D_own - D_nearest_other + margin, 0) over the zone numbers; 0 on the own target, > 0 next to another driver; off by default."""
+    six = ["B_apply_rate", "B_release_rate", "T_apply_rate", "S_reversals_5deg_per_km", "S_mean_abs_rate", "L_outside_dist_exit_m"]
+    z = ZoneSpec("smooth", targets_dir=ROOT_DIR / "targets_f1", keys=six)
+    assert z.identity_excess(z.target, 0.05) == 0.0
+    w = z.others["wide"]
+    assert z.identity_excess(w, 0.0) == pytest.approx(z.nearest(w)[1]["smooth"])         # on Wide: pays the whole distance to Smooth
+    mid = 0.5 * (z.target + w)
+    assert z.identity_excess(mid, 0.1) == pytest.approx(0.1)                               # half way: only the margin
+    assert RewardConfig().zone_identity < 0.0
+    # in the environment the identity term adds to the excess (the payments still add up to -zone_w x E)
+    env = make_env(course, zone_target="attacker", zone_w=7.0, zone_every=25, zone_identity=5.0)
+    env.set_zone(3.0)
+    steps = drive(env, 400)
+    pays = [i["zone_pay"] for _, i in steps]
+    assert steps[-1][1]["zone_E"] > 0.0 and sum(pays) == pytest.approx(-7.0 * steps[-1][1]["zone_E"], abs=1e-9)
+    plain = make_env(course, zone_target="attacker", zone_w=7.0, zone_every=25)
+    plain.set_zone(3.0)
+    assert steps[-1][1]["zone_E"] > drive(plain, 400)[-1][1]["zone_E"]

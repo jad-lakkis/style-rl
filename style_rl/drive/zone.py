@@ -87,6 +87,15 @@ class ZoneSpec:
         best = min(dist, key=dist.get)
         return best, dist
 
+    def identity_excess(self, x, margin, mask=None):
+        """Identity term of the zone: max(D to the own target - D to the nearest other driver + margin, 0), plain style distance over the zone's numbers (or mask), nan = on target.
+        0 once the own driver is the nearest by at least `margin` (the paper's identity rule with a safety margin)."""
+        mk = self.mask if mask is None else np.asarray(mask, bool)
+        x = np.where(np.isfinite(x), np.asarray(x, float), self.target)
+        d_own = float(np.mean(np.abs(x - self.target)[mk] / self.spread[mk]))
+        d_oth = min(float(np.mean(np.abs(x - v)[mk] / self.spread[mk])) for v in self.others.values())
+        return max(d_own - d_oth + float(margin), 0.0)
+
     def project_distance(self, x):
         """The project's plain style distance D (absolute degrees for the peak angle) of a lap to the target, for comparison with the earlier numbers."""
         return float(np.mean(np.abs(np.asarray(x, float) - self.target) / self.spread))

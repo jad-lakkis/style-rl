@@ -391,6 +391,8 @@ class DrivingEnv(gym.Env):
                 est, r_est, _, _ = self.zone.estimate(self._dist)
                 if self._zone_pay_on:
                     E = self.zone.spec.excess(est, r_est, self.zone_eps)["E"]
+                    if rw.zone_identity >= 0.0:
+                        E += self.zone.spec.identity_excess(est, rw.zone_identity)
                     zone_pay, self._zone_E = -rw.zone_w * self.zone_scale * (E - self._zone_E), E
                     self._zone_pay_sum += zone_pay
                 if cfg.style_obs:
