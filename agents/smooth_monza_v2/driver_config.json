@@ -1,0 +1,44 @@
+{
+  "name": "smooth",
+  "description": "Jad's Smooth on Monza, trained on the v2 car (ac_sf70h_v2): gentle, early braking, slow release, gradual throttle, few steering corrections",
+  "source_agent": "TO BE FILLED: agents/smooth_monza_v2/<agent>.zip, added when the v2 training ends (3 Dec 2026)",
+  "source_agent_md5": "TO BE FILLED",
+  "style_rl_commit": "b4a8656 or later (needs targets_f1v2 and --zone-identity)",
+  "style_targets": "targets_f1v2 (set STYLE_TARGETS=targets_f1v2; targets_f1 holds the v1 numbers)",
+  "env_flags": [
+    "--car", "ac_sf70h_v2",
+    "--pedal-full-at", "0.7",
+    "--train-inset-m", "0.2",
+    "--smooth", "2.0",
+    "--smooth-rate", "8",
+    "--smooth-tap", "2",
+    "--ref-line", "targets_f1v2/lines/smooth_monza_m2.csv",
+    "--feet", "smooth",
+    "--feet-gate",
+    "--feet-release",
+    "--feet-pmax", "TO BE FILLED (the pedal-limit level of the selected agent)",
+    "--zone", "smooth",
+    "--zone-w", "80",
+    "--zone-eps", "0.72",
+    "--zone-keys", "B_apply_rate,B_release_rate,T_apply_rate,S_reversals_5deg_per_km,S_mean_abs_rate,L_outside_dist_exit_m",
+    "--zone-identity", "0.05",
+    "--zone-start-eps", "3.0",
+    "--zone-gate",
+    "--zone-gate-score", "1.040",
+    "--zone-gate-p0", "1.0"
+  ],
+  "train_flags": [
+    "--n-envs", "8",
+    "--torch-threads", "1",
+    "--init-keep-alpha"
+  ],
+  "numbers": {
+    "own_lap_v2_s": 94.88,
+    "qss_own_line_v2_s": 91.25,
+    "gate_score": "94.88 / 91.25 = 1.040",
+    "style_six_v2": {"B_apply_rate": 2.6895, "B_release_rate": 0.5087, "T_apply_rate": 0.4184, "S_reversals_5deg_per_km": 3.3016, "S_mean_abs_rate": 21.7329, "L_outside_dist_exit_m": 3.9037},
+    "brake_floor_B_mean_active": 0.4485,
+    "nearest_other_drivers_six": {"wide": 0.43, "real_b": 0.50, "precise": 0.53},
+    "md5": {"targets_f1v2/style12.json": "3c53e16685ed7b812676600f0d857636", "targets_f1v2/lines/smooth_monza_m2.csv": "3df5c6e2fd2f3f7a95f7989dc252a0e0"}
+  }
+}
