@@ -39,7 +39,10 @@ input[type=range]{vertical-align:middle}
 #legend .it{display:flex;align-items:center;gap:7px}
 #legend .sw{width:13px;height:13px;border-radius:2px;box-shadow:none}
 body.fig header{border-bottom:1px solid #ccd;padding:10px 20px}
-body.fig header label,body.fig header button,body.fig #about,body.fig .panel,body.fig #hint,body.fig #scrub,body.fig #clock,body.fig #c_stoplab,body.fig #diff{display:none!important}
+body.fig #about,body.fig .panel,body.fig #hint,body.fig #diff{display:none!important}
+body.fig header{row-gap:8px}
+body.fig #legend{flex-basis:100%;order:-1}
+body.fig h1{order:-2}
 body.fig #legend{display:flex}
 body.fig h1{font:600 18px/1.3 Georgia,"Times New Roman",serif}
 body.fig main{padding:12px 20px}
@@ -59,7 +62,7 @@ body.fig canvas{border-color:#c9ced3}
 <label id="modelab">Cars placed <select id="mode"><option value="place">at the same place on the track</option><option value="moment">at the same moment (live race)</option></select></label>
 <label>Sector <select id="sec"></select></label>
 <button id="play">Play</button>
-<label>Speed <select id="rate"><option value="0.1">0.1x</option><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select></label>
+<label id="ratelab">Speed <select id="rate"><option value="0.1">0.1x</option><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x (real time)</option><option value="2">2x</option><option value="4">4x</option></select></label>
 <label><input type="checkbox" id="trail" checked> racing lines</label>
 </header>
 <div id="about" class="note" style="padding:6px 16px 0 16px;display:none"></div>
@@ -335,7 +338,7 @@ $("scrub").oninput = () => { const [t0, t1] = tRange(); t = t0 + $("scrub").valu
 $("drv").onchange = build; $("view").onchange = setView; $("sec").onchange = setSector; $("trail").onchange = draw; $("cam").onchange = draw; $("mode").onchange = draw;
 // ---- view size: as large as the window allows beside the panel (at least the old 840 x 560); the camera keeps its vertical field of view
 function sizeView(){ const W = FIG ? Math.round(Math.max(840, Math.min(1840, window.innerWidth - 44))) : Math.round(Math.max(840, Math.min(1500, window.innerWidth - 570))),
-    H = FIG ? Math.round(Math.max(480, Math.min(W * 0.5, window.innerHeight - 360))) : Math.round(Math.max(560, Math.min(W * 0.62, window.innerHeight - 150)));
+    H = FIG ? Math.round(Math.max(480, Math.min(W * 0.5, window.innerHeight - 430))) : Math.round(Math.max(560, Math.min(W * 0.62, window.innerHeight - 150)));
   if (cv.width === W && cv.height === H) return;
   document.querySelector(".left").style.width = W + "px"; cv.width = W; cv.height = H; for (const c of [tr, df, gc]) c.width = W;
   $("scrub").style.width = Math.round(W * 0.6) + "px"; FPX = 600 * H / 560; }
@@ -345,7 +348,7 @@ function legend(){ $("legend").innerHTML = ORDER.map(k => `<span class="it"><spa
 sizeView(); build(); setView();
 if (FIG){ legend(); $("drv").addEventListener("change", legend); }
 const H = HASH;
-if (H.d){ $("drv").value = H.d; build(); if (FIG) legend(); } if (H.v){ $("view").value = H.v; setView(); } if (H.c){ $("cam").value = H.c; } if (H.m){ $("mode").value = H.m; } if (H.s){ $("sec").value = H.s; setSector(); } if (H.phi){ CAM.phi = parseFloat(H.phi); } if (H.back){ CAM.back = parseFloat(H.back); } if (H.h){ CAM.height = parseFloat(H.h); } if (H.t){ t = parseFloat(H.t); } if (H.r){ $("rate").value = H.r; } else if (D.coach){ $("rate").value = "0.5"; } if (H.stop){ $("c_stop").checked = true; } draw();
+if (H.d){ $("drv").value = H.d; build(); if (FIG) legend(); } if (H.v){ $("view").value = H.v; setView(); } if (H.c){ $("cam").value = H.c; } if (H.m){ $("mode").value = H.m; } if (H.s){ $("sec").value = H.s; setSector(); } if (H.phi){ CAM.phi = parseFloat(H.phi); } if (H.back){ CAM.back = parseFloat(H.back); } if (H.h){ CAM.height = parseFloat(H.h); } if (H.t){ t = parseFloat(H.t); } if (H.r){ $("rate").value = H.r; } if (H.stop){ $("c_stop").checked = true; } draw();
 if (H.selftest){ const seq = []; playing = true;          // #selftest=1: plays the lap without animation and writes which coach messages came in which order (for tests)
   for (t = 0; t < D.laps.driver.lap_time; t += 0.25){ draw(); if (cCur && seq[seq.length - 1] !== cCur.key) seq.push(cCur.key); }
   $("c_stop").checked = true; playing = true; cCur = null; cLogKey = null; t = 5; let n = 0; while (playing && n++ < 4000){ t += 0.25; draw(); }
