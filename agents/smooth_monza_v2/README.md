@@ -2,7 +2,7 @@
 
 The artificial driver Smooth (gentle, early braking, slow release, gradual throttle, few steering corrections) as an RL driver on the **v2 car**: the AC Ferrari SF70H with in-game-calibrated brakes and power (7,800 N m, about 531 kW) and the 15 setup parameters live (style-rl car preset name `ac_sf70h_v2`, brake grip 0.64, 0.007).
 
-**Status (3 Dec 2026):** training runs. The agent `.zip`, its md5 and the pedal-limit level (`--feet-pmax`) are added here when it ends (around 18:35 UTC). `driver_config.json` marks them "TO BE FILLED".
+**Status (3 Dec 2026, evening):** no agent yet. On the v2 car Smooth reached a reliable 100.83 s lap inside his style zone (distance 0.50), 6 s slower than his own 94.88 s, and further training collapsed (braking too late for the v2 brakes at the first chicane). A new run with the collapse guard on is planned. The two v2 drivers ready now are `agents/attacker_monza_v2/` and `agents/real_a_monza_v2/`.
 
 ## Use
 
