@@ -1,0 +1,23 @@
+{
+ "about": "2026-12-01 paper zone (option 1): a ball of radius eps in the plain style distance over the zone keys (drive_train --zone-keys: the 11 car-independent numbers), no per-number limits (caps 1000 = off), plus at test time 'nearer this driver than any other driver of style12.json' and the peak-steering ratio <= ratio.cap. Original caps: targets/style_zone.json.",
+ "reference_eps": 0.5,
+ "cap": {
+  "B_mean_active": 1000.0,
+  "B_event_peak_mean": 1000.0,
+  "B_apply_rate": 1000.0,
+  "B_release_rate": 1000.0,
+  "T_apply_rate": 1000.0,
+  "T_release_rate": 1000.0,
+  "S_reversals_5deg_per_km": 1000.0,
+  "S_mean_abs_rate": 1000.0,
+  "S_corner_peak_angle": null,
+  "L_border_mean_m": 1000.0,
+  "L_inside_dist_apex_m": 1000.0,
+  "L_outside_dist_exit_m": 1000.0
+ },
+ "ratio": {
+  "cap": 1.75,
+  "unit": 0.25,
+  "about": "peak |commanded steering wheel angle| / peak |angle the car's own path geometrically needs (atan(wheelbase x yaw rate / speed) x 13.4)| in the corner windows (apex -100 m .. +80 m), ratio of the corner means. 22 clean human laps on Monza: min 0.95, median 1.19, p90 1.55, max 1.73. unit = typical difference between drivers (spread-like unit of the ratio)."
+ }
+}

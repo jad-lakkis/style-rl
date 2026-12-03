@@ -41,7 +41,7 @@ def driver_line(name, track, margin, targets_dir=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("driver", choices=["attacker", "smooth", "neutral"])
+    ap.add_argument("driver", choices=["attacker", "precise", "smooth", "wide", "real_a", "real_b", "real_c", "neutral"])
     ap.add_argument("--margin", type=float, default=2.0)
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--targets-dir", default=None, help="folder of <driver>_monza.npz (default targets/; e.g. targets_f1 = the drivers of the F1 dataset)")

@@ -55,7 +55,7 @@ def main():
     ap.add_argument("--body-brake-rate", default=None, help="brake slew limits of the body 'up,down' in action units per second (0 = none)")
     ap.add_argument("--body-brake-cap", type=float, default=None, help="the brake action never goes above this (1.0 = none)")
     ap.add_argument("--body-brake-floor", type=float, default=None, help="a pressed brake is pressed at least this hard (pedal 0..1; 0 = none)")
-    ap.add_argument("--feet", default=None, choices=["attacker", "smooth", "neutral"], help="the driver's feet from his numbers in targets/style12.json (body.feet_from_targets): throttle and brake rise "
+    ap.add_argument("--feet", default=None, choices=["attacker", "precise", "smooth", "wide", "real_a", "real_b", "real_c", "neutral"], help="the driver's feet from his numbers in targets/style12.json (body.feet_from_targets): throttle and brake rise "
                     "limits that give his throttle and brake attack, and a brake floor at his brake pressure. With --feet-gate they tighten with the gate level (from --feet-r0 = about free, floor 0); "
                     "without, they hold from the start")
     ap.add_argument("--feet-gate", action="store_true", help="tighten the --feet limits with the gate level (rises only while the tests are competent, --zone-gate-up/-down/-score)")
@@ -70,7 +70,7 @@ def main():
     ap.add_argument("--feet-r0", type=float, default=25.0, help="pedal rise limit at gate level 0, action units per second (25 = a full pedal in 2 decisions = about free)")
     ap.add_argument("--style-obs", action="store_true", help="append the running gap of the 12 style numbers to the chosen driver (--zone) to the observation (13 more inputs; a warm start copies the agent "
                     "into the wider network with the new inputs at weight 0)")
-    ap.add_argument("--zone", default=None, choices=["attacker", "smooth", "neutral"], help="style zone around this driver of targets/style12.json (style_rl/drive/zone.py): the reward pays for the 12 style numbers "
+    ap.add_argument("--zone", default=None, choices=["attacker", "precise", "smooth", "wide", "real_a", "real_b", "real_c", "neutral"], help="style zone around this driver of targets/style12.json (style_rl/drive/zone.py): the reward pays for the 12 style numbers "
                     "of the lap driven so far leaving the zone, and every test lap logs its zone numbers; the fastest valid (gated, inside the zone) checkpoint is saved as best_zone.zip")
     ap.add_argument("--zone-w", type=float, default=None, help="reward per spread unit of zone excess (default 60 with --zone; 0 = measure and log only, the reward is unchanged)")
     ap.add_argument("--zone-identity", type=float, default=None, help="identity term of the zone: the excess also pays max(D_own - D_nearest_other + this margin, 0) over the zone numbers, so the lap moves until its own driver is the nearest (paper rule); default off")
