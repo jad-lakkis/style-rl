@@ -4,18 +4,20 @@ The artificial driver Wide (uses the full track width, smooth hands, moderate pe
 
 Agent: `wide_v2_225k.zip` (md5 `a1ce06aadcf13029eed3bf1ecda73cf9`), the style stage's test at step 225k. Flags: `driver_config.json`.
 
-## Result (test during training; the full re-test with 16 starts and 20 noisy laps follows)
+## Result (re-test: fresh environment, 16 other start positions, 20 laps with exploration noise, pedal limits at 75 % of his)
 
 | | |
 |---|---|
 | Lap (Monza, v2) | **92.17 s** |
 | His own lap on v2 | 93.38 s (**1.21 s faster**) |
-| Clean from other starts | 4/4 (92.05 to 92.34 s) |
-| Clean laps with exploration noise | 4/5 |
+| Clean from other starts | 16/16 |
+| Clean laps with exploration noise | 18/20 |
 | Style distance to him, six numbers | **0.54** (zone radius 0.72): **inside** |
 | Nearest of the 7 drivers | **Wide** (next: Attacker 0.62) |
 | Steering in the human range | yes (steering ratio 1.40, limit 1.75) |
 | Pedal-limit level | 0.75 |
+
+In training the same test gave 92.17 s, other starts 4/4, noisy 4/5. Alternative (more of his style, slower): the agent at step 275k, re-tested at level 0.9: 92.96 s (0.42 s faster than him), 16/16 starts, 17/20 noisy, D 0.25, nearest Wide (not in this folder).
 
 | | brake apply | brake release | throttle apply | steering reversals /km | hand speed deg/s | exit distance m |
 |---|---|---|---|---|---|---|
