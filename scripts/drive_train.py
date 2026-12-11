@@ -61,6 +61,8 @@ def main():
     ap.add_argument("--feet-gate", action="store_true", help="tighten the --feet limits with the gate level (rises only while the tests are competent, --zone-gate-up/-down/-score)")
     ap.add_argument("--feet-release", action="store_true", help="the --feet also limit how fast the brake comes back (his brake release rate): no pumping of a floored brake")
     ap.add_argument("--feet-floor", default="B_mean_active", choices=["B_mean_active", "B_event_peak_mean"], help="which of his brake numbers sets the floor (his mean or his peak pressure)")
+    ap.add_argument("--feet-throttle-p", type=float, default=None, help="own level for the throttle rise limit (default: the brake level)")
+    ap.add_argument("--feet-brake-down-p", type=float, default=None, help="own level for the brake release limit (default: the brake level)")
     ap.add_argument("--feet-pmax", type=float, default=1.0, help="the --feet limits follow min(gate level, this): 1.0 = they tighten all the way to the driver's own numbers (default), 0.75 = they stop at "
                     "75% of the way (log-rate scale), while the zone radius and the style weight keep following the gate level to the full style")
     ap.add_argument("--brake-grip", default=None, help="P0,P1: the car's grip-limited brake pedal = P0 + P1 x speed (m/s). With it the driver's brake numbers are shares of the braking limit, the "
@@ -190,7 +192,8 @@ def main():
     if a.feet_gate:
         if feet is None:
             ap.error("--feet-gate needs --feet DRIVER")
-        cfg = replace(cfg, feet_gate=True, feet_r0=a.feet_r0, feet_throttle_up1=feet[0], feet_brake_up1=feet[1], feet_brake_floor1=feet[2], feet_brake_down1=feet[3], feet_pmax=a.feet_pmax)
+        cfg = replace(cfg, feet_gate=True, feet_r0=a.feet_r0, feet_throttle_up1=feet[0], feet_brake_up1=feet[1], feet_brake_floor1=feet[2], feet_brake_down1=feet[3], feet_pmax=a.feet_pmax,
+                      feet_throttle_p=a.feet_throttle_p, feet_brake_down_p=a.feet_brake_down_p)
     if a.body_gate:
         if not a.body_hz0 > a.body_hz1 > 0.0:
             ap.error("--body-gate needs --body-hz0 > --body-hz1 > 0")

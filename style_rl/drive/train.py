@@ -111,6 +111,8 @@ class TrainConfig:
     feet_brake_down1: float = 0.0            # > 0: the driver's brake release limit at gate level 1 (action units/s); 0 = the release stays free (runs f1-f3)
     feet_pmax: float = 1.0                   # the feet follow min(gate level, feet_pmax): the pedal limits stop tightening at this share of the way to the driver's own numbers (the style zone is a region, not a point:
                                              # at 0.75 the agent drove 85.56 s inside the zone, at full limits 87.28 s), while the zone radius and the style weight keep following the gate level to the full style
+    feet_throttle_p: float = None            # optional own level for the throttle rise limit (None = the same level as the brakes)
+    feet_brake_down_p: float = None          # optional own level for the brake release limit (None = the same level as the brakes)
     zone_gate_p0: float = 0.0                # the gate's level at the start of a new run (a warm start from an agent that already drives with tighter feet need not loosen them first)
     demo_dir: str = "data/demos"
     env: EnvConfig = field(default_factory=EnvConfig)
@@ -551,7 +553,12 @@ class FeetCallback(BaseCallback):
 
     def feet(self):
         c = self.cfg
-        return feet_at(min(self.gate.p, c.feet_pmax), c.feet_r0, c.feet_throttle_up1, c.feet_brake_up1, c.feet_brake_floor1, c.feet_brake_down1)
+        out = feet_at(min(self.gate.p, c.feet_pmax), c.feet_r0, c.feet_throttle_up1, c.feet_brake_up1, c.feet_brake_floor1, c.feet_brake_down1)
+        if c.feet_throttle_p is not None:      # the throttle at its own level, the brakes as above
+            out = (feet_at(c.feet_throttle_p, c.feet_r0, c.feet_throttle_up1, c.feet_brake_up1, c.feet_brake_floor1, c.feet_brake_down1)[0],) + tuple(out[1:])
+        if c.feet_brake_down_p is not None:    # the brake release at its own level
+            out = tuple(out[:3]) + (feet_at(c.feet_brake_down_p, c.feet_r0, c.feet_throttle_up1, c.feet_brake_up1, c.feet_brake_floor1, c.feet_brake_down1)[3],)
+        return out
 
     def _set(self):
         f = self.feet()

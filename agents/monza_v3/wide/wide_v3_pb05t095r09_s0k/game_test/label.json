@@ -1,0 +1,716 @@
+{
+ "evaluated": true,
+ "det_clean": true,
+ "det_end": "lap_complete",
+ "det_lap2_s": 91.09791287077655,
+ "zone": {
+  "keys": [
+   "B_apply_rate",
+   "B_release_rate",
+   "T_apply_rate",
+   "S_reversals_5deg_per_km",
+   "S_mean_abs_rate",
+   "L_outside_dist_exit_m"
+  ],
+  "D_zone_all": 0.9251509502460323,
+  "E_all": 0.20515095024603236,
+  "inside_all": false,
+  "numbers": {
+   "B_mean_active": 0.6459854838673535,
+   "B_event_peak_mean": 0.934270476529231,
+   "B_apply_rate": 3.042509280407024,
+   "B_release_rate": 0.936539527962205,
+   "T_apply_rate": 0.6900170791738732,
+   "T_release_rate": 1.9018906749888347,
+   "S_reversals_5deg_per_km": 13.901350498883671,
+   "S_mean_abs_rate": 32.36929408338061,
+   "S_corner_peak_angle": 101.50797186798752,
+   "L_border_mean_m": 2.607217003941059,
+   "L_inside_dist_apex_m": 2.122734201641314,
+   "L_outside_dist_exit_m": 4.248178612474002
+  },
+  "angle_ratio": 1.2158398671285775,
+  "D_project": 1.1168050001068905,
+  "D_zone": 0.5109789860525001,
+  "E": 0.0,
+  "E_ball": 0.0,
+  "E_box": 0.0,
+  "inside": true,
+  "nearest": "wide",
+  "D_to_drivers": {
+   "wide": 0.511,
+   "attacker": 0.6073,
+   "precise": 0.8018,
+   "smooth": 0.8223,
+   "real_a": 0.8336,
+   "real_c": 1.2107
+  },
+  "ratio_ok": true,
+  "inside_paper": true,
+  "eps": 0.72,
+  "e": {
+   "B_mean_active": 0.7857019334777902,
+   "B_event_peak_mean": 2.2088816918828904,
+   "B_apply_rate": 0.23610786829200275,
+   "B_release_rate": 0.1582125923994391,
+   "T_apply_rate": 0.39930077872418857,
+   "T_release_rate": 3.082602077476385,
+   "S_reversals_5deg_per_km": 0.9303346193276768,
+   "S_mean_abs_rate": 0.9575759837412016,
+   "S_corner_peak_angle": 0.0,
+   "L_border_mean_m": 1.0216470083687224,
+   "L_inside_dist_apex_m": 0.9371047754315989,
+   "L_outside_dist_exit_m": 0.3843420738304923
+  },
+  "brake_units": "share of the braking limit"
+ },
+ "starts": [
+  {
+   "index": 0,
+   "station_m": 359.6772846207653,
+   "clean": true,
+   "end": "lap_complete",
+   "lap2_s": 91.16498188676158,
+   "zone": {
+    "keys": [
+     "B_apply_rate",
+     "B_release_rate",
+     "T_apply_rate",
+     "S_reversals_5deg_per_km",
+     "S_mean_abs_rate",
+     "L_outside_dist_exit_m"
+    ],
+    "D_zone_all": 0.9193849953923632,
+    "E_all": 0.1993849953923632,
+    "inside_all": false,
+    "numbers": {
+     "B_mean_active": 0.6407828579111295,
+     "B_event_peak_mean": 0.9329156329229277,
+     "B_apply_rate": 3.250261159940532,
+     "B_release_rate": 0.9349521348444592,
+     "T_apply_rate": 0.6920925851784298,
+     "T_release_rate": 1.9482574693200467,
+     "S_reversals_5deg_per_km": 15.291485548772037,
+     "S_mean_abs_rate": 31.699482965972074,
+     "S_corner_peak_angle": 94.87050418475727,
+     "L_border_mean_m": 2.6089049367783854,
+     "L_inside_dist_apex_m": 2.122562077915473,
+     "L_outside_dist_exit_m": 4.265416540332185
+    },
+    "angle_ratio": 1.1732414008769099,
+    "D_project": 1.0339607775194335,
+    "D_zone": 0.5316230401795996,
+    "E": 0.0,
+    "E_ball": 0.0,
+    "E_box": 0.0,
+    "inside": true,
+    "nearest": "wide",
+    "D_to_drivers": {
+     "wide": 0.5316,
+     "attacker": 0.5493,
+     "precise": 0.823,
+     "smooth": 0.8624,
+     "real_a": 0.8532,
+     "real_c": 1.2498
+    },
+    "ratio_ok": true,
+    "inside_paper": true,
+    "eps": 0.72,
+    "e": {
+     "B_mean_active": 0.7428921459854263,
+     "B_event_peak_mean": 2.1979021856816487,
+     "B_apply_rate": 0.1776564909530057,
+     "B_release_rate": 0.15638793066139134,
+     "T_apply_rate": 0.4043108488330619,
+     "T_release_rate": 2.940355809479493,
+     "S_reversals_5deg_per_km": 1.1629178433648641,
+     "S_mean_abs_rate": 0.8796194106320757,
+     "S_corner_peak_angle": 0.0,
+     "L_border_mean_m": 1.024843925634924,
+     "L_inside_dist_apex_m": 0.9368876368492685,
+     "L_outside_dist_exit_m": 0.408845716633199
+    },
+    "brake_units": "share of the braking limit"
+   }
+  },
+  {
+   "index": 1,
+   "station_m": 1079.031853862296,
+   "clean": true,
+   "end": "lap_complete",
+   "lap2_s": 91.10057104204608,
+   "zone": {
+    "keys": [
+     "B_apply_rate",
+     "B_release_rate",
+     "T_apply_rate",
+     "S_reversals_5deg_per_km",
+     "S_mean_abs_rate",
+     "L_outside_dist_exit_m"
+    ],
+    "D_zone_all": 0.8969149248651295,
+    "E_all": 0.1769149248651295,
+    "inside_all": false,
+    "numbers": {
+     "B_mean_active": 0.6404615461097173,
+     "B_event_peak_mean": 0.9379685697209762,
+     "B_apply_rate": 3.4110179953419952,
+     "B_release_rate": 0.9269445504037335,
+     "T_apply_rate": 0.6932417389825033,
+     "T_release_rate": 1.894357203428169,
+     "S_reversals_5deg_per_km": 12.858749211467396,
+     "S_mean_abs_rate": 31.473898800061935,
+     "S_corner_peak_angle": 96.41986285094269,
+     "L_border_mean_m": 2.6098344542883756,
+     "L_inside_dist_apex_m": 2.1504034872878863,
+     "L_outside_dist_exit_m": 4.247652770017209
+    },
+    "angle_ratio": 1.1643428772585684,
+    "D_project": 1.0294827918937395,
+    "D_zone": 0.4465919807460321,
+    "E": 0.0,
+    "E_ball": 0.0,
+    "E_box": 0.0,
+    "inside": true,
+    "nearest": "wide",
+    "D_to_drivers": {
+     "wide": 0.4466,
+     "attacker": 0.6021,
+     "precise": 0.7411,
+     "smooth": 0.7924,
+     "real_a": 0.7703,
+     "real_c": 1.182
+    },
+    "ratio_ok": true,
+    "inside_paper": true,
+    "eps": 0.72,
+    "e": {
+     "B_mean_active": 0.7402482330743335,
+     "B_event_peak_mean": 2.2388506395478687,
+     "B_apply_rate": 0.13242725660396854,
+     "B_release_rate": 0.14718344767615102,
+     "T_apply_rate": 0.4070847946138244,
+     "T_release_rate": 3.1057136216325456,
+     "S_reversals_5deg_per_km": 0.7558972012997863,
+     "S_mean_abs_rate": 0.8533645933186914,
+     "S_corner_peak_angle": 0.0,
+     "L_border_mean_m": 1.0266044166397859,
+     "L_inside_dist_apex_m": 0.9720103030108255,
+     "L_outside_dist_exit_m": 0.3835945909637708
+    },
+    "brake_units": "share of the braking limit"
+   }
+  },
+  {
+   "index": 2,
+   "station_m": 1798.3864231038265,
+   "clean": true,
+   "end": "lap_complete",
+   "lap2_s": 91.03991869064595,
+   "zone": {
+    "keys": [
+     "B_apply_rate",
+     "B_release_rate",
+     "T_apply_rate",
+     "S_reversals_5deg_per_km",
+     "S_mean_abs_rate",
+     "L_outside_dist_exit_m"
+    ],
+    "D_zone_all": 0.9075547849158068,
+    "E_all": 0.1875547849158068,
+    "inside_all": false,
+    "numbers": {
+     "B_mean_active": 0.6403159076938851,
+     "B_event_peak_mean": 0.9322386602879412,
+     "B_apply_rate": 3.0180078463803732,
+     "B_release_rate": 0.9217613198178266,
+     "T_apply_rate": 0.6867039801479359,
+     "T_release_rate": 1.8984234175295653,
+     "S_reversals_5deg_per_km": 13.55381673641158,
+     "S_mean_abs_rate": 31.794273950707336,
+     "S_corner_peak_angle": 93.61944103725963,
+     "L_border_mean_m": 2.6098216232035334,
+     "L_inside_dist_apex_m": 2.1073669212293153,
+     "L_outside_dist_exit_m": 4.247433593487189
+    },
+    "angle_ratio": 1.1608085077658905,
+    "D_project": 1.0076024691542305,
+    "D_zone": 0.48694228980135507,
+    "E": 0.0,
+    "E_ball": 0.0,
+    "E_box": 0.0,
+    "inside": true,
+    "nearest": "wide",
+    "D_to_drivers": {
+     "wide": 0.4869,
+     "attacker": 0.611,
+     "precise": 0.7834,
+     "smooth": 0.7959,
+     "real_a": 0.8179,
+     "real_c": 1.1948
+    },
+    "ratio_ok": true,
+    "inside_paper": true,
+    "eps": 0.72,
+    "e": {
+     "B_mean_active": 0.7390498479347983,
+     "B_event_peak_mean": 2.1924160725913087,
+     "B_apply_rate": 0.24300139228251533,
+     "B_release_rate": 0.14122547644403832,
+     "T_apply_rate": 0.3913032791452208,
+     "T_release_rate": 3.0932390956459472,
+     "S_reversals_5deg_per_km": 0.87218881331838,
+     "S_mean_abs_rate": 0.8906517451806427,
+     "S_corner_peak_angle": 0.0,
+     "L_border_mean_m": 1.0265801147743507,
+     "L_inside_dist_apex_m": 0.9177185492351452,
+     "L_outside_dist_exit_m": 0.3832830324373332
+    },
+    "brake_units": "share of the braking limit"
+   }
+  },
+  {
+   "index": 3,
+   "station_m": 2517.740992345357,
+   "clean": true,
+   "end": "lap_complete",
+   "lap2_s": 91.25294231680536,
+   "zone": {
+    "keys": [
+     "B_apply_rate",
+     "B_release_rate",
+     "T_apply_rate",
+     "S_reversals_5deg_per_km",
+     "S_mean_abs_rate",
+     "L_outside_dist_exit_m"
+    ],
+    "D_zone_all": 0.9144326663905512,
+    "E_all": 0.19443266639055123,
+    "inside_all": false,
+    "numbers": {
+     "B_mean_active": 0.6409248994078339,
+     "B_event_peak_mean": 0.9312138263743811,
+     "B_apply_rate": 3.0337546969324087,
+     "B_release_rate": 0.9244339047682976,
+     "T_apply_rate": 0.6940221542747311,
+     "T_release_rate": 1.934260093010112,
+     "S_reversals_5deg_per_km": 14.248884261355762,
+     "S_mean_abs_rate": 31.921678484502692,
+     "S_corner_peak_angle": 99.79235777960551,
+     "L_border_mean_m": 2.6051879697879645,
+     "L_inside_dist_apex_m": 2.1479833749008606,
+     "L_outside_dist_exit_m": 4.251570593237207
+    },
+    "angle_ratio": 1.2552326783274752,
+    "D_project": 1.0861639733706772,
+    "D_zone": 0.5124935308674309,
+    "E": 0.0,
+    "E_ball": 0.0,
+    "E_box": 0.0,
+    "inside": true,
+    "nearest": "wide",
+    "D_to_drivers": {
+     "wide": 0.5125,
+     "attacker": 0.5908,
+     "precise": 0.8079,
+     "smooth": 0.823,
+     "real_a": 0.8365,
+     "real_c": 1.2134
+    },
+    "ratio_ok": true,
+    "inside_paper": true,
+    "eps": 0.72,
+    "e": {
+     "B_mean_active": 0.7440609338898763,
+     "B_event_peak_mean": 2.184110929284121,
+     "B_apply_rate": 0.23857098661983459,
+     "B_release_rate": 0.14429753430184966,
+     "T_apply_rate": 0.40896864140564987,
+     "T_release_rate": 2.9832976296021756,
+     "S_reversals_5deg_per_km": 0.9884804253369736,
+     "S_mean_abs_rate": 0.9054798371533146,
+     "S_corner_peak_angle": 0.0,
+     "L_border_mean_m": 1.0178040507733155,
+     "L_inside_dist_apex_m": 0.9689572679325374,
+     "L_outside_dist_exit_m": 0.38916376038696326
+    },
+    "brake_units": "share of the braking limit"
+   }
+  },
+  {
+   "index": 4,
+   "station_m": 3237.095561586888,
+   "clean": true,
+   "end": "lap_complete",
+   "lap2_s": 91.23053174085777,
+   "zone": {
+    "keys": [
+     "B_apply_rate",
+     "B_release_rate",
+     "T_apply_rate",
+     "S_reversals_5deg_per_km",
+     "S_mean_abs_rate",
+     "L_outside_dist_exit_m"
+    ],
+    "D_zone_all": 0.9068880217291958,
+    "E_all": 0.18688802172919583,
+    "inside_all": false,
+    "numbers": {
+     "B_mean_active": 0.6424853258962764,
+     "B_event_peak_mean": 0.9325413675343736,
+     "B_apply_rate": 3.0039241817473177,
+     "B_release_rate": 0.939544667180935,
+     "T_apply_rate": 0.6909799320398435,
+     "T_release_rate": 1.9228427645287,
+     "S_reversals_5deg_per_km": 13.55381673641158,
+     "S_mean_abs_rate": 31.68114537524554,
+     "S_corner_peak_angle": 98.33483529468211,
+     "L_border_mean_m": 2.6077258304589317,
+     "L_inside_dist_apex_m": 2.1231145475309563,
+     "L_outside_dist_exit_m": 4.253873161198802
+    },
+    "angle_ratio": 1.217817557139701,
+    "D_project": 1.0616937007917981,
+    "D_zone": 0.4920611032100614,
+    "E": 0.0,
+    "E_ball": 0.0,
+    "E_box": 0.0,
+    "inside": true,
+    "nearest": "wide",
+    "D_to_drivers": {
+     "wide": 0.4921,
+     "attacker": 0.6058,
+     "precise": 0.7817,
+     "smooth": 0.7997,
+     "real_a": 0.8127,
+     "real_c": 1.1896
+    },
+    "ratio_ok": true,
+    "inside_paper": true,
+    "eps": 0.72,
+    "e": {
+     "B_mean_active": 0.7569008971948994,
+     "B_event_peak_mean": 2.194869179410355,
+     "B_apply_rate": 0.24696385749645747,
+     "B_release_rate": 0.16166691161540633,
+     "T_apply_rate": 0.40162501211713003,
+     "T_release_rate": 3.0183242556694045,
+     "S_reversals_5deg_per_km": 0.87218881331838,
+     "S_mean_abs_rate": 0.8774851735390141,
+     "S_corner_peak_angle": 0.0,
+     "L_border_mean_m": 1.0226107174953634,
+     "L_inside_dist_apex_m": 0.9375845917199601,
+     "L_outside_dist_exit_m": 0.39243685117398064
+    },
+    "brake_units": "share of the braking limit"
+   }
+  },
+  {
+   "index": 5,
+   "station_m": 3956.4501308284184,
+   "clean": true,
+   "end": "lap_complete",
+   "lap2_s": 91.05576647174122,
+   "zone": {
+    "keys": [
+     "B_apply_rate",
+     "B_release_rate",
+     "T_apply_rate",
+     "S_reversals_5deg_per_km",
+     "S_mean_abs_rate",
+     "L_outside_dist_exit_m"
+    ],
+    "D_zone_all": 0.8637065812842059,
+    "E_all": 0.14370658128420588,
+    "inside_all": false,
+    "numbers": {
+     "B_mean_active": 0.6391641784124557,
+     "B_event_peak_mean": 0.9338328523861884,
+     "B_apply_rate": 3.463459945496649,
+     "B_release_rate": 0.9234842793366357,
+     "T_apply_rate": 0.6879147535719239,
+     "T_release_rate": 2.028929305341683,
+     "S_reversals_5deg_per_km": 13.206282973939487,
+     "S_mean_abs_rate": 31.795423993213923,
+     "S_corner_peak_angle": 95.5474232622375,
+     "L_border_mean_m": 2.61157440099345,
+     "L_inside_dist_apex_m": 2.140107532927657,
+     "L_outside_dist_exit_m": 4.2506458985254465
+    },
+    "angle_ratio": 1.18472440720471,
+    "D_project": 0.9861431549628424,
+    "D_zone": 0.45796374414904556,
+    "E": 0.0,
+    "E_ball": 0.0,
+    "E_box": 0.0,
+    "inside": true,
+    "nearest": "wide",
+    "D_to_drivers": {
+     "wide": 0.458,
+     "attacker": 0.5997,
+     "precise": 0.7538,
+     "smooth": 0.8087,
+     "real_a": 0.7873,
+     "real_c": 1.2039
+    },
+    "ratio_ok": true,
+    "inside_paper": true,
+    "eps": 0.72,
+    "e": {
+     "B_mean_active": 0.7295728480117606,
+     "B_event_peak_mean": 2.2053352331108265,
+     "B_apply_rate": 0.11767261648342928,
+     "B_release_rate": 0.14320596777604092,
+     "T_apply_rate": 0.3942259687095117,
+     "T_release_rate": 2.6928668947927523,
+     "S_reversals_5deg_per_km": 0.8140430073090831,
+     "S_mean_abs_rate": 0.8907855939186128,
+     "S_corner_peak_angle": 0.0,
+     "L_border_mean_m": 1.0298998473232328,
+     "L_inside_dist_apex_m": 0.9590216872776266,
+     "L_outside_dist_exit_m": 0.3878493106975956
+    },
+    "brake_units": "share of the braking limit"
+   }
+  },
+  {
+   "index": 6,
+   "station_m": 4675.804700069949,
+   "clean": true,
+   "end": "lap_complete",
+   "lap2_s": 91.3293466036631,
+   "zone": {
+    "keys": [
+     "B_apply_rate",
+     "B_release_rate",
+     "T_apply_rate",
+     "S_reversals_5deg_per_km",
+     "S_mean_abs_rate",
+     "L_outside_dist_exit_m"
+    ],
+    "D_zone_all": 0.909024635185661,
+    "E_all": 0.18902463518566104,
+    "inside_all": false,
+    "numbers": {
+     "B_mean_active": 0.6450368406042422,
+     "B_event_peak_mean": 0.9388284918654759,
+     "B_apply_rate": 2.881162254348387,
+     "B_release_rate": 0.9467639221588745,
+     "T_apply_rate": 0.6986645658760055,
+     "T_release_rate": 1.9804979103045104,
+     "S_reversals_5deg_per_km": 13.55381673641158,
+     "S_mean_abs_rate": 32.102662383098796,
+     "S_corner_peak_angle": 100.75347212636711,
+     "L_border_mean_m": 2.60835621826026,
+     "L_inside_dist_apex_m": 2.1367265734509466,
+     "L_outside_dist_exit_m": 4.255110717258232
+    },
+    "angle_ratio": 1.2478489026368809,
+    "D_project": 1.0919169801516506,
+    "D_zone": 0.5107620027942514,
+    "E": 0.0,
+    "E_ball": 0.0,
+    "E_box": 0.0,
+    "inside": true,
+    "nearest": "wide",
+    "D_to_drivers": {
+     "wide": 0.5108,
+     "attacker": 0.6156,
+     "precise": 0.7977,
+     "smooth": 0.8069,
+     "real_a": 0.8225,
+     "real_c": 1.1994
+    },
+    "ratio_ok": true,
+    "inside_paper": true,
+    "eps": 0.72,
+    "e": {
+     "B_mean_active": 0.7778960260684217,
+     "B_event_peak_mean": 2.2458193556965025,
+     "B_apply_rate": 0.28150315387909314,
+     "B_release_rate": 0.16996523305084457,
+     "T_apply_rate": 0.4201749725584238,
+     "T_release_rate": 2.841447043523964,
+     "S_reversals_5deg_per_km": 0.87218881331838,
+     "S_mean_abs_rate": 0.926543811990084,
+     "S_corner_peak_angle": 0.0,
+     "L_border_mean_m": 1.0238046617103844,
+     "L_inside_dist_apex_m": 0.9547565184631515,
+     "L_outside_dist_exit_m": 0.3941960319686831
+    },
+    "brake_units": "share of the braking limit"
+   }
+  },
+  {
+   "index": 7,
+   "station_m": 5395.15926931148,
+   "clean": true,
+   "end": "lap_complete",
+   "lap2_s": 91.40369830417075,
+   "zone": {
+    "keys": [
+     "B_apply_rate",
+     "B_release_rate",
+     "T_apply_rate",
+     "S_reversals_5deg_per_km",
+     "S_mean_abs_rate",
+     "L_outside_dist_exit_m"
+    ],
+    "D_zone_all": 0.8868647132547031,
+    "E_all": 0.1668647132547031,
+    "inside_all": false,
+    "numbers": {
+     "B_mean_active": 0.6443792300054912,
+     "B_event_peak_mean": 0.9285384239013813,
+     "B_apply_rate": 3.6704311825800353,
+     "B_release_rate": 0.9153039642926936,
+     "T_apply_rate": 0.6926980973372392,
+     "T_release_rate": 1.958196669494991,
+     "S_reversals_5deg_per_km": 13.901350498883671,
+     "S_mean_abs_rate": 32.32467764434374,
+     "S_corner_peak_angle": 101.44137351938518,
+     "L_border_mean_m": 2.6045378012434237,
+     "L_inside_dist_apex_m": 2.1186492062217286,
+     "L_outside_dist_exit_m": 4.236217774378371
+    },
+    "angle_ratio": 1.2303877942331405,
+    "D_project": 1.0777453830270725,
+    "D_zone": 0.47484566290697633,
+    "E": 0.0,
+    "E_ball": 0.0,
+    "E_box": 0.0,
+    "inside": true,
+    "nearest": "wide",
+    "D_to_drivers": {
+     "wide": 0.4748,
+     "attacker": 0.5771,
+     "precise": 0.7738,
+     "smooth": 0.845,
+     "real_a": 0.8034,
+     "real_c": 1.2395
+    },
+    "ratio_ok": true,
+    "inside_paper": true,
+    "eps": 0.72,
+    "e": {
+     "B_mean_active": 0.7724848798084117,
+     "B_event_peak_mean": 2.162429756707114,
+     "B_apply_rate": 0.05944087434831746,
+     "B_release_rate": 0.1338029360386638,
+     "T_apply_rate": 0.4057724964316477,
+     "T_release_rate": 2.909863856085851,
+     "S_reversals_5deg_per_km": 0.9303346193276768,
+     "S_mean_abs_rate": 0.9523832591039881,
+     "S_corner_peak_angle": 0.0,
+     "L_border_mean_m": 1.016572642153245,
+     "L_inside_dist_apex_m": 0.9319514468599583,
+     "L_outside_dist_exit_m": 0.3673397921915638
+    },
+    "brake_units": "share of the braking limit"
+   }
+  }
+ ],
+ "n_starts": 8,
+ "style_contract": {
+  "target": "wide",
+  "eps": 0.72,
+  "keys": [
+   "B_apply_rate",
+   "B_release_rate",
+   "T_apply_rate",
+   "S_reversals_5deg_per_km",
+   "S_mean_abs_rate",
+   "L_outside_dist_exit_m"
+  ],
+  "targets": "targets_f1v3"
+ },
+ "label_s": 91.19721963208647,
+ "reason": "8/8 clean and still the driver",
+ "identity": {
+  "driver": "wide_v3_pb05t095r09_s0k",
+  "bundle": "<pipeline>\\runs\\ac\\bundles_v3\\wide_v3_pb05t095r09_s0k\\bundle",
+  "actor_weights_sha256": "f5428708958959a545d485fcbb3725a5995125b9ae9945a9b60c8fa65a00a453",
+  "bundle_label_job": {
+   "label_s": 91.01633486135078,
+   "reason": "8/8 clean and still the driver",
+   "job_identity": {
+    "driver": "wide_v3_pb05t095r09_s0k",
+    "driver_config_sha256": "58b8be711514f0dbd78529ffd4cf80d034d18ea1a773b55c16b348ae8a97a9a2",
+    "base_sha256": "7e84d45a8a2b49608076ba891c5c743fe4ca12bab12d778adbb092a309c2830a",
+    "car": "ac_sf70h_v3",
+    "car_config_sha256": "0d40335bab8c53e134ba8582166303f40982dc77bccc8867c2b0e969a353f652",
+    "setup_digest": "f0e223960edf6e3a",
+    "seed": 30000,
+    "k": 1,
+    "n_starts": 8,
+    "warmup": 5000,
+    "actor_lr": 3e-06,
+    "envelope": null,
+    "device": "cpu",
+    "python": "<pipeline>\\.venv\\Scripts\\python.exe"
+   }
+  },
+  "setup_id": "dcsrl_00_default",
+  "frame": {
+   "theta_rad": 1.9729811611942958e-07,
+   "tx_m": 0.0002093873646344946,
+   "ty_m": -3.102600959437041e-05
+  },
+  "frame_report": {
+   "source": "dcsrl.ac.align",
+   "track_json": "runs/ac/pc/track_inspect.json",
+   "centerline_rms_m": 0.0064897824635172414
+  },
+  "calibration_sha256": "a29594a23d6f9fb201768381315f6091494ad42142f28df1772e5c6a26551e9f",
+  "steer_domain_rad": [
+   -0.2993435016876398,
+   0.2993462132251854
+  ],
+  "heights_coverage": 1.0,
+  "n_starts": 8,
+  "stations_m": [
+   359.6772846207653,
+   1079.031853862296,
+   1798.3864231038265,
+   2517.740992345357,
+   3237.095561586888,
+   3956.4501308284184,
+   4675.804700069949,
+   5395.15926931148
+  ],
+  "warnings": [
+   "steering calibration covers (-0.2993435016876398, 0.2993462132251854) rad, the driver commands up to +-0.314 rad: larger requests are clipped and counted"
+  ],
+  "no_learning": "portable NumPy actor, weights fingerprint checked before/after each lap",
+  "gearbox": "ocd",
+  "alt_indices": null,
+  "stop_ref": null,
+  "stop_after": 2,
+  "style_centres": null,
+  "style_own": null,
+  "preflight": {
+   "car": {
+    "ok": true,
+    "value": "ks_ferrari_sf70h"
+   },
+   "track": {
+    "ok": true,
+    "value": "monza / "
+   },
+   "ego_sampling_25hz": {
+    "ok": true,
+    "value": 25
+   },
+   "vjoy_by_server": {
+    "ok": true,
+    "value": true
+   },
+   "auto_shifter": {
+    "ok": true,
+    "value": 0
+   }
+  },
+  "calibration_setup_id": "dcsrl_00_default"
+ },
+ "actor_weights_sha256_end": "f5428708958959a545d485fcbb3725a5995125b9ae9945a9b60c8fa65a00a453"
+}
