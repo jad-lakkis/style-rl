@@ -1,0 +1,21 @@
+{
+ "tag": "standard",
+ "attempt": 1,
+ "station_m": null,
+ "error": null,
+ "result": {
+  "clean": false,
+  "termination": "off_track",
+  "truncation": null,
+  "lap_times_s": [],
+  "lap2_s": null,
+  "crossings_s": [
+   2.642254332342261
+  ],
+  "start_s": 5554.836553932245,
+  "start_speed_mps": 36.7601984095456,
+  "decisions": 428
+ },
+ "steer_saturated": 12,
+ "actor_weights_sha256": "3087abc74a151db66aba51a82082087b3ad78687e622fede5b8164c185012baf"
+}

@@ -1,0 +1,1062 @@
+{
+ "about": "Driver variants on car v3, Monza. weights = SB3 SAC zip for OCD (style_rl drive); config = drive_train env_flags (pedal limits, line, style zone); ac_driver = frozen actor + driver.json for Assetto Corsa (only for variants that were tested in AC). Style = mean |number - target| / spread over 6 numbers, zone 0.72.",
+ "own_lap_s": {
+  "attacker": 93.92,
+  "wide": 94.52,
+  "real_a": 94.2
+ },
+ "zone_radius": 0.72,
+ "weights_md5": {
+  "agents/monza_v3/attacker/weights/attacker_v3_style_best_gated.zip": "3ce87549028d81434613ccd9aa32a995",
+  "agents/monza_v3/attacker/weights/attacker_v3_style_525k.zip": "1c39e1e1897680852dc26c9f844b6e7d",
+  "agents/monza_v3/attacker/weights/attacker_v3_style_575k.zip": "22ec6ec7b8697a88f02a79fdbc131eb1",
+  "agents/monza_v3/attacker/weights/attacker_v3_style_600k.zip": "4d4bad1aa8ef0b3dc6b916f1ebfdaede",
+  "agents/monza_v3/attacker/weights/attacker_v3_style_800k.zip": "837ebf6dcd6f632aa4afa6bb2349391d",
+  "agents/monza_v3/attacker/weights/attacker_v3_base_1350k.zip": "f7764a4e52051d52126d4550676a0355",
+  "agents/monza_v3/wide/weights/wide_v3_base_700k.zip": "385f8e42eb87e05691af8e695ac21a4b",
+  "agents/monza_v3/real_a/weights/real_a_v3_base_1550k.zip": "5b1e9566a7b6d8f00d63f4608f4712f9",
+  "agents/monza_v3/real_a/weights/real_a_v3_base_1350k.zip": "c603db969eef7c8d8e89ab0e9ffa7b19",
+  "agents/monza_v3/real_a/weights/real_a_v3_style_step0.zip": "48b105120b9eecbea232aa7cd0f9f81f",
+  "agents/monza_v3/attacker/weights/attacker_v3_r1_ac_finetuned.zip": "0e187dcefaf84632a09d66ea826acc50",
+  "agents/monza_v3/attacker/weights/attacker_v3_r2_ac_finetuned.zip": "e0aacf698b5f1719f8c725fb54600035",
+  "agents/monza_v3/attacker/weights/attacker_v3_r3_ac_finetuned.zip": "0c0e4f2271b95ebc447677e7ec4cc6e9",
+  "agents/monza_v3/attacker/weights/attacker_v3_r4_ac_finetuned.zip": "c8a4c8f92358c42bc1abd471aa107628",
+  "agents/monza_v3/attacker/weights/attacker_v3_r1c_r1_ac_finetuned.zip": "5c8459b7c67090b367b0a573a731f7cd",
+  "agents/monza_v3/real_a/weights/real_a_v3_probe075_s0k_r1_ac_finetuned.zip": "4d65781c6fad1285cd29218aadb198f1",
+  "agents/monza_v3/real_a/weights/real_a_v3_probe075_s0k_r2_ac_finetuned.zip": "cc4677bbc7cfe0754fbb3c1c1245395b"
+ },
+ "variants": [
+  {
+   "driver": "attacker",
+   "id": "attacker_v3",
+   "weights": "agents/monza_v3/attacker/weights/attacker_v3_style_best_gated.zip",
+   "config": "agents/monza_v3/attacker/configs/attacker_v3.json",
+   "pedal_levels": {
+    "brakes": 0.75,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": {
+    "lap": 89.01,
+    "style": 0.693,
+    "nearest": "attacker",
+    "source": "OCD 8-start check: 8/8 clean and still the driver"
+   },
+   "ac": {
+    "lap_mean": 89.5,
+    "lap_best": 89.37,
+    "clean": 9,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.6447,
+    "nearest_standard": "attacker",
+    "nearest_counts": {
+     "attacker": 9
+    },
+    "label_s": 89.51343181659323,
+    "reason": "8/8 clean and still the driver"
+   },
+   "ac_driver": "agents/monza_v3/attacker/ac/attacker_v3",
+   "status": "AC pass",
+   "note": ""
+  },
+  {
+   "driver": "attacker",
+   "id": "attacker_v3_r1",
+   "weights": "agents/monza_v3/attacker/weights/attacker_v3_r1_ac_finetuned.zip",
+   "config": "agents/monza_v3/attacker/configs/attacker_v3_r1.json",
+   "pedal_levels": {
+    "brakes": 0.75,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": null,
+   "ac": {
+    "lap_mean": 89.2,
+    "lap_best": 89.07,
+    "clean": 9,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.6182,
+    "nearest_standard": "attacker",
+    "nearest_counts": {
+     "attacker": 9
+    },
+    "label_s": 89.19640582273152,
+    "reason": "8/8 clean and still the driver"
+   },
+   "ac_driver": "agents/monza_v3/attacker/ac/attacker_v3_r1",
+   "status": "AC pass (AC fine-tuned, accepted)",
+   "note": "trained in AC; not tested in OCD"
+  },
+  {
+   "driver": "attacker",
+   "id": "attacker_v3_r3",
+   "weights": "agents/monza_v3/attacker/weights/attacker_v3_r3_ac_finetuned.zip",
+   "config": "agents/monza_v3/attacker/configs/attacker_v3_r3.json",
+   "pedal_levels": {
+    "brakes": 0.75,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": null,
+   "ac": {
+    "lap_mean": 88.44,
+    "lap_best": 88.34,
+    "clean": 8,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.6236,
+    "nearest_standard": "attacker",
+    "nearest_counts": {
+     "attacker": 8
+    },
+    "label_s": 88.45088034852564,
+    "reason": "7/8 clean and still the driver"
+   },
+   "ac_driver": "agents/monza_v3/attacker/ac/attacker_v3_r3",
+   "status": "AC 8/9 (one crash), style inside",
+   "note": "trained in AC; not tested in OCD"
+  },
+  {
+   "driver": "attacker",
+   "id": "attacker_v3_r2",
+   "weights": "agents/monza_v3/attacker/weights/attacker_v3_r2_ac_finetuned.zip",
+   "config": "agents/monza_v3/attacker/configs/attacker_v3_r2.json",
+   "pedal_levels": {
+    "brakes": 0.75,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": null,
+   "ac": {
+    "lap_mean": 88.75,
+    "lap_best": 88.66,
+    "clean": 8,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.6863,
+    "nearest_standard": "attacker",
+    "nearest_counts": {
+     "attacker": 8
+    },
+    "label_s": 88.74742772515226,
+    "reason": "7/8 clean and still the driver"
+   },
+   "ac_driver": "agents/monza_v3/attacker/ac/attacker_v3_r2",
+   "status": "AC 8/9 (one crash), style inside",
+   "note": "trained in AC; not tested in OCD"
+  },
+  {
+   "driver": "attacker",
+   "id": "attacker_v3_r4",
+   "weights": "agents/monza_v3/attacker/weights/attacker_v3_r4_ac_finetuned.zip",
+   "config": "agents/monza_v3/attacker/configs/attacker_v3_r4.json",
+   "pedal_levels": {
+    "brakes": 0.75,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": null,
+   "ac": {
+    "lap_mean": 88.48,
+    "lap_best": 88.27,
+    "clean": 9,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.7248,
+    "nearest_standard": "attacker",
+    "nearest_counts": {
+     "attacker": 9
+    },
+    "label_s": null,
+    "reason": "standard lap: outside Jad's style zone (D 0.7248202351044907)"
+   },
+   "ac_driver": "agents/monza_v3/attacker/ac/attacker_v3_r4",
+   "status": "AC 9/9, style just outside (0.725)",
+   "note": "trained in AC; not tested in OCD"
+  },
+  {
+   "driver": "attacker",
+   "id": "attacker_v3_r1c_r1",
+   "weights": "agents/monza_v3/attacker/weights/attacker_v3_r1c_r1_ac_finetuned.zip",
+   "config": "agents/monza_v3/attacker/configs/attacker_v3_r1c_r1.json",
+   "pedal_levels": {
+    "brakes": 0.75,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": null,
+   "ac": {
+    "lap_mean": 89.07,
+    "lap_best": 88.98,
+    "clean": 9,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.7521,
+    "nearest_standard": "attacker",
+    "nearest_counts": {
+     "attacker": 9
+    },
+    "label_s": null,
+    "reason": "standard lap: outside Jad's style zone (D 0.7521359427119737)"
+   },
+   "ac_driver": "agents/monza_v3/attacker/ac/attacker_v3_r1c_r1",
+   "status": "AC 9/9, style outside (0.752)",
+   "note": "trained in AC; not tested in OCD"
+  },
+  {
+   "driver": "attacker",
+   "id": "attacker_v3_a2",
+   "weights": "agents/monza_v3/attacker/weights/attacker_v3_style_575k.zip",
+   "config": "agents/monza_v3/attacker/configs/attacker_v3_a2.json",
+   "pedal_levels": {
+    "brakes": 1.0,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": {
+    "lap": 88.8,
+    "style": 0.3529,
+    "nearest": "attacker",
+    "source": "OCD 8-start check: 8/8 clean and still the driver"
+   },
+   "ac": {
+    "lap_mean": 90.25,
+    "lap_best": 89.95,
+    "clean": 7,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.4141,
+    "nearest_standard": "attacker",
+    "nearest_counts": {
+     "attacker": 7
+    },
+    "label_s": null,
+    "reason": "6/8 starts clean and still the driver"
+   },
+   "ac_driver": "agents/monza_v3/attacker/ac/attacker_v3_a2",
+   "status": "AC 7/9 (two crashes), style inside",
+   "note": ""
+  },
+  {
+   "driver": "attacker",
+   "id": "attacker_v3_z525",
+   "weights": "agents/monza_v3/attacker/weights/attacker_v3_style_525k.zip",
+   "config": "agents/monza_v3/attacker/configs/attacker_v3_z525.json",
+   "pedal_levels": {
+    "brakes": 0.75,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": {
+    "lap": 88.3,
+    "style": 0.6458,
+    "nearest": "attacker",
+    "source": "OCD 8-start check: 8/8 clean and still the driver"
+   },
+   "ac": {
+    "lap_mean": null,
+    "lap_best": null,
+    "clean": 0,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": null,
+    "nearest_standard": null,
+    "nearest_counts": {},
+    "label_s": null,
+    "reason": "standard lap not clean (off_track)"
+   },
+   "ac_driver": "agents/monza_v3/attacker/ac/attacker_v3_z525",
+   "status": "AC 0/9 (off track)",
+   "note": ""
+  },
+  {
+   "driver": "attacker",
+   "id": "attacker_v3_s600k",
+   "weights": "agents/monza_v3/attacker/weights/attacker_v3_style_600k.zip",
+   "config": "agents/monza_v3/attacker/configs/attacker_v3_s600k.json",
+   "pedal_levels": {
+    "brakes": 1.0,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": {
+    "lap": 90.54,
+    "clean": true,
+    "style": 0.6301,
+    "nearest": "attacker",
+    "noisy": "2/5",
+    "other": "4/4",
+    "source": "test in attacker_v3_style at step 600000"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD in style, not tested in AC",
+   "note": "laps with random action noise clean 2/5 (deterministic laps unaffected)"
+  },
+  {
+   "driver": "attacker",
+   "id": "attacker_v3_s800k",
+   "weights": "agents/monza_v3/attacker/weights/attacker_v3_style_800k.zip",
+   "config": "agents/monza_v3/attacker/configs/attacker_v3_s800k.json",
+   "pedal_levels": {
+    "brakes": 1.0,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": {
+    "lap": 92.04,
+    "clean": true,
+    "style": 0.2776,
+    "nearest": "attacker",
+    "noisy": "4/5",
+    "other": "3/4",
+    "source": "test in attacker_v3_style at step 800000"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD in style, not tested in AC",
+   "note": "other starts clean 3/4"
+  },
+  {
+   "driver": "attacker",
+   "id": "attacker_v3_nolimits",
+   "weights": "agents/monza_v3/attacker/weights/attacker_v3_base_1350k.zip",
+   "config": "agents/monza_v3/attacker/configs/attacker_v3_nolimits.json",
+   "pedal_levels": null,
+   "ocd": {
+    "lap": 86.95,
+    "clean": true,
+    "style": 1.2631,
+    "nearest": "real_a",
+    "noisy": "5/5",
+    "other": "4/4",
+    "source": "test in attacker_v3_base at step 1350000"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "reference: fastest, outside style",
+   "note": ""
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_pb05t095r09_s0k",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_pb05t095r09_s0k.json",
+   "pedal_levels": {
+    "brakes": 0.5,
+    "throttle": 0.95,
+    "release": 0.9
+   },
+   "ocd": {
+    "lap": 91.02,
+    "style": 0.3342,
+    "nearest": "wide",
+    "source": "OCD 8-start check: 8/8 clean and still the driver"
+   },
+   "ac": {
+    "lap_mean": 91.19,
+    "lap_best": 91.04,
+    "clean": 9,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.511,
+    "nearest_standard": "wide",
+    "nearest_counts": {
+     "wide": 9
+    },
+    "label_s": 91.19721963208647,
+    "reason": "8/8 clean and still the driver"
+   },
+   "ac_driver": "agents/monza_v3/wide/ac/wide_v3_pb05t095r09_s0k",
+   "status": "AC pass",
+   "note": ""
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_pb05t10_s0k",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_pb05t10_s0k.json",
+   "pedal_levels": {
+    "brakes": 0.5,
+    "throttle": 1.0,
+    "release": null
+   },
+   "ocd": {
+    "lap": 91.12,
+    "style": 0.4318,
+    "nearest": "wide",
+    "source": "OCD 8-start check: 8/8 clean and still the driver"
+   },
+   "ac": {
+    "lap_mean": 91.42,
+    "lap_best": 91.28,
+    "clean": 9,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.7198,
+    "nearest_standard": "wide",
+    "nearest_counts": {
+     "wide": 9
+    },
+    "label_s": null,
+    "reason": "6/8 starts clean and still the driver"
+   },
+   "ac_driver": "agents/monza_v3/wide/ac/wide_v3_pb05t10_s0k",
+   "status": "AC pass (2 starts re-run after a game stall)",
+   "note": ""
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_pb05t09_s0k",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_pb05t09_s0k.json",
+   "pedal_levels": {
+    "brakes": 0.5,
+    "throttle": 0.9,
+    "release": null
+   },
+   "ocd": {
+    "lap": 89.58,
+    "style": 0.4878,
+    "nearest": "wide",
+    "source": "OCD 8-start check: 8/8 clean and still the driver"
+   },
+   "ac": {
+    "lap_mean": 89.85,
+    "lap_best": 89.71,
+    "clean": 9,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.683,
+    "nearest_standard": "real_a",
+    "nearest_counts": {
+     "real_a": 4,
+     "attacker": 5
+    },
+    "label_s": null,
+    "reason": "standard lap: nearest style is 'real_a', expected 'wide'"
+   },
+   "ac_driver": "agents/monza_v3/wide/ac/wide_v3_pb05t09_s0k",
+   "status": "AC 9/9 clean, style 0.68 but nearest E (starts: 5 A, 4 E)",
+   "note": ""
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_pb05t09r09_s0k",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_pb05t09r09_s0k.json",
+   "pedal_levels": {
+    "brakes": 0.5,
+    "throttle": 0.9,
+    "release": 0.9
+   },
+   "ocd": {
+    "lap": 90.33,
+    "style": 0.4293,
+    "nearest": "wide",
+    "source": "OCD 8-start check: 8/8 clean and still the driver"
+   },
+   "ac": {
+    "lap_mean": 91.0,
+    "lap_best": 90.78,
+    "clean": 8,
+    "starts": 8,
+    "game_stalls": 1,
+    "style_standard": 0.5755,
+    "nearest_standard": "attacker",
+    "nearest_counts": {
+     "attacker": 2,
+     "wide": 6
+    },
+    "label_s": null,
+    "reason": "standard lap: nearest style is 'attacker', expected 'wide'"
+   },
+   "ac_driver": "agents/monza_v3/wide/ac/wide_v3_pb05t09r09_s0k",
+   "status": "AC 8/8 clean (+1 game stall), standard lap nearest A",
+   "note": ""
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_pb05t09r08_s0k",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_pb05t09r08_s0k.json",
+   "pedal_levels": {
+    "brakes": 0.5,
+    "throttle": 0.9,
+    "release": 0.8
+   },
+   "ocd": {
+    "lap": 89.44,
+    "style": 0.4466,
+    "nearest": "wide",
+    "source": "OCD 8-start check: 8/8 clean and still the driver"
+   },
+   "ac": {
+    "lap_mean": 90.28,
+    "lap_best": 90.17,
+    "clean": 9,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.6541,
+    "nearest_standard": "attacker",
+    "nearest_counts": {
+     "attacker": 9
+    },
+    "label_s": null,
+    "reason": "standard lap: nearest style is 'attacker', expected 'wide'"
+   },
+   "ac_driver": "agents/monza_v3/wide/ac/wide_v3_pb05t09r08_s0k",
+   "status": "AC 9/9 clean, but all 9 starts nearest A",
+   "note": ""
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_pb04t10",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_pb04t10.json",
+   "pedal_levels": {
+    "brakes": 0.4,
+    "throttle": 1.0,
+    "release": null
+   },
+   "ocd": {
+    "lap": 91.02,
+    "clean": true,
+    "style": 0.4528,
+    "nearest": "wide",
+    "noisy": "5/5",
+    "other": "4/4",
+    "source": "test in wide_v3_pb04t10 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD in style, not tested in AC",
+   "note": ""
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_pb03t10",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_pb03t10.json",
+   "pedal_levels": {
+    "brakes": 0.3,
+    "throttle": 1.0,
+    "release": null
+   },
+   "ocd": {
+    "lap": 90.91,
+    "clean": true,
+    "style": 0.5063,
+    "nearest": "wide",
+    "noisy": "5/5",
+    "other": "3/4",
+    "source": "test in wide_v3_pb03t10 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD in style, not tested in AC",
+   "note": "other starts clean 3/4"
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_pb06t10",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_pb06t10.json",
+   "pedal_levels": {
+    "brakes": 0.6,
+    "throttle": 1.0,
+    "release": null
+   },
+   "ocd": {
+    "lap": 91.18,
+    "clean": true,
+    "style": 0.421,
+    "nearest": "wide",
+    "noisy": "3/5",
+    "other": "4/4",
+    "source": "test in wide_v3_pb06t10 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD in style, not tested in AC",
+   "note": "laps with random action noise clean 3/5 (deterministic laps unaffected)"
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_pb075t10",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_pb075t10.json",
+   "pedal_levels": {
+    "brakes": 0.75,
+    "throttle": 1.0,
+    "release": null
+   },
+   "ocd": {
+    "lap": 91.59,
+    "clean": true,
+    "style": 0.3842,
+    "nearest": "wide",
+    "noisy": "0/5",
+    "other": "4/4",
+    "source": "test in wide_v3_pb075t10 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD in style, not tested in AC",
+   "note": "laps with random action noise clean 0/5 (deterministic laps unaffected)"
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_pb05t095r08",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_pb05t095r08.json",
+   "pedal_levels": {
+    "brakes": 0.5,
+    "throttle": 0.95,
+    "release": 0.8
+   },
+   "ocd": {
+    "lap": 90.34,
+    "clean": true,
+    "style": 0.3461,
+    "nearest": "wide",
+    "noisy": "0/5",
+    "other": "4/4",
+    "source": "test in wide_v3_pb05t095r08 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD in style, not tested in AC",
+   "note": "laps with random action noise clean 0/5 (deterministic laps unaffected)"
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_pb05t10r08",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_pb05t10r08.json",
+   "pedal_levels": {
+    "brakes": 0.5,
+    "throttle": 1.0,
+    "release": 0.8
+   },
+   "ocd": {
+    "lap": 91.1,
+    "clean": true,
+    "style": 0.3743,
+    "nearest": "wide",
+    "noisy": "0/5",
+    "other": "4/4",
+    "source": "test in wide_v3_pb05t10r08 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD in style, not tested in AC",
+   "note": "laps with random action noise clean 0/5 (deterministic laps unaffected)"
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_pb05t10r09",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_pb05t10r09.json",
+   "pedal_levels": {
+    "brakes": 0.5,
+    "throttle": 1.0,
+    "release": 0.9
+   },
+   "ocd": {
+    "lap": 91.76,
+    "clean": true,
+    "style": 0.3201,
+    "nearest": "wide",
+    "noisy": "0/5",
+    "other": "4/4",
+    "source": "test in wide_v3_pb05t10r09 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD in style, not tested in AC",
+   "note": "laps with random action noise clean 0/5 (deterministic laps unaffected)"
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_pb05t09r075",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_pb05t09r075.json",
+   "pedal_levels": {
+    "brakes": 0.5,
+    "throttle": 0.9,
+    "release": 0.75
+   },
+   "ocd": {
+    "lap": 89.32,
+    "clean": true,
+    "style": 0.4507,
+    "nearest": "wide",
+    "noisy": "0/5",
+    "other": "3/4",
+    "source": "test in wide_v3_pb05t09r075 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD in style, not tested in AC",
+   "note": "laps with random action noise clean 0/5 (deterministic laps unaffected); other starts clean 3/4"
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_probe06",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_probe06.json",
+   "pedal_levels": {
+    "brakes": 0.6,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": {
+    "lap": 87.63,
+    "clean": true,
+    "style": 0.8754,
+    "nearest": "real_c",
+    "noisy": "4/5",
+    "other": "4/4",
+    "source": "test in wide_v3_probe06 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD outside style / other driver",
+   "note": ""
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_probe065",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_probe065.json",
+   "pedal_levels": {
+    "brakes": 0.65,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": {
+    "lap": 87.88,
+    "clean": true,
+    "style": 0.7818,
+    "nearest": "real_c",
+    "noisy": "4/5",
+    "other": "4/4",
+    "source": "test in wide_v3_probe065 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD outside style / other driver",
+   "note": ""
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_probe07",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_probe07.json",
+   "pedal_levels": {
+    "brakes": 0.7,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": {
+    "lap": 88.09,
+    "clean": true,
+    "style": 0.7233,
+    "nearest": "attacker",
+    "noisy": "3/5",
+    "other": "4/4",
+    "source": "test in wide_v3_probe07 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD outside style / other driver",
+   "note": "laps with random action noise clean 3/5 (deterministic laps unaffected)"
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_probe075",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_probe075.json",
+   "pedal_levels": {
+    "brakes": 0.75,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": {
+    "lap": 88.44,
+    "clean": true,
+    "style": 0.5553,
+    "nearest": "wide",
+    "noisy": "0/5",
+    "other": "4/4",
+    "source": "test in wide_v3_fix2 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD in style in one test, but the 8-start check failed (one start nearest A)",
+   "note": "laps with random action noise clean 0/5 (deterministic laps unaffected)"
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_probe08",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_probe08.json",
+   "pedal_levels": {
+    "brakes": 0.8,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": {
+    "lap": 89.02,
+    "clean": true,
+    "style": 0.5328,
+    "nearest": "attacker",
+    "noisy": "0/5",
+    "other": "4/4",
+    "source": "test in wide_v3_probe08 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD outside style / other driver",
+   "note": "laps with random action noise clean 0/5 (deterministic laps unaffected)"
+  },
+  {
+   "driver": "wide",
+   "id": "wide_v3_nolimits",
+   "weights": "agents/monza_v3/wide/weights/wide_v3_base_700k.zip",
+   "config": "agents/monza_v3/wide/configs/wide_v3_nolimits.json",
+   "pedal_levels": null,
+   "ocd": {
+    "lap": 87.25,
+    "clean": true,
+    "style": 1.2956,
+    "nearest": "real_a",
+    "noisy": "5/5",
+    "other": "4/4",
+    "source": "test in wide_v3_base at step 700000"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "reference: fastest, outside style",
+   "note": ""
+  },
+  {
+   "driver": "real_a",
+   "id": "real_a_v3_probe075_s0k",
+   "weights": "agents/monza_v3/real_a/weights/real_a_v3_base_1550k.zip",
+   "config": "agents/monza_v3/real_a/configs/real_a_v3_probe075_s0k.json",
+   "pedal_levels": {
+    "brakes": 0.75,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": {
+    "lap": 87.36,
+    "style": 0.5014,
+    "nearest": "real_a",
+    "source": "OCD 8-start check: 8/8 clean and still the driver"
+   },
+   "ac": {
+    "lap_mean": 88.43,
+    "lap_best": 88.3,
+    "clean": 9,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.5699,
+    "nearest_standard": "real_a",
+    "nearest_counts": {
+     "real_a": 9
+    },
+    "label_s": 88.44835778261786,
+    "reason": "8/8 clean and still the driver"
+   },
+   "ac_driver": "agents/monza_v3/real_a/ac/real_a_v3_probe075_s0k",
+   "status": "AC pass",
+   "note": ""
+  },
+  {
+   "driver": "real_a",
+   "id": "real_a_v3_probe075_s0k_r2",
+   "weights": "agents/monza_v3/real_a/weights/real_a_v3_probe075_s0k_r2_ac_finetuned.zip",
+   "config": "agents/monza_v3/real_a/configs/real_a_v3_probe075_s0k_r2.json",
+   "pedal_levels": {
+    "brakes": 0.75,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": null,
+   "ac": {
+    "lap_mean": 88.49,
+    "lap_best": 88.2,
+    "clean": 9,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.57,
+    "nearest_standard": "real_a",
+    "nearest_counts": {
+     "real_a": 9
+    },
+    "label_s": 88.50819787097922,
+    "reason": "8/8 clean and still the driver"
+   },
+   "ac_driver": "agents/monza_v3/real_a/ac/real_a_v3_probe075_s0k_r2",
+   "status": "AC pass (AC fine-tuned; slower than the original)",
+   "note": "trained in AC; not tested in OCD"
+  },
+  {
+   "driver": "real_a",
+   "id": "real_a_v3_probe075_s0k_r1",
+   "weights": "agents/monza_v3/real_a/weights/real_a_v3_probe075_s0k_r1_ac_finetuned.zip",
+   "config": "agents/monza_v3/real_a/configs/real_a_v3_probe075_s0k_r1.json",
+   "pedal_levels": {
+    "brakes": 0.75,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": null,
+   "ac": {
+    "lap_mean": 88.25,
+    "lap_best": 88.06,
+    "clean": 8,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.5805,
+    "nearest_standard": "real_a",
+    "nearest_counts": {
+     "real_a": 8
+    },
+    "label_s": 88.26988642100108,
+    "reason": "7/8 clean and still the driver"
+   },
+   "ac_driver": "agents/monza_v3/real_a/ac/real_a_v3_probe075_s0k_r1",
+   "status": "AC 8/9 (one crash), style inside",
+   "note": "trained in AC; not tested in OCD"
+  },
+  {
+   "driver": "real_a",
+   "id": "real_a_v3_probe10",
+   "weights": "agents/monza_v3/real_a/weights/real_a_v3_base_1550k.zip",
+   "config": "agents/monza_v3/real_a/configs/real_a_v3_probe10.json",
+   "pedal_levels": {
+    "brakes": 1.0,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": {
+    "lap": 89.12,
+    "clean": true,
+    "style": 0.3483,
+    "nearest": "real_a",
+    "noisy": "2/5",
+    "other": "4/4",
+    "source": "test in real_a_v3_probe10 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD in style, not tested in AC",
+   "note": "laps with random action noise clean 2/5 (deterministic laps unaffected)"
+  },
+  {
+   "driver": "real_a",
+   "id": "real_a_v3_probe05",
+   "weights": "agents/monza_v3/real_a/weights/real_a_v3_base_1550k.zip",
+   "config": "agents/monza_v3/real_a/configs/real_a_v3_probe05.json",
+   "pedal_levels": {
+    "brakes": 0.5,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": {
+    "lap": 87.04,
+    "clean": true,
+    "style": 0.9986,
+    "nearest": "real_c",
+    "noisy": "5/5",
+    "other": "4/4",
+    "source": "test in real_a_v3_probe05 at step 8"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD outside style / other driver",
+   "note": ""
+  },
+  {
+   "driver": "real_a",
+   "id": "real_a_v3_nolimits",
+   "weights": "agents/monza_v3/real_a/weights/real_a_v3_base_1550k.zip",
+   "config": "agents/monza_v3/real_a/configs/real_a_v3_nolimits.json",
+   "pedal_levels": null,
+   "ocd": {
+    "lap": 87.13,
+    "clean": true,
+    "style": 0.6702,
+    "nearest": "real_a",
+    "noisy": "5/5",
+    "other": "4/4",
+    "source": "test in real_a_v3_base at step 1550000"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "OCD in style without pedal limits, not exportable to AC as is",
+   "note": "the AC export applies the pedal limits; this one drives without them"
+  },
+  {
+   "driver": "real_a",
+   "id": "real_a_v3",
+   "weights": "agents/monza_v3/real_a/weights/real_a_v3_style_step0.zip",
+   "config": "agents/monza_v3/real_a/configs/real_a_v3.json",
+   "pedal_levels": {
+    "brakes": 0.6,
+    "throttle": null,
+    "release": null
+   },
+   "ocd": {
+    "lap": 87.67,
+    "style": 0.6415,
+    "nearest": "real_a",
+    "source": "OCD 8-start check: 5/8 starts clean and still the driver (out of style: 6: nearest style is 'real_c', expected 'real_a'; 7: nearest style is 'real_c', expected 'real_a'; 8: nearest style is 'real_c', expected 'real_a')"
+   },
+   "ac": {
+    "lap_mean": 88.1,
+    "lap_best": 87.95,
+    "clean": 9,
+    "starts": 9,
+    "game_stalls": 0,
+    "style_standard": 0.7459,
+    "nearest_standard": "real_a",
+    "nearest_counts": {
+     "real_a": 5,
+     "real_c": 4
+    },
+    "label_s": null,
+    "reason": "standard lap: outside Jad's style zone (D 0.7458749050412227)"
+   },
+   "ac_driver": "agents/monza_v3/real_a/ac/real_a_v3",
+   "status": "AC 9/9 but style outside (0.75, 4 starts nearest F)",
+   "note": ""
+  },
+  {
+   "driver": "real_a",
+   "id": "real_a_v3_nolimits_1350k",
+   "weights": "agents/monza_v3/real_a/weights/real_a_v3_base_1350k.zip",
+   "config": "agents/monza_v3/real_a/configs/real_a_v3_nolimits_1350k.json",
+   "pedal_levels": null,
+   "ocd": {
+    "lap": 86.76,
+    "clean": true,
+    "style": 0.8034,
+    "nearest": "real_a",
+    "noisy": "3/5",
+    "other": "4/4",
+    "source": "test in real_a_v3_base at step 1350000"
+   },
+   "ac": null,
+   "ac_driver": null,
+   "status": "reference: fastest, outside style",
+   "note": "laps with random action noise clean 3/5 (deterministic laps unaffected)"
+  }
+ ]
+}

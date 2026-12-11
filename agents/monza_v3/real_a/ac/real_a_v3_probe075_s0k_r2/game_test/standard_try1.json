@@ -1,0 +1,26 @@
+{
+ "tag": "standard",
+ "attempt": 1,
+ "station_m": null,
+ "error": null,
+ "result": {
+  "clean": true,
+  "termination": "lap_complete",
+  "truncation": null,
+  "lap_times_s": [
+   88.85119178122382,
+   88.36642322993539
+  ],
+  "lap2_s": 88.36642322993539,
+  "crossings_s": [
+   2.611651380842458,
+   91.46284316206628,
+   179.82926639200167
+  ],
+  "start_s": 5554.836553932245,
+  "start_speed_mps": 37.12991848290993,
+  "decisions": 4490
+ },
+ "steer_saturated": 30,
+ "actor_weights_sha256": "9665091708f18fbb50cf3e68fe05d237a3dca64436aa669177fc45a5e3bb2f6c"
+}
